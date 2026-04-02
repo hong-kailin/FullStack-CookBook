@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表单高级元素</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.8; }
+        h1 { color: #333; border-bottom: 2px solid #FF5722; padding-bottom: 10px; }
+        h2 { color: #FF5722; margin-top: 30px; }
+        .theory { background: #f5f5f5; padding: 15px; border-left: 4px solid #FF5722; margin: 15px 0; }
+        .code-block { background: #272822; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; }
+        .tag { color: #f92672; }
+        .attr { color: #a6e22e; }
+        .value { color: #e6db74; }
+        .comment { color: #75715e; }
+        .demo { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 5px; }
+        .demo-title { background: #FF5722; color: white; padding: 5px 15px; display: inline-block; border-radius: 3px; margin-bottom: 10px; }
+        pre { margin: 0; }
+        .form-row { margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<h1>08 - 表单高级元素</h1>
+
+<h2>一、理论知识</h2>
+
+<div class="theory">
+    <p><strong>1. select 下拉列表</strong></p>
+    <p>用于创建下拉选择框，让用户从预定义选项中选择。</p>
+    <ul>
+        <li><strong>option</strong> - 选项</li>
+        <li><strong>optgroup</strong> - 选项分组</li>
+        <li><strong>multiple</strong> - 多选</li>
+        <li><strong>selected</strong> - 默认选中</li>
+    </ul>
+
+    <p><strong>2. textarea 多行文本</strong></p>
+    <p>用于输入多行文本，适合留言、评论等场景。</p>
+    <ul>
+        <li><strong>rows</strong> - 可见行数</li>
+        <li><strong>cols</strong> - 可见列数</li>
+        <li><strong>maxlength</strong> - 最大字符数</li>
+        <li><strong>placeholder</strong> - 占位提示</li>
+    </ul>
+
+    <p><strong>3. button 按钮</strong></p>
+    <p>比input按钮更灵活，可以包含HTML内容。</p>
+    <ul>
+        <li><strong>type="button"</strong> - 普通按钮</li>
+        <li><strong>type="submit"</strong> - 提交按钮</li>
+        <li><strong>type="reset"</strong> - 重置按钮</li>
+    </ul>
+
+    <p><strong>4. fieldset 和 legend</strong></p>
+    <p>用于将表单元素分组，提供更好的结构和可访问性。</p>
+
+    <p><strong>5. datalist 输入建议列表</strong></p>
+    <p>为input提供预定义建议选项。</p>
+
+    <p><strong>6. output 输出</strong></p>
+    <p>用于显示计算结果或用户操作的结果。</p>
+</div>
+
+<h2>二、代码示例</h2>
+
+<div class="code-block">
+<pre>
+<span class="comment">&lt;!-- 下拉列表 --&gt;</span>
+<span class="tag">&lt;select</span> <span class="attr">name</span>=<span class="value">"city"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"bj"</span><span class="tag">&gt;</span>北京<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"sh"</span> <span class="attr">selected</span><span class="tag">&gt;</span>上海<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"gz"</span><span class="tag">&gt;</span>广州<span class="tag">&lt;/option&gt;</span>
+<span class="tag">&lt;/select&gt;</span>
+
+<span class="comment">&lt;!-- 分组下拉列表 --&gt;</span>
+<span class="tag">&lt;select</span> <span class="attr">name</span>=<span class="value">"country"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;optgroup</span> <span class="attr">label</span>=<span class="value">"亚洲"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"cn"</span><span class="tag">&gt;</span>中国<span class="tag">&lt;/option&gt;</span>
+        <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"jp"</span><span class="tag">&gt;</span>日本<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;/optgroup&gt;</span>
+    <span class="tag">&lt;optgroup</span> <span class="attr">label</span>=<span class="value">"欧洲"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"uk"</span><span class="tag">&gt;</span>英国<span class="tag">&lt;/option&gt;</span>
+        <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"fr"</span><span class="tag">&gt;</span>法国<span class="tag">&lt;/option&gt;</span>
+    <span class="tag">&lt;/optgroup&gt;</span>
+<span class="tag">&lt;/select&gt;</span>
+
+<span class="comment">&lt;!-- 多行文本 --&gt;</span>
+<span class="tag">&lt;textarea</span> <span class="attr">name</span>=<span class="value">"message"</span> <span class="attr">rows</span>=<span class="value">"4"</span> <span class="attr">cols</span>=<span class="value">"50"</span> <span class="attr">placeholder</span>=<span class="value">"请输入留言..."</span><span class="tag">&gt;&lt;/textarea&gt;</span>
+
+<span class="comment">&lt;!-- 表单分组 --&gt;</span>
+<span class="tag">&lt;fieldset&gt;</span>
+    <span class="tag">&lt;legend&gt;</span>个人信息<span class="tag">&lt;/legend&gt;</span>
+    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="value">"text"</span> <span class="attr">name</span>=<span class="value">"name"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/fieldset&gt;</span>
+
+<span class="comment">&lt;!-- 建议列表 --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">list</span>=<span class="value">"browsers"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;datalist</span> <span class="attr">id</span>=<span class="value">"browsers"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"Chrome"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="value">"Firefox"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/datalist&gt;</span>
+</pre>
+</div>
+
+<h2>三、案例演示</h2>
+
+<div class="demo">
+    <div class="demo-title">下拉列表 select</div>
+    <form>
+        <div class="form-row">
+            <label for="city">选择城市：</label>
+            <select id="city" name="city">
+                <option value="">请选择</option>
+                <option value="bj">北京</option>
+                <option value="sh" selected>上海</option>
+                <option value="gz">广州</option>
+                <option value="sz">深圳</option>
+                <option value="cd">成都</option>
+            </select>
+        </div>
+    </form>
+</div>
+
+<div class="demo">
+    <div class="demo-title">分组下拉列表</div>
+    <form>
+        <div class="form-row">
+            <label for="country">选择国家/地区：</label>
+            <select id="country" name="country">
+                <optgroup label="亚洲">
+                    <option value="cn">中国</option>
+                    <option value="jp">日本</option>
+                    <option value="kr">韩国</option>
+                    <option value="sg">新加坡</option>
+                </optgroup>
+                <optgroup label="欧洲">
+                    <option value="uk">英国</option>
+                    <option value="fr">法国</option>
+                    <option value="de">德国</option>
+                </optgroup>
+                <optgroup label="北美洲">
+                    <option value="us">美国</option>
+                    <option value="ca">加拿大</option>
+                </optgroup>
+            </select>
+        </div>
+    </form>
+</div>
+
+<div class="demo">
+    <div class="demo-title">多行文本 textarea</div>
+    <form>
+        <div class="form-row">
+            <label for="message">留言反馈：</label><br>
+            <textarea id="message" name="message" rows="5" cols="50" placeholder="请输入您的反馈意见..."></textarea>
+        </div>
+    </form>
+</div>
+
+<div class="demo">
+    <div class="demo-title">表单分组 fieldset</div>
+    <form>
+        <fieldset>
+            <legend>登录信息</legend>
+            <div class="form-row">
+                <label for="username">用户名：</label>
+                <input type="text" id="username" name="username">
+            </div>
+            <div class="form-row">
+                <label for="password">密码：</label>
+                <input type="password" id="password" name="password">
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend>联系方式</legend>
+            <div class="form-row">
+                <label for="email">邮箱：</label>
+                <input type="email" id="email" name="email">
+            </div>
+            <div class="form-row">
+                <label for="phone">电话：</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+        </fieldset>
+    </form>
+</div>
+
+<div class="demo">
+    <div class="demo-title">建议列表 datalist</div>
+    <form>
+        <div class="form-row">
+            <label for="browser">选择或输入浏览器：</label>
+            <input type="text" id="browser" name="browser" list="browser-list">
+            <datalist id="browser-list">
+                <option value="Chrome">
+                <option value="Firefox">
+                <option value="Safari">
+                <option value="Edge">
+                <option value="Opera">
+            </datalist>
+        </div>
+        <p>可以在输入框中输入建议列表中的值，或选择其中一个</p>
+    </form>
+</div>
+
+<div class="demo">
+    <div class="demo-title">颜色选择 color</div>
+    <form>
+        <div class="form-row">
+            <label for="favcolor">选择你喜欢的颜色：</label>
+            <input type="color" id="favcolor" name="favcolor" value="#4CAF50">
+        </div>
+    </form>
+</div>
+
+<div class="demo">
+    <div class="demo-title>数字和范围选择</div>
+    <form>
+        <div class="form-row">
+            <label for="quantity">数量（1-10）：</label>
+            <input type="number" id="quantity" name="quantity" min="1" max="10" value="1">
+        </div>
+        <div class="form-row">
+            <label for="range">满意度（0-100）：</label>
+            <input type="range" id="range" name="range" min="0" max="100" value="50">
+            <span id="range-value">50</span>
+        </div>
+    </form>
+</div>
+
+<div class="demo">
+    <div class="demo-title">日期和时间选择</div>
+    <form>
+        <div class="form-row">
+            <label for="date">日期：</label>
+            <input type="date" id="date" name="date">
+        </div>
+        <div class="form-row">
+            <label for="time">时间：</label>
+            <input type="time" id="time" name="time">
+        </div>
+        <div class="form-row">
+            <label for="datetime">日期时间：</label>
+            <input type="datetime-local" id="datetime" name="datetime">
+        </div>
+        <div class="form-row">
+            <label for="month">月份：</label>
+            <input type="month" id="month" name="month">
+        </div>
+        <div class="form-row">
+            <label for="week">周：</label>
+            <input type="week" id="week" name="week">
+        </div>
+    </form>
+</div>
+
+<div class="theory">
+    <h3>最佳实践</h3>
+    <ul>
+        <li>下拉列表应提供"请选择"空选项，避免用户忽略选择</li>
+        <li>多选项可用multiple属性，配合Ctrl/Cmd多选</li>
+        <li>textarea适合较长文本，短文本用input</li>
+        <li>fieldset/legend用于长表单分组，提高可读性</li>
+        <li>datalist提供输入建议，不限制用户输入</li>
+        <li>number/range适合数值输入，有内置验证</li>
+    </ul>
+</div>
+
+</body>
+</html>

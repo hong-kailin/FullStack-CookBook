@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文本格式化</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.8; }
+        h1 { color: #333; border-bottom: 2px solid #FF9800; padding-bottom: 10px; }
+        h2 { color: #FF9800; margin-top: 30px; }
+        .theory { background: #f5f5f5; padding: 15px; border-left: 4px solid #FF9800; margin: 15px 0; }
+        .code-block { background: #272822; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; }
+        .tag { color: #f92672; }
+        .attr { color: #a6e22e; }
+        .value { color: #e6db74; }
+        .comment { color: #75715e; }
+        .demo { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 5px; }
+        .demo-title { background: #FF9800; color: white; padding: 5px 15px; display: inline-block; border-radius: 3px; margin-bottom: 10px; }
+        pre { margin: 0; }
+        table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #FF9800; color: white; }
+    </style>
+</head>
+<body>
+
+<h1>03 - 文本格式化</h1>
+
+<h2>一、理论知识</h2>
+
+<div class="theory">
+    <p><strong>文本格式化标签</strong>用于改变文本的显示效果，分为物理样式（视觉）和逻辑样式（语义）两大类。</p>
+    
+    <p><strong>物理样式标签（直接效果）：</strong></p>
+    <ul>
+        <li>&lt;b&gt; - 粗体文本</li>
+        <li>&lt;i&gt; - 斜体文本</li>
+        <li>&lt;u&gt; - 下划线文本</li>
+        <li>&lt;s&gt; - 删除线文本</li>
+        <li>&lt;small&gt; - 小号文本</li>
+        <li>&lt;sub&gt; - 下标文本</li>
+        <li>&lt;sup&gt; - 上标文本</li>
+    </ul>
+
+    <p><strong>语义样式标签（强调含义）：</strong></p>
+    <ul>
+        <li>&lt;strong&gt; - 重要文本（默认加粗）</li>
+        <li>&lt;em&gt; - 强调文本（默认斜体）</li>
+        <li>&lt;mark&gt; - 标记/高亮文本</li>
+        <li>&lt;ins&gt; - 插入文本（默认下划线）</li>
+        <li>&lt;del&gt; - 删除文本（默认删除线）</li>
+        <li>&lt;abbr&gt; - 缩写</li>
+        <li>&lt;blockquote&gt; - 块引用</li>
+        <li>&lt;q&gt; - 短引用</li>
+        <li>&lt;cite&gt; - 作品标题</li>
+        <li>&lt;address&gt; - 联系信息</li>
+        <li>&lt;code&gt; - 代码片段</li>
+        <li>&lt;pre&gt; - 预格式化文本</li>
+        <li>&lt;kbd&gt; - 键盘输入</li>
+        <li>&lt;samp&gt; - 样本输出</li>
+        <li>&lt;var&gt; - 变量</li>
+    </ul>
+</div>
+
+<h2>二、标签对照表</h2>
+<table>
+    <tr><th>标签</th><th>作用</th><th>示例</th></tr>
+    <tr><td>&lt;b&gt;</td><td>粗体</td><td><b>粗体文字</b></td></tr>
+    <tr><td>&lt;strong&gt;</td><td>重要（语义）</td><td><strong>重要文字</strong></td></tr>
+    <tr><td>&lt;i&gt;</td><td>斜体</td><td><i>斜体文字</i></td></tr>
+    <tr><td>&lt;em&gt;</td><td>强调（语义）</td><td><em>强调文字</em></td></tr>
+    <tr><td>&lt;u&gt;</td><td>下划线</td><td><u>下划线文字</u></td></tr>
+    <tr><td>&lt;s&gt;</td><td>删除线</td><td><s>删除线文字</s></td></tr>
+    <tr><td>&lt;del&gt;</td><td>删除（语义）</td><td><del>删除的文字</del></td></tr>
+    <tr><td>&lt;ins&gt;</td><td>插入（语义）</td><td><ins>插入的文字</ins></td></tr>
+    <tr><td>&lt;mark&gt;</td><td>高亮</td><td><mark>高亮文字</mark></td></tr>
+    <tr><td>&lt;small&gt;</td><td>小号</td><td><small>小号文字</small></td></tr>
+    <tr><td>&lt;sub&gt;</td><td>下标</td><td>水 H<sub>2</sub>O</td></tr>
+    <tr><td>&lt;sup&gt;</td><td>上标</td><td>10<sup>2</sup> = 100</td></tr>
+</table>
+
+<h2>三、代码示例</h2>
+
+<div class="code-block">
+<pre>
+<span class="comment">&lt;!-- 基础格式化 --&gt;</span>
+<span class="tag">&lt;b&gt;</span>粗体文本<span class="tag">&lt;/b&gt;</span>
+<span class="tag">&lt;strong&gt;</span>重要文本<span class="tag">&lt;/strong&gt;</span>
+<span class="tag">&lt;i&gt;</span>斜体文本<span class="tag">&lt;/i&gt;</span>
+<span class="tag">&lt;em&gt;</span>强调文本<span class="tag">&lt;/em&gt;</span>
+<span class="tag">&lt;u&gt;</span>下划线文本<span class="tag">&lt;/u&gt;</span>
+<span class="tag">&lt;s&gt;</span>删除线文本<span class="tag">&lt;/s&gt;</span>
+
+<span class="comment">&lt;!-- 上下标 --&gt;</span>
+<span class="tag">&lt;p&gt;</span>水的化学式：H<span class="tag">&lt;sub&gt;</span>2<span class="tag">&lt;/sub&gt;</span>O<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;p&gt;</span>平方：x<span class="tag">&lt;sup&gt;</span>2<span class="tag">&lt;/sup&gt;</span><span class="tag">&lt;/p&gt;</span>
+
+<span class="comment">&lt;!-- 引用 --&gt;</span>
+<span class="tag">&lt;blockquote&gt;</span>这是块引用，会缩进显示<span class="tag">&lt;/blockquote&gt;</span>
+<span class="tag">&lt;q&gt;</span>这是短引用，会自动加引号<span class="tag">&lt;/q&gt;</span>
+
+<span class="comment">&lt;!-- 代码相关 --&gt;</span>
+<span class="tag">&lt;code&gt;</span>console.log('Hello')<span class="tag">&lt;/code&gt;</span>
+<span class="tag">&lt;pre&gt;</span>预格式化文本，保留空格和换行<span class="tag">&lt;/pre&gt;</span>
+
+<span class="comment">&lt;!-- 缩写 --&gt;</span>
+<span class="tag">&lt;abbr</span> <span class="attr">title</span>=<span class="value">"HyperText Markup Language"</span><span class="tag">&gt;</span>HTML<span class="tag">&lt;/abbr&gt;</span>
+</pre>
+</div>
+
+<h2>四、案例演示</h2>
+
+<div class="demo">
+    <div class="demo-title">常用文本格式化</div>
+    <p><b>这是粗体文字（b标签）</b></p>
+    <p><strong>这是重要文字（strong标签）</strong> - 语义上表示重要</p>
+    <p><i>这是斜体文字（i标签）</i></p>
+    <p><em>这是强调文字（em标签）</em> - 语义上表示强调</p>
+    <p><u>这是下划线文字</u></p>
+    <p><s>这是删除线文字</s></p>
+    <p><mark>这是高亮文字</mark></p>
+    <p><small>这是小号文字</small></p>
+</div>
+
+<div class="demo">
+    <div class="demo-title">上下标应用</div>
+    <p>数学公式：x<sup>2</sup> + y<sup>2</sup> = z<sup>2</sup></p>
+    <p>化学公式：H<sub>2</sub>O（水）、CO<sub>2</sub>（二氧化碳）</p>
+    <p>日期：2024年<sup>1</sup>/<sub>12</sub></p>
+</div>
+
+<div class="demo">
+    <div class="demo-title">引用示例</div>
+    <blockquote>
+        <p>块引用blockquote会创建一个独立的引用块，内容会缩进显示。这适合引用较长的文本内容。</p>
+        <p>可以包含多个段落。</p>
+    </blockquote>
+
+    <p>这是短引用：<q>鲁迅说："时间就像海绵里的水，只要愿意挤，总还是有的。"</q></p>
+    
+    <p><cite>《呐喊》</cite>是鲁迅的短篇小说集。</p>
+    
+    <address>
+        联系地址：北京市朝阳区某街道<br>
+        邮箱：example@example.com
+    </address>
+</div>
+
+<div class="demo">
+    <div class="demo-title">代码格式化</div>
+    <p>内联代码：<code>console.log("Hello World")</code></p>
+    
+    <p>预格式化文本（保留空格和换行）：</p>
+    <pre>
+function greet(name) {
+    console.log("Hello, " + name + "!");
+    return true;
+}</pre>
+
+    <p>键盘输入：<kbd>Ctrl</kbd> + <kbd>C</kbd> 复制</p>
+    <p>样本输出：<samp>Error: File not found</samp></p>
+    <p>变量：<var>x</var> + <var>y</var> = <var>z</var></p>
+</div>
+
+<div class="demo">
+    <div class="demo-title">缩写示例</div>
+    <p><abbr title="HyperText Markup Language">HTML</abbr> 是网页标记语言</p>
+    <p><abbr title="Cascading Style Sheets">CSS</abbr> 用于控制页面样式</p>
+    <p><abbr title="JavaScript">JS</abbr> 用于实现页面交互</p>
+    <p>鼠标悬停在缩写上可以看到完整含义</p>
+</div>
+
+<div class="theory">
+    <h3>最佳实践</h3>
+    <ul>
+        <li>优先使用语义标签（strong、em）而非物理标签（b、i），便于搜索引擎和辅助技术理解</li>
+        <li>strong表示重要性，em表示强调，两者语义不同</li>
+        <li>pre标签用于显示代码，保持原始格式</li>
+        <li>abbr标签配合title属性提供缩写解释</li>
+    </ul>
+</div>
+
+</body>
+</html>

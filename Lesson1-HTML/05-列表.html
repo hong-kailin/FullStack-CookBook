@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>列表</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.8; }
+        h1 { color: #333; border-bottom: 2px solid #00BCD4; padding-bottom: 10px; }
+        h2 { color: #00BCD4; margin-top: 30px; }
+        .theory { background: #f5f5f5; padding: 15px; border-left: 4px solid #00BCD4; margin: 15px 0; }
+        .code-block { background: #272822; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; }
+        .tag { color: #f92672; }
+        .attr { color: #a6e22e; }
+        .value { color: #e6db74; }
+        .comment { color: #75715e; }
+        .demo { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 5px; }
+        .demo-title { background: #00BCD4; color: white; padding: 5px 15px; display: inline-block; border-radius: 3px; margin-bottom: 10px; }
+        pre { margin: 0; }
+        ul, ol { margin: 10px 0; padding-left: 30px; }
+        dl { margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<h1>05 - 列表</h1>
+
+<h2>一、理论知识</h2>
+
+<div class="theory">
+    <p>HTML提供三种类型的列表：</p>
+    
+    <p><strong>1. 无序列表 (ul - Unordered List)</strong></p>
+    <p>用于没有特定顺序的列表项，列表项前通常显示圆点或方形符号。</p>
+    
+    <p><strong>2. 有序列表 (ol - Ordered List)</strong></p>
+    <p>用于有顺序或优先级要求的列表项，列表项前显示数字或字母序号。</p>
+    
+    <p><strong>3. 定义列表 (dl - Definition List)</strong></p>
+    <p>用于展示术语及其定义的列表，类似词典格式。</p>
+
+    <p><strong>列表嵌套：</strong></p>
+    <p>列表可以无限嵌套，常用于创建多级菜单或树形结构。</p>
+</div>
+
+<h2>二、无序列表</h2>
+
+<div class="theory">
+    <p><strong>type属性值：</strong></p>
+    <ul>
+        <li>disc（默认）- 实心圆点</li>
+        <li>circle - 空心圆圈</li>
+        <li>square - 实心方块</li>
+        <li>none - 不显示标记</li>
+    </ul>
+    <p>注意：type属性已不推荐使用，建议用CSS代替。</p>
+</div>
+
+<div class="code-block">
+<pre>
+<span class="comment">&lt;!-- 默认无序列表 --&gt;</span>
+<span class="tag">&lt;ul&gt;</span>
+    <span class="tag">&lt;li&gt;</span>苹果<span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;li&gt;</span>香蕉<span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;li&gt;</span>橙子<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span>
+
+<span class="comment">&lt;!-- 方形标记 --&gt;</span>
+<span class="tag">&lt;ul</span> <span class="attr">type</span>=<span class="value">"square"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;li&gt;</span>项目一<span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;li&gt;</span>项目二<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span>
+</pre>
+</div>
+
+<h2>三、有序列表</h2>
+
+<div class="theory">
+    <p><strong>type属性值：</strong></p>
+    <ul>
+        <li>1（默认）- 阿拉伯数字</li>
+        <li>A - 大写字母</li>
+        <li>a - 小写字母</li>
+        <li>I - 大写罗马数字</li>
+        <li>i - 小写罗马数字</li>
+    </ul>
+    
+    <p><strong>start属性：</strong>指定起始编号</p>
+    <p><strong>reversed属性：</strong>倒序排列</p>
+</div>
+
+<div class="code-block">
+<pre>
+<span class="comment">&lt;!-- 默认有序列表 --&gt;</span>
+<span class="tag">&lt;ol&gt;</span>
+    <span class="tag">&lt;li&gt;</span>第一步<span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;li&gt;</span>第二步<span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;li&gt;</span>第三步<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span>
+
+<span class="comment">&lt;!-- 大写字母，从5开始 --&gt;</span>
+<span class="tag">&lt;ol</span> <span class="attr">type</span>=<span class="value">"A"</span> <span class="attr">start</span>=<span class="value">"5"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;li&gt;</span>第五项<span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;li&gt;</span>第六项<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span>
+
+<span class="comment">&lt;!-- 罗马数字，倒序 --&gt;</span>
+<span class="tag">&lt;ol</span> <span class="attr">type</span>=<span class="value">"i"</span> <span class="attr">reversed</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;li&gt;</span>第三<span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;li&gt;</span>第二<span class="tag">&lt;/li&gt;</span>
+    <span class="tag">&lt;li&gt;</span>第一<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span>
+</pre>
+</div>
+
+<h2>四、定义列表</h2>
+
+<div class="code-block">
+<pre>
+<span class="tag">&lt;dl&gt;</span>
+    <span class="tag">&lt;dt&gt;</span>HTML<span class="tag">&lt;/dt&gt;</span>
+    <span class="tag">&lt;dd&gt;</span>超文本标记语言，用于创建网页<span class="tag">&lt;/dd&gt;</span>
+    
+    <span class="tag">&lt;dt&gt;</span>CSS<span class="tag">&lt;/dt&gt;</span>
+    <span class="tag">&lt;dd&gt;</span>层叠样式表，用于控制网页外观<span class="tag">&lt;/dd&gt;</span>
+<span class="tag">&lt;/dl&gt;</span>
+</pre>
+</div>
+
+<h2>五、案例演示</h2>
+
+<div class="demo">
+    <div class="demo-title">无序列表</div>
+    <ul>
+        <li>苹果 - 富含维生素C</li>
+        <li>香蕉 - 富含钾元素</li>
+        <li>橙子 - 富含维生素C</li>
+    </ul>
+</div>
+
+<div class="demo">
+    <div class="demo-title">有序列表 - 烹饪步骤</div>
+    <ol>
+        <li>准备食材 - 鸡蛋两个、葱花适量</li>
+        <li>打散鸡蛋 - 加入少许盐</li>
+        <li>热锅凉油 - 油温七成热</li>
+        <li>倒入蛋液 - 翻炒至凝固</li>
+        <li>出锅装盘 - 撒上葱花</li>
+    </ol>
+</div>
+
+<div class="demo">
+    <div class="demo-title">有序列表类型</div>
+    <p>数字（默认）：</p>
+    <ol>
+        <li>项目一</li>
+        <li>项目二</li>
+    </ol>
+    <p>大写字母：</p>
+    <ol type="A">
+        <li>项目一</li>
+        <li>项目二</li>
+    </ol>
+    <p>小写罗马数字（倒序）：</p>
+    <ol type="i" reversed>
+        <li>第三项</li>
+        <li>第二项</li>
+        <li>第一项</li>
+    </ol>
+</div>
+
+<div class="demo">
+    <div class="demo-title">定义列表 - 技术术语</div>
+    <dl>
+        <dt>HTML</dt>
+        <dd>HyperText Markup Language，超文本标记语言，是构建网页的基础</dd>
+        
+        <dt>CSS</dt>
+        <dd>Cascading Style Sheets，层叠样式表，用于控制网页的视觉表现</dd>
+        
+        <dt>JavaScript</dt>
+        <dd>一种脚本语言，用于实现网页的交互功能</dd>
+    </dl>
+</div>
+
+<div class="demo">
+    <div class="demo-title">嵌套列表 - 网站导航</div>
+    <ul>
+        <li>首页</li>
+        <li>产品分类
+            <ul>
+                <li>电子产品
+                    <ul>
+                        <li>手机</li>
+                        <li>电脑</li>
+                    </ul>
+                </li>
+                <li>服装
+                    <ul>
+                        <li>男装</li>
+                        <li>女装</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li>关于我们</li>
+        <li>联系我们</li>
+    </ul>
+</div>
+
+<div class="demo">
+    <div class="demo-title">列表的常见应用场景</div>
+    <ul>
+        <li><strong>导航菜单</strong> - 网站顶部或侧边的导航链接</li>
+        <li><strong>侧边栏</strong> - 分类列表、快速链接</li>
+        <li><strong>文章目录</strong> - 章节导航</li>
+        <li><strong>功能列表</strong> - 产品特性、功能介绍</li>
+        <li><strong>步骤流程</strong> - 操作指南、教程步骤</li>
+    </ul>
+</div>
+
+<div class="theory">
+    <h3>最佳实践</h3>
+    <ul>
+        <li>根据内容语义选择列表类型：无需顺序用ul，需要顺序用ol</li>
+        <li>避免列表嵌套超过3层，过深的嵌套影响可读性</li>
+        <li>定义列表用于术语解释，结构清晰</li>
+        <li>可用CSS改变列表样式（list-style-type）</li>
+    </ul>
+</div>
+
+</body>
+</html>

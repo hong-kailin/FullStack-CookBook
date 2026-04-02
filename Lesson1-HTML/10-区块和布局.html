@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>区块和布局</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.8; }
+        h1 { color: #333; border-bottom: 2px solid #009688; padding-bottom: 10px; }
+        h2 { color: #009688; margin-top: 30px; }
+        .theory { background: #f5f5f5; padding: 15px; border-left: 4px solid #009688; margin: 15px 0; }
+        .code-block { background: #272822; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; }
+        .tag { color: #f92672; }
+        .attr { color: #a6e22e; }
+        .value { color: #e6db74; }
+        .comment { color: #75715e; }
+        .demo { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 5px; }
+        .demo-title { background: #009688; color: white; padding: 5px 15px; display: inline-block; border-radius: 3px; margin-bottom: 10px; }
+        pre { margin: 0; }
+        .demo-block { background: #E0F2F1; padding: 10px; margin: 5px 0; }
+        .demo-inline { background: #FFF9C4; padding: 5px; margin: 5px 0; display: inline; }
+        .box1, .box2, .box3 { padding: 20px; margin: 5px; text-align: center; }
+        .box1 { background: #FFCCBC; }
+        .box2 { background: #C8E6C9; }
+        .box3 { background: #BBDEFB; }
+    </style>
+</head>
+<body>
+
+<h1>10 - 区块和布局</h1>
+
+<h2>一、理论知识</h2>
+
+<div class="theory">
+    <p><strong>1. div 和 span</strong></p>
+    <p>div和span是最常用的布局容器，但本身不具有语义含义。</p>
+    <ul>
+        <li><strong>&lt;div&gt;</strong> - 块级元素，用于组织和结构化页面内容
+            <ul>
+                <li>独占一行（宽度100%）</li>
+                <li>可以设置宽高、内外边距</li>
+                <li>常用于页面布局、分组块级元素</li>
+            </ul>
+        </li>
+        <li><strong>&lt;span&gt;</strong> - 行内元素，用于包裹文本或行内元素
+            <ul>
+                <li>不独占一行，与其他行内元素在同一行</li>
+                <li>设置宽高无效（由内容决定）</li>
+                <li>常用于文本样式处理</li>
+            </ul>
+        </li>
+    </ul>
+
+    <p><strong>2. 块级元素 vs 行内元素</strong></p>
+    <p><strong>块级元素特征：</strong></p>
+    <ul>
+        <li>独占一行，从上到下排列</li>
+        <li>可以设置宽度、高度、margin、padding</li>
+        <li>默认宽度100%，高度由内容决定</li>
+    </ul>
+    <p><strong>行内元素特征：</strong></p>
+    <ul>
+        <li>与其他行内元素在同一行</li>
+        <li>设置宽度、高度无效</li>
+        <li>水平方向的margin和padding有效，垂直方向无效</li>
+    </ul>
+
+    <p><strong>3. 常见块级元素</strong></p>
+    <p>div, p, h1-h6, ul, ol, li, table, form, header, nav, main, article, section, aside, footer, hr, pre</p>
+
+    <p><strong>4. 常见行内元素</strong></p>
+    <p>span, a, strong, em, b, i, u, s, mark, small, sub, sup, img, br, input, button, label, select, textarea</p>
+</div>
+
+<h2>二、display属性</h2>
+
+<div class="theory">
+    <p>CSS的display属性可以改变元素的默认显示类型：</p>
+    <ul>
+        <li><strong>display: block</strong> - 显示为块级元素</li>
+        <li><strong>display: inline</strong> - 显示为行内元素</li>
+        <li><strong>display: inline-block</strong> - 行内块元素（同行显示但可设置尺寸）</li>
+        <li><strong>display: none</strong> - 不显示，不占用空间</li>
+        <li><strong>display: flex</strong> - 弹性盒子布局</li>
+        <li><strong>display: grid</strong> - 网格布局</li>
+    </ul>
+</div>
+
+<h2>三、代码示例</h2>
+
+<div class="code-block">
+<pre>
+<span class="comment">&lt;!-- div块级元素 --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">style</span>=<span class="value">"background: #f00; padding: 10px;"</span><span class="tag">&gt;</span>
+    这是一个div
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="comment">&lt;!-- span行内元素 --&gt;</span>
+<span class="tag">&lt;p&gt;</span>这是一段话，<span class="tag">&lt;span</span> <span class="attr">style</span>=<span class="value">"color: blue;"</span><span class="tag">&gt;</span>这部分是span<span class="tag">&lt;/span&gt;</span>，可以单独样式<span class="tag">&lt;/p&gt;</span>
+
+<span class="comment">&lt;!-- div布局示例 --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">style</span>=<span class="value">"display: flex;"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">style</span>=<span class="value">"width: 70%;"</span><span class="tag">&gt;</span>主内容区<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">style</span>=<span class="value">"width: 30%;"</span><span class="tag">&gt;</span>侧边栏<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+</pre>
+</div>
+
+<h2>四、案例演示</h2>
+
+<div class="demo">
+    <div class="demo-title">div块级元素特征</div>
+    <div class="demo-block">第一个div（默认宽度100%，独占一行）</div>
+    <div class="demo-block">第二个div（在第一个下面）</div>
+    <div class="demo-block">第三个div（继续往下排列）</div>
+</div>
+
+<div class="demo">
+    <div class="demo-title">span行内元素特征</div>
+    <p>这是一段包含<span class="demo-inline">行内span1</span>和<span class="demo-inline">行内span2</span>的文字，它们在同一行显示。</p>
+    <p>另一个<span class="demo-inline">span标签</span>继续在同行显示。</p>
+</div>
+
+<div class="demo">
+    <div class="demo-title">简单的flex布局</div>
+    <div style="display: flex;">
+        <div class="box1" style="flex: 2;">左侧（2份）</div>
+        <div class="box2" style="flex: 1;">中间（1份）</div>
+        <div class="box3" style="flex: 1;">右侧（1份）</div>
+    </div>
+</div>
+
+<div class="demo">
+    <div class="demo-title">经典圣杯布局（使用div）</div>
+    <div style="display: flex; flex-direction: column; height: 200px;">
+        <div class="box1">Header（头部）</div>
+        <div style="display: flex; flex: 1;">
+            <div class="box2" style="flex: 1;">Main Content（主内容）</div>
+            <div class="box3" style="width: 150px;">Sidebar（侧边栏）</div>
+        </div>
+        <div class="box1">Footer（底部）</div>
+    </div>
+</div>
+
+<div class="demo">
+    <div class="demo-title">div嵌套使用</div>
+    <div style="border: 1px solid #333; padding: 15px;">
+        <div style="background: #E3F2FD; padding: 10px; margin-bottom: 10px;">
+            <h3>第一篇文章</h3>
+            <p>文章内容摘要...</p>
+        </div>
+        <div style="background: #E3F2FD; padding: 10px;">
+            <h3>第二篇文章</h3>
+            <p>文章内容摘要...</p>
+        </div>
+    </div>
+</div>
+
+<div class="demo">
+    <div class="demo-title">行内样式 vs class类选择器</div>
+    <p><strong>行内样式（inline style）</strong>：直接写在元素的style属性中，优先级最高，但不利于维护</p>
+    <div style="background: #FFCCBC;">直接使用行内样式的div</div>
+    
+    <p><strong>class类选择器（推荐）</strong>：在CSS中定义类，在HTML中引用，利于复用和维护</p>
+    <div class="box1">使用class类的div</div>
+</div>
+
+<div class="theory">
+    <h3>最佳实践</h3>
+    <ul>
+        <li>div/span本身无语义，仅用于布局和分组</li>
+        <li>优先使用语义化标签（header、nav、main等），再用div辅助布局</li>
+        <li>避免过多嵌套，保持结构清晰</li>
+        <li>使用CSS类选择器而非行内样式，利于代码维护</li>
+        <li>现代布局推荐使用flexbox或grid，而不是float</li>
+    </ul>
+</div>
+
+</body>
+</html>

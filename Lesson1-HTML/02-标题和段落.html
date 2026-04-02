@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标题和段落</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.8;
+        }
+
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #2196F3;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #2196F3;
+            margin-top: 30px;
+        }
+
+        .theory {
+            background: #f5f5f5;
+            padding: 15px;
+            border-left: 4px solid #2196F3;
+            margin: 15px 0;
+        }
+
+        .code-block {
+            background: #272822;
+            color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+        }
+
+        .tag {
+            color: #f92672;
+        }
+
+        .attr {
+            color: #a6e22e;
+        }
+
+        .value {
+            color: #e6db74;
+        }
+
+        .comment {
+            color: #75715e;
+        }
+
+        .demo {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .demo-title {
+            background: #2196F3;
+            color: white;
+            padding: 5px 15px;
+            display: inline-block;
+            border-radius: 3px;
+            margin-bottom: 10px;
+        }
+
+        pre {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>02 - 标题和段落</h1>
+
+    <h2>一、理论知识</h2>
+
+    <div class="theory">
+        <p><strong>1. 标题标签 (h1-h6)</strong></p>
+        <p>HTML提供六个级别的标题标签：&lt;h1&gt;到&lt;h6&gt;</p>
+        <ul>
+            <li>&lt;h1&gt; - 最高级别，通常用于页面主标题，每个页面只用一个h1</li>
+            <li>&lt;h2&gt; - 二级标题，用于主要章节</li>
+            <li>&lt;h3&gt; - 三级标题，用于子章节</li>
+            <li>&lt;h4&gt; - 四级标题</li>
+            <li>&lt;h5&gt; - 五级标题</li>
+            <li>&lt;h6&gt; - 最低级别</li>
+        </ul>
+        <p><strong>重要：</strong>不要用标题标签来变大或加粗文字，标题有语义含义，搜索引擎会据此理解页面结构。</p>
+
+        <p><strong>2. 段落标签 (p)</strong></p>
+        <p>&lt;p&gt;标签定义段落，浏览器会自动在段落前后添加空白间距。</p>
+
+        <p><strong>3. 换行标签 (br)</strong></p>
+        <p>&lt;br&gt;是自闭合标签，用于在文本中强制换行。注意：不要用br来创建段落间距，应该用p标签。</p>
+
+        <p><strong>4. 水平线 (hr)</strong></p>
+        <p>&lt;hr&gt;是自闭合标签，用于创建水平线，常用于分隔内容。</p>
+    </div>
+
+    <h2>二、代码示例</h2>
+
+    <div class="code-block">
+        <pre>
+<span class="comment">&lt;!-- 标题示例 --&gt;</span>
+<span class="tag">&lt;h1&gt;</span>这是一级标题，通常是页面主标题<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;h2&gt;</span>这是二级标题，用于主要章节<span class="tag">&lt;/h2&gt;</span>
+<span class="tag">&lt;h3&gt;</span>这是三级标题，用于子章节<span class="tag">&lt;/h3&gt;</span>
+<span class="tag">&lt;h4&gt;</span>这是四级标题<span class="tag">&lt;/h4&gt;</span>
+<span class="tag">&lt;h5&gt;</span>这是五级标题<span class="tag">&lt;/h5&gt;</span>
+<span class="tag">&lt;h6&gt;</span>这是六级标题<span class="tag">&lt;/h6&gt;</span>
+
+<span class="comment">&lt;!-- 段落示例 --&gt;</span>
+<span class="tag">&lt;p&gt;</span>这是一个段落，浏览器会自动添加上下边距。<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;p&gt;</span>这是另一个独立段落。<span class="tag">&lt;/p&gt;</span>
+
+<span class="comment">&lt;!-- 强制换行 --&gt;</span>
+<span class="tag">&lt;p&gt;</span>这是第一行<span class="tag">&lt;br&gt;</span>这是第二行（使用br换行）<span class="tag">&lt;/p&gt;</span>
+
+<span class="comment">&lt;!-- 水平线 --&gt;</span>
+<span class="tag">&lt;hr&gt;</span>
+</pre>
+    </div>
+
+    <h2>三、案例演示</h2>
+
+    <div class="demo">
+        <div class="demo-title">标题层级展示</div>
+        <h1>一级标题 - 文章主题（每个页面应该只有一个）</h1>
+        <h2>二级标题 - 主要章节</h2>
+        <h3>三级标题 - 子章节内容</h3>
+        <h4>四级标题 - 更细分的条目</h4>
+        <h5>五级标题 - 细节分类</h5>
+        <h6>六级标题 - 最细化的分类</h6>
+    </div>
+
+    <div class="demo">
+        <div class="demo-title">段落和换行对比</div>
+        <h3>使用p标签（正确方式）</h3>
+        <p>这是第一个段落。段落会自动在上下留出间距，这是浏览器的默认行为。</p>
+        <p>这是第二个段落。每个段落都是独立的内容块。</p>
+
+        <h3>br换行效果</h3>
+        <p>这是第一行文字<br>这是第二行（用br换行）<br>这是第三行</p>
+
+        <h3>hr水平线</h3>
+        <p>上面的内容和下面的内容被水平线分隔</p>
+        <hr>
+        <p>水平线下面的内容</p>
+    </div>
+
+    <div class="demo">
+        <div class="demo-title">实际文章结构示例</div>
+        <h1>如何学习HTML</h1>
+        <p>HTML是超文本标记语言，是构建网页的基础。本文将介绍学习HTML的方法。</p>
+
+        <h2>第一步：理解基本结构</h2>
+        <p>每个HTML文档都包含!DOCTYPE声明、html、head和body四个基本部分。</p>
+
+        <h2>第二步：掌握常用标签</h2>
+        <p>需要掌握的标签包括：标题标签(h1-h6)、段落标签(p)、链接标签(a)、图片标签(img)等。</p>
+
+        <h2>第三步：动手实践</h2>
+        <p>学习编程最重要的是动手实践。多写代码，多调试，逐步掌握HTML。</p>
+    </div>
+
+    <div class="theory">
+        <h3>SEO提示</h3>
+        <ul>
+            <li>每个页面应该只有一个h1标签，包含页面核心主题</li>
+            <li>标题要按层级使用，不要跳级（如不要直接从h1跳到h4）</li>
+            <li>标题应该简洁明了，包含关键词</li>
+            <li>搜索引擎会依据标题判断页面内容的重要性和结构</li>
+        </ul>
+    </div>
+
+</body>
+
+</html>

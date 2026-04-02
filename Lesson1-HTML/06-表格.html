@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表格</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.8; }
+        h1 { color: #333; border-bottom: 2px solid #E91E63; padding-bottom: 10px; }
+        h2 { color: #E91E63; margin-top: 30px; }
+        .theory { background: #f5f5f5; padding: 15px; border-left: 4px solid #E91E63; margin: 15px 0; }
+        .code-block { background: #272822; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; }
+        .tag { color: #f92672; }
+        .attr { color: #a6e22e; }
+        .value { color: #e6db74; }
+        .comment { color: #75715e; }
+        .demo { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 5px; }
+        .demo-title { background: #E91E63; color: white; padding: 5px 15px; display: inline-block; border-radius: 3px; margin-bottom: 10px; }
+        pre { margin: 0; }
+        table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #E91E63; color: white; }
+    </style>
+</head>
+<body>
+
+<h1>06 - 表格</h1>
+
+<h2>一、理论知识</h2>
+
+<div class="theory">
+    <p><strong>表格结构标签：</strong></p>
+    <ul>
+        <li><strong>&lt;table&gt;</strong> - 表格容器</li>
+        <li><strong>&lt;thead&gt;</strong> - 表头区域（语义化标签）</li>
+        <li><strong>&lt;tbody&gt;</strong> - 表格主体（语义化标签）</li>
+        <li><strong>&lt;tfoot&gt;</strong> - 表格页脚（语义化标签）</li>
+        <li><strong>&lt;tr&gt;</strong> - 表格行（table row）</li>
+        <li><strong>&lt;th&gt;</strong> - 表头单元格（table header）</li>
+        <li><strong>&lt;td&gt;</strong> - 数据单元格（table data）</li>
+        <li><strong>&lt;caption&gt;</strong> - 表格标题</li>
+        <li><strong>&lt;colgroup&gt;</strong> - 列分组</li>
+        <li><strong>&lt;col&gt;</strong> - 列定义</li>
+    </ul>
+
+    <p><strong>单元格合并：</strong></p>
+    <ul>
+        <li><strong>colspan</strong> - 水平合并（跨列）</li>
+        <li><strong>rowspan</strong> - 垂直合并（跨行）</li>
+    </ul>
+</div>
+
+<h2>二、基础表格</h2>
+
+<div class="code-block">
+<pre>
+<span class="tag">&lt;table&gt;</span>
+    <span class="tag">&lt;caption&gt;</span>学生成绩表<span class="tag">&lt;/caption&gt;</span>
+    <span class="tag">&lt;thead&gt;</span>
+        <span class="tag">&lt;tr&gt;</span>
+            <span class="tag">&lt;th&gt;</span>姓名<span class="tag">&lt;/th&gt;</span>
+            <span class="tag">&lt;th&gt;</span>语文<span class="tag">&lt;/th&gt;</span>
+            <span class="tag">&lt;th&gt;</span>数学<span class="tag">&lt;/th&gt;</span>
+        <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;/thead&gt;</span>
+    <span class="tag">&lt;tbody&gt;</span>
+        <span class="tag">&lt;tr&gt;</span>
+            <span class="tag">&lt;td&gt;</span>张三<span class="tag">&lt;/td&gt;</span>
+            <span class="tag">&lt;td&gt;</span>90<span class="tag">&lt;/td&gt;</span>
+            <span class="tag">&lt;td&gt;</span>85<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;/tr&gt;</span>
+        <span class="tag">&lt;tr&gt;</span>
+            <span class="tag">&lt;td&gt;</span>李四<span class="tag">&lt;/td&gt;</span>
+            <span class="tag">&lt;td&gt;</span>88<span class="tag">&lt;/td&gt;</span>
+            <span class="tag">&lt;td&gt;</span>92<span class="tag">&lt;/td&gt;</span>
+        <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;/tbody&gt;</span>
+<span class="tag">&lt;/table&gt;</span>
+</pre>
+</div>
+
+<h2>三、单元格合并</h2>
+
+<div class="code-block">
+<pre>
+<span class="comment">&lt;!-- 水平合并（跨2列） --&gt;</span>
+<span class="tag">&lt;td</span> <span class="attr">colspan</span>=<span class="value">"2"</span><span class="tag">&gt;</span>合并的单元格<span class="tag">&lt;/td&gt;</span>
+
+<span class="comment">&lt;!-- 垂直合并（跨3行） --&gt;</span>
+<span class="tag>&lt;td</span> <span class="attr">rowspan</span>=<span class="value">"3"</span><span class="tag">&gt;</span>合并的单元格<span class="tag">&lt;/td&gt;</span>
+</pre>
+</div>
+
+<h2>四、案例演示</h2>
+
+<div class="demo">
+    <div class="demo-title">基础表格</div>
+    <table>
+        <caption>学生成绩表</caption>
+        <thead>
+            <tr>
+                <th>姓名</th>
+                <th>语文</th>
+                <th>数学</th>
+                <th>英语</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>张三</td>
+                <td>90</td>
+                <td>85</td>
+                <td>88</td>
+            </tr>
+            <tr>
+                <td>李四</td>
+                <td>88</td>
+                <td>92</td>
+                <td>90</td>
+            </tr>
+            <tr>
+                <td>王五</td>
+                <td>95</td>
+                <td>88</td>
+                <td>92</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="demo">
+    <div class="demo-title">横向合并 (colspan)</div>
+    <table>
+        <tr>
+            <th>姓名</th>
+            <th colspan="2">联系方式</th>
+        </tr>
+        <tr>
+            <td>张三</td>
+            <td>电话：123456</td>
+            <td>邮箱：zhang@example.com</td>
+        </tr>
+        <tr>
+            <td>李四</td>
+            <td>电话：789012</td>
+            <td>邮箱：li@example.com</td>
+        </tr>
+    </table>
+</div>
+
+<div class="demo">
+    <div class="demo-title">纵向合并 (rowspan)</div>
+    <table>
+        <tr>
+            <th>班级</th>
+            <th>姓名</th>
+            <th>成绩</th>
+        </tr>
+        <tr>
+            <td rowspan="2">一班</td>
+            <td>张三</td>
+            <td>90</td>
+        </tr>
+        <tr>
+            <td>李四</td>
+            <td>85</td>
+        </tr>
+        <tr>
+            <td rowspan="2">二班</td>
+            <td>王五</td>
+            <td>92</td>
+        </tr>
+        <tr>
+            <td>赵六</td>
+            <td>88</td>
+        </tr>
+    </table>
+</div>
+
+<div class="demo">
+    <div class="demo-title">复杂表格 - 产品报价单</div>
+    <table>
+        <caption>产品报价单</caption>
+        <thead>
+            <tr>
+                <th>类别</th>
+                <th>产品名称</th>
+                <th>单价</th>
+                <th>数量</th>
+                <th>小计</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td rowspan="2">电子产品</td>
+                <td>手机</td>
+                <td>¥2999</td>
+                <td>1</td>
+                <td>¥2999</td>
+            </tr>
+            <tr>
+                <td>耳机</td>
+                <td>¥199</td>
+                <td>2</td>
+                <td>¥398</td>
+            </tr>
+            <tr>
+                <td>图书</td>
+                <td>编程书籍</td>
+                <td>¥89</td>
+                <td>3</td>
+                <td>¥267</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" style="text-align: right;"><strong>总计：</strong></td>
+                <td><strong>¥3664</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<div class="demo">
+    <div class="demo-title">列分组 (colgroup)</div>
+    <table>
+        <colgroup>
+            <col style="background-color: #ffcccc;">
+            <col style="background-color: #ccffcc;">
+            <col style="background-color: #ccccff;">
+        </colgroup>
+        <tr>
+            <th>第一列</th>
+            <th>第二列</th>
+            <th>第三列</th>
+        </tr>
+        <tr>
+            <td>单元格1</td>
+            <td>单元格2</td>
+            <td>单元格3</td>
+        </tr>
+        <tr>
+            <td>单元格4</td>
+            <td>单元格5</td>
+            <td>单元格6</td>
+        </tr>
+    </table>
+</div>
+
+<div class="theory">
+    <h3>最佳实践</h3>
+    <ul>
+        <li>使用语义化标签：thead、tbody、tfoot（浏览器会自动调整顺序，tfoot可写在任意位置但会在底部渲染）</li>
+        <li>始终为表格添加caption标题</li>
+        <li>使用th表示表头，搜索引擎和辅助技术能更好理解</li>
+        <li>合并单元格时，被合并的单元格要删除对应的td</li>
+        <li>避免用表格做布局，表格应只用于展示表格式数据</li>
+    </ul>
+</div>
+
+</body>
+</html>

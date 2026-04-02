@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>链接和图片</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.8; }
+        h1 { color: #333; border-bottom: 2px solid #9C27B0; padding-bottom: 10px; }
+        h2 { color: #9C27B0; margin-top: 30px; }
+        .theory { background: #f5f5f5; padding: 15px; border-left: 4px solid #9C27B0; margin: 15px 0; }
+        .code-block { background: #272822; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; }
+        .tag { color: #f92672; }
+        .attr { color: #a6e22e; }
+        .value { color: #e6db74; }
+        .comment { color: #75715e; }
+        .demo { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 5px; }
+        .demo-title { background: #9C27B0; color: white; padding: 5px 15px; display: inline-block; border-radius: 3px; margin-bottom: 10px; }
+        pre { margin: 0; }
+        img { max-width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+
+<h1>04 - 链接和图片</h1>
+
+<h2>一、理论知识</h2>
+
+<div class="theory">
+    <p><strong>1. 超链接 (a标签)</strong></p>
+    <p>&lt;a&gt;标签用于创建指向其他页面、文件、位置的链接。</p>
+    <p><strong>主要属性：</strong></p>
+    <ul>
+        <li><strong>href</strong> - 链接目标地址（必填）
+            <ul>
+                <li>外部链接：https://example.com</li>
+                <li>内部页面：page.html</li>
+                <li>锚点链接：#section-id</li>
+                <li>邮箱链接：mailto:email@example.com</li>
+                <li>电话链接：tel:1234567890</li>
+            </ul>
+        </li>
+        <li><strong>target</strong> - 链接打开方式
+            <ul>
+                <li>_self：当前窗口（默认）</li>
+                <li>_blank：新窗口打开</li>
+                <li>_parent：父框架</li>
+                <li>_top：整个窗口</li>
+            </ul>
+        </li>
+        <li><strong>rel</strong> - 与目标的关系（如 noopener、nofollow）</li>
+        <li><strong>download</strong> - 下载链接</li>
+    </ul>
+
+    <p><strong>2. 图片 (img标签)</strong></p>
+    <p>&lt;img&gt;是自闭合标签，用于在页面中插入图片。</p>
+    <p><strong>主要属性：</strong></p>
+    <ul>
+        <li><strong>src</strong> - 图片路径（必填）
+            <ul>
+                <li>相对路径：images/photo.jpg</li>
+                <li>绝对路径：/images/photo.jpg</li>
+                <li>外部URL：https://example.com/image.jpg</li>
+            </ul>
+        </li>
+        <li><strong>alt</strong> - 图片描述（必填，搜索引擎和辅助技术需要）</li>
+        <li><strong>width/height</strong> - 宽高（建议设置，避免页面抖动）</li>
+        <li><strong>loading</strong> - 加载方式（lazy 懒加载）</li>
+        <li><strong>title</strong> - 鼠标悬停显示的文字</li>
+    </ul>
+</div>
+
+<h2>二、链接类型详解</h2>
+
+<div class="theory">
+    <p><strong>绝对路径 vs 相对路径：</strong></p>
+    <ul>
+        <li><strong>绝对路径：</strong>包含完整的地址信息
+            <ul>
+                <li>本地：C:/Users/Name/Documents/image.jpg</li>
+                <li>网络：https://example.com/images/photo.jpg</li>
+            </ul>
+        </li>
+        <li><strong>相对路径：</strong>相对于当前文件的位置
+            <ul>
+                <li>同级：image.jpg</li>
+                <li>子文件夹：images/image.jpg</li>
+                <li>上级文件夹：../image.jpg</li>
+            </ul>
+        </li>
+    </ul>
+
+    <p><strong>链接状态：</strong></p>
+    <ul>
+        <li><strong>未访问：</strong>默认蓝色带下划线</li>
+        <li><strong>已访问：</strong>紫色带下划线</li>
+        <li><strong>活动链接：</strong>红色带下划线</li>
+    </ul>
+</div>
+
+<h2>三、代码示例</h2>
+
+<div class="code-block">
+<pre>
+<span class="comment">&lt;!-- 外部链接 --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="value">"https://www.google.com"</span> <span class="attr">target</span>=<span class="value">"_blank"</span><span class="tag">&gt;</span>打开Google<span class="tag">&lt;/a&gt;</span>
+
+<span class="comment">&lt;!-- 内部链接 --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="value">"about.html"</span><span class="tag">&gt;</span>关于我们<span class="tag">&lt;/a&gt;</span>
+
+<span class="comment">&lt;!-- 锚点链接 --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="value">"#section2"</span><span class="tag">&gt;</span>跳转到第二章<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="value">"section2"</span><span class="tag">&gt;</span>第二章内容<span class="tag">&lt;/div&gt;</span>
+
+<span class="comment">&lt;!-- 图片 --&gt;</span>
+<span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="value">"photo.jpg"</span> <span class="attr">alt</span>=<span class="value">"风景照片"</span> <span class="attr">width</span>=<span class="value">"800"</span> <span class="attr">height</span>=<span class="value">"600"</span><span class="tag">&gt;</span>
+
+<span class="comment">&lt;!-- 带title的图片 --&gt;</span>
+<span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="value">"photo.jpg"</span> <span class="attr">alt</span>=<span class="value">"海边日落"</span> <span class="attr">title</span>=<span class="value">"摄于青岛"</span><span class="tag">&gt;</span>
+</pre>
+</div>
+
+<h2>四、案例演示</h2>
+
+<div class="demo">
+    <div class="demo-title">链接类型</div>
+    <p><a href="https://www.baidu.com" target="_blank" rel="noopener">百度（新窗口打开）</a></p>
+    <p><a href="03-文本格式化.html">本目录下另一个HTML文件</a></p>
+    <p><a href="#bottom">跳转到页面底部（锚点链接）</a></p>
+    <p><a href="mailto:example@example.com">发送邮件</a></p>
+    <p><a href="tel:1234567890">拨打电话</a></p>
+</div>
+
+<div class="demo">
+    <div class="demo-title">图片示例</div>
+    <img src="https://picsum.photos/400/300" alt="随机图片占位" width="400" height="300">
+    <p>使用picsum.photos生成随机图片作为示例</p>
+</div>
+
+<div class="demo">
+    <div class="demo-title">图片 + 链接组合</div>
+    <a href="https://www.baidu.com" target="_blank" rel="noopener">
+        <img src="https://picsum.photos/200/100" alt="点击跳转百度">
+    </a>
+    <p>点击图片可跳转到百度</p>
+</div>
+
+<div class="demo">
+    <div class="demo-title">路径对比</div>
+    <table>
+        <tr><th>路径类型</th><th>示例</th><th>说明</th></tr>
+        <tr><td>相对路径</td><td>images/photo.jpg</td><td>相对于当前文件位置</td></tr>
+        <tr><td>上级目录</td><td>../images/photo.jpg</td><td>从上级目录开始</td></tr>
+        <tr><td>绝对路径</td><td>C:/images/photo.jpg</td><td>完整的本地路径</td></tr>
+        <tr><td>网站路径</td><td>/images/photo.jpg</td><td>从网站根目录开始</td></tr>
+        <tr><td>外部URL</td><td>https://example.com/1.jpg</td><td>完整的网络地址</td></tr>
+    </table>
+</div>
+
+<div class="demo">
+    <div class="demo-title">图片属性演示</div>
+    <img src="https://picsum.photos/300/200?random=1" alt="带alt的图片" title="这是title属性">
+    <p>alt是必须写的，用于图片无法显示时的替代文字，也便于SEO</p>
+    <p>title会在鼠标悬停时显示</p>
+</div>
+
+<div class="theory">
+    <h3>最佳实践</h3>
+    <ul>
+        <li>外部链接使用target="_blank"时，建议添加rel="noopener"防止安全漏洞</li>
+        <li>图片必须提供alt属性，描述图片内容</li>
+        <li>为图片指定width和height避免页面加载抖动</li>
+        <li>使用相对路径便于项目迁移部署</li>
+        <li>长文本链接用title提供额外说明</li>
+    </ul>
+</div>
+
+<div id="bottom">
+    <hr>
+    <p>这是页面底部 - 锚点链接的目标位置</p>
+    <a href="#">回到顶部</a>
+</div>
+
+</body>
+</html>

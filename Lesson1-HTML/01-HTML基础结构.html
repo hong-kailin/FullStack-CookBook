@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML基础结构</title>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.8; }
+        h1 { color: #333; border-bottom: 2px solid #4CAF50; padding-bottom: 10px; }
+        h2 { color: #4CAF50; margin-top: 30px; }
+        h3 { color: #666; }
+        .theory { background: #f5f5f5; padding: 15px; border-left: 4px solid #4CAF50; margin: 15px 0; }
+        .code-block { background: #272822; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; }
+        .tag { color: #f92672; }
+        .attr { color: #a6e22e; }
+        .value { color: #e6db74; }
+        .comment { color: #75715e; }
+        .demo { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 5px; }
+        .demo-title { background: #4CAF50; color: white; padding: 5px 15px; display: inline-block; border-radius: 3px; margin-bottom: 10px; }
+        pre { margin: 0; }
+    </style>
+</head>
+<body>
+
+<h1>01 - HTML基础结构</h1>
+
+<h2>一、理论知识</h2>
+<div class="theory">
+    <p><strong>1. 文档声明（!DOCTYPE）</strong></p>
+    <p>!DOCTYPE声明位于HTML文档的第一行，告知浏览器使用哪种HTML版本来解析页面。</p>
+    <ul>
+        <li>HTML5: &lt;!DOCTYPE html&gt; （最常用，现代网页标准）</li>
+        <li>HTML 4.01: &lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"&gt;</li>
+        <li>XHTML 1.0: &lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"&gt;</li>
+    </ul>
+
+    <p><strong>2. html标签</strong></p>
+    <p>&lt;html&gt;是根元素，包含所有HTML内容。lang属性指定页面语言，对搜索引擎和浏览器有重要意义。</p>
+
+    <p><strong>3. head标签</strong></p>
+    <p>head标签包含页面的元数据（metadata），不会直接显示在页面内容中。</p>
+    <ul>
+        <li>&lt;title&gt; - 页面标题，显示在浏览器标签页</li>
+        <li>&lt;meta&gt; - 提供关于HTML文档的元数据</li>
+        <li>&lt;link&gt; - 链接外部资源（如CSS文件）</li>
+        <li>&lt;style&gt; - 内联CSS样式</li>
+        <li>&lt;script&gt; - 引入JavaScript代码</li>
+    </ul>
+
+    <p><strong>4. body标签</strong></p>
+    <p>body标签包含页面的所有可见内容：文本、图片、链接、表格、表单等。</p>
+</div>
+
+<h2>二、完整HTML文档结构</h2>
+<div class="code-block">
+<pre>
+<span class="comment">&lt;!-- 文档声明 --&gt;</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="comment">&lt;!-- html根元素，lang定义语言 --&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="value">"zh-CN"</span><span class="tag">&gt;</span>
+    <span class="comment">&lt;!-- 头部，包含元数据 --&gt;</span>
+    <span class="tag">&lt;head&gt;</span>
+        <span class="comment">&lt;!-- 字符编码 --&gt;</span;</span>
+        <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="value">"UTF-8"</span><span class="tag">&gt;</span>
+        <span class="comment">&lt;!-- 响应式视口设置 --&gt;</span>
+        <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="value">"viewport"</span> <span class="attr">content</span>=<span class="value">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+        <span class="comment">&lt;!-- 页面标题 --&gt;</span>
+        <span class="tag">&lt;title&gt;</span>页面标题<span class="tag">&lt;/title&gt;</span>
+    <span class="tag">&lt;/head&gt;</span>
+    <span class="comment">&lt;!-- 主体，包含可见内容 --&gt;</span>
+    <span class="tag">&lt;body&gt;</span>
+        页面内容
+    <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span>
+</pre>
+</div>
+
+<h2>三、Meta标签详解</h2>
+<div class="theory">
+    <p><strong>charset:</strong> 字符编码，UTF-8支持全球大部分文字</p>
+    <p><strong>viewport:</strong> 响应式设计必备，控制页面在移动端的缩放</p>
+    <p><strong>name="description":</strong> 页面描述，搜索引擎会显示在搜索结果中</p>
+    <p><strong>name="keywords":</strong> 页面关键词（SEO），已不被主流搜索引擎重视</p>
+    <p><strong>http-equiv:</strong> 模拟HTTP响应头，如刷新、重定向</p>
+</div>
+
+<h2>四、案例演示</h2>
+
+<div class="demo">
+    <div class="demo-title">基础页面结构</div>
+    <p>这是一个最基础的HTML5页面结构。所有HTML文件都应该以此为基础。</p>
+    <p>打开浏览器开发者工具(F12)，在Elements面板中可以查看页面的DOM结构。</p>
+</div>
+
+<div class="demo">
+    <div class="demo-title">带完整Meta信息的页面</div>
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="这是一个HTML学习示例页面">
+        <meta name="keywords" content="HTML, 学习, Web开发">
+        <meta name="author" content="Your Name">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Meta标签示例</title>
+    </head>
+    <body>
+        <h1>看看这个页面的标题</h1>
+        <p>查看浏览器标签页，可以看到标题是"Meta标签示例"</p>
+    </body>
+    </html>
+</div>
+
+<div class="demo">
+    <div class="demo-title">常见错误示例</div>
+    <p><strong>错误1:</strong> 缺少!DOCTYPE声明 - 浏览器会进入怪异模式</p>
+    <p><strong>错误2:</strong> 没有设置charset - 中文可能显示乱码</p>
+    <p><strong>错误3:</strong> head/body顺序错误 - HTML5规范要求head必须在body之前</p>
+</div>
+
+<h2>五、要点总结</h2>
+<div class="theory">
+    <ol>
+        <li>HTML文档以&lt;!DOCTYPE html&gt;声明开始（HTML5标准）</li>
+        <li>&lt;html&gt;是根元素，lang属性有助于搜索引擎和浏览器</li>
+        <li>&lt;head&gt;中的内容不会直接显示，但包含重要元数据</li>
+        <li>&lt;body&gt;包含所有可见的页面内容</li>
+        <li>UTF-8是推荐的字符编码，支持多语言</li>
+    </ol>
+</div>
+
+</body>
+</html>
