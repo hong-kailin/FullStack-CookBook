@@ -3,186 +3,228 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>标题和段落</title>
-    <style>
-        body {
-            font-family: 'Microsoft YaHei', sans-serif;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-            line-height: 1.8;
-        }
-
-        h1 {
-            color: #333;
-            border-bottom: 2px solid #2196F3;
-            padding-bottom: 10px;
-        }
-
-        h2 {
-            color: #2196F3;
-            margin-top: 30px;
-        }
-
-        .theory {
-            background: #f5f5f5;
-            padding: 15px;
-            border-left: 4px solid #2196F3;
-            margin: 15px 0;
-        }
-
-        .code-block {
-            background: #272822;
-            color: #fff;
-            padding: 15px;
-            border-radius: 5px;
-            overflow-x: auto;
-            font-family: 'Consolas', monospace;
-        }
-
-        .tag {
-            color: #f92672;
-        }
-
-        .attr {
-            color: #a6e22e;
-        }
-
-        .value {
-            color: #e6db74;
-        }
-
-        .comment {
-            color: #75715e;
-        }
-
-        .demo {
-            border: 1px solid #ddd;
-            padding: 20px;
-            margin: 10px 0;
-            border-radius: 5px;
-        }
-
-        .demo-title {
-            background: #2196F3;
-            color: white;
-            padding: 5px 15px;
-            display: inline-block;
-            border-radius: 3px;
-            margin-bottom: 10px;
-        }
-
-        pre {
-            margin: 0;
-        }
-    </style>
 </head>
 
 <body>
 
     <h1>02 - 标题和段落</h1>
 
-    <h2>一、理论知识</h2>
+    <h2>一、本章简介</h2>
+    <p>本章介绍HTML中最基本的文本标签：标题和段落。这些标签用于构建网页的文本结构，
+        是任何网页不可或缺的基础元素。</p>
 
-    <div class="theory">
-        <p><strong>1. 标题标签 (h1-h6)</strong></p>
-        <p>HTML提供六个级别的标题标签：&lt;h1&gt;到&lt;h6&gt;</p>
-        <ul>
-            <li>&lt;h1&gt; - 最高级别，通常用于页面主标题，每个页面只用一个h1</li>
-            <li>&lt;h2&gt; - 二级标题，用于主要章节</li>
-            <li>&lt;h3&gt; - 三级标题，用于子章节</li>
-            <li>&lt;h4&gt; - 四级标题</li>
-            <li>&lt;h5&gt; - 五级标题</li>
-            <li>&lt;h6&gt; - 最低级别</li>
-        </ul>
-        <p><strong>重要：</strong>不要用标题标签来变大或加粗文字，标题有语义含义，搜索引擎会据此理解页面结构。</p>
+    <h2>二、标题标签（h1-h6）</h2>
 
-        <p><strong>2. 段落标签 (p)</strong></p>
-        <p>&lt;p&gt;标签定义段落，浏览器会自动在段落前后添加空白间距。</p>
+    <h3>2.1 标签含义</h3>
+    <p><strong>h</strong> 是 <strong>heading</strong> 的缩写，意为"标题"、"页首"。</p>
+    <ul>
+        <li>&lt;h1&gt; 中的数字1-6表示标题的级别，1是最高级，6是最低级</li>
+        <li>heading 源自 "head"（头）+ "ing"（表示动作的名词后缀）</li>
+        <li>类似书籍中的章标题、节标题的概念</li>
+    </ul>
 
-        <p><strong>3. 换行标签 (br)</strong></p>
-        <p>&lt;br&gt;是自闭合标签，用于在文本中强制换行。注意：不要用br来创建段落间距，应该用p标签。</p>
+    <h3>2.2 各级标题的特点</h3>
+    <ul>
+        <li>&lt;h1&gt; - 最高级别标题，页面只能有一个，用于标识页面主题</li>
+        <li>&lt;h2&gt; - 二级标题，用于主要章节</li>
+        <li>&lt;h3&gt; - 三级标题，用于子章节</li>
+        <li>&lt;h4&gt; - 四级标题</li>
+        <li>&lt;h5&gt; - 五级标题</li>
+        <li>&lt;h6&gt; - 最低级别标题</li>
+    </ul>
 
-        <p><strong>4. 水平线 (hr)</strong></p>
-        <p>&lt;hr&gt;是自闭合标签，用于创建水平线，常用于分隔内容。</p>
-    </div>
+    <h3>2.3 代码示例</h3>
+    <pre>
+&lt;h1&gt;一级标题 - 文章主题&lt;/h1&gt;
+&lt;h2&gt;二级标题 - 主要章节&lt;/h2&gt;
+&lt;h3&gt;三级标题 - 子章节&lt;/h3&gt;
+&lt;h4&gt;四级标题&lt;/h4&gt;
+&lt;h5&gt;五级标题&lt;/h5&gt;
+&lt;h6&gt;六级标题&lt;/h6&gt;
+    </pre>
 
-    <h2>二、代码示例</h2>
+    <h3>2.4 浏览器显示效果</h3>
+    <h1>一级标题 - 文章主题（最大）</h1>
+    <h2>二级标题 - 主要章节</h2>
+    <h3>三级标题 - 子章节</h3>
+    <h4>四级标题</h4>
+    <h5>五级标题</h5>
+    <h6>六级标题（最小）</h6>
 
-    <div class="code-block">
-        <pre>
-<span class="comment">&lt;!-- 标题示例 --&gt;</span>
-<span class="tag">&lt;h1&gt;</span>这是一级标题，通常是页面主标题<span class="tag">&lt;/h1&gt;</span>
-<span class="tag">&lt;h2&gt;</span>这是二级标题，用于主要章节<span class="tag">&lt;/h2&gt;</span>
-<span class="tag">&lt;h3&gt;</span>这是三级标题，用于子章节<span class="tag">&lt;/h3&gt;</span>
-<span class="tag">&lt;h4&gt;</span>这是四级标题<span class="tag">&lt;/h4&gt;</span>
-<span class="tag">&lt;h5&gt;</span>这是五级标题<span class="tag">&lt;/h5&gt;</span>
-<span class="tag">&lt;h6&gt;</span>这是六级标题<span class="tag">&lt;/h6&gt;</span>
+    <h2>三、段落标签（p）</h2>
 
-<span class="comment">&lt;!-- 段落示例 --&gt;</span>
-<span class="tag">&lt;p&gt;</span>这是一个段落，浏览器会自动添加上下边距。<span class="tag">&lt;/p&gt;</span>
-<span class="tag">&lt;p&gt;</span>这是另一个独立段落。<span class="tag">&lt;/p&gt;</span>
+    <h3>3.1 标签含义</h3>
+    <p><strong>p</strong> 是 <strong>paragraph</strong> 的缩写，意为"段落"。</p>
+    <ul>
+        <li>paragraph 源自希腊语 "paragraphos"，意思是"写在旁边的标记"</li>
+        <li>在书写和排版中，段落是表达一个完整意思的基本单位</li>
+        <li>&lt;p&gt; 标签定义一个独立的段落</li>
+    </ul>
 
-<span class="comment">&lt;!-- 强制换行 --&gt;</span>
-<span class="tag">&lt;p&gt;</span>这是第一行<span class="tag">&lt;br&gt;</span>这是第二行（使用br换行）<span class="tag">&lt;/p&gt;</span>
+    <h3>3.2 代码示例</h3>
+    <pre>
+&lt;p&gt;这是第一个段落。浏览器会自动在段落前后添加间距。&lt;/p&gt;
+&lt;p&gt;这是第二个段落。每个p标签代表一个独立的段落。&lt;/p&gt;
+    </pre>
 
-<span class="comment">&lt;!-- 水平线 --&gt;</span>
-<span class="tag">&lt;hr&gt;</span>
-</pre>
-    </div>
+    <h3>3.3 浏览器显示效果</h3>
+    <p>这是第一个段落。浏览器会自动在段落前后添加间距，让段落之间有明显的分隔。</p>
+    <p>这是第二个段落。每个p标签代表一个独立的段落，上下之间有明显间距。</p>
 
-    <h2>三、案例演示</h2>
+    <h2>四、换行标签（br）</h2>
 
-    <div class="demo">
-        <div class="demo-title">标题层级展示</div>
-        <h1>一级标题 - 文章主题（每个页面应该只有一个）</h1>
-        <h2>二级标题 - 主要章节</h2>
-        <h3>三级标题 - 子章节内容</h3>
-        <h4>四级标题 - 更细分的条目</h4>
-        <h5>五级标题 - 细节分类</h5>
-        <h6>六级标题 - 最细化的分类</h6>
-    </div>
+    <h3>4.1 标签含义</h3>
+    <p><strong>br</strong> 是 <strong>line break</strong> 的缩写，意为"换行"。</p>
+    <ul>
+        <li>break 在这里的意思是"中断"、"打断"，表示文字从这一行中断，换到下一行继续</li>
+        <li>这是一个单标签，不需要闭合</li>
+        <li>类似于打字机或Word中的"Enter"键产生的效果</li>
+    </ul>
 
-    <div class="demo">
-        <div class="demo-title">段落和换行对比</div>
-        <h3>使用p标签（正确方式）</h3>
-        <p>这是第一个段落。段落会自动在上下留出间距，这是浏览器的默认行为。</p>
-        <p>这是第二个段落。每个段落都是独立的内容块。</p>
+    <h3>4.2 代码示例</h3>
+    <pre>
+&lt;p&gt;第一行文字&lt;br&gt;第二行文字&lt;br&gt;第三行文字&lt;/p&gt;
+    </pre>
 
-        <h3>br换行效果</h3>
-        <p>这是第一行文字<br>这是第二行（用br换行）<br>这是第三行</p>
+    <h3>4.3 浏览器显示效果</h3>
+    <p>第一行文字<br>第二行文字<br>第三行文字</p>
 
-        <h3>hr水平线</h3>
-        <p>上面的内容和下面的内容被水平线分隔</p>
-        <hr>
-        <p>水平线下面的内容</p>
-    </div>
+    <h3>4.4 br与p的区别</h3>
+    <ul>
+        <li>&lt;p&gt;是双标签，&lt;br&gt;是单标签</li>
+        <li>&lt;p&gt;会产生上下间距，&lt;br&gt;不会</li>
+        <li>&lt;p&gt;表示一个完整的段落，&lt;br&gt;只是换行</li>
+        <li>不要用多个&lt;br&gt;来代替段落</li>
+    </ul>
 
-    <div class="demo">
-        <div class="demo-title">实际文章结构示例</div>
-        <h1>如何学习HTML</h1>
-        <p>HTML是超文本标记语言，是构建网页的基础。本文将介绍学习HTML的方法。</p>
+    <h2>五、水平线标签（hr）</h2>
 
-        <h2>第一步：理解基本结构</h2>
-        <p>每个HTML文档都包含!DOCTYPE声明、html、head和body四个基本部分。</p>
+    <h3>5.1 标签含义</h3>
+    <p><strong>hr</strong> 是 <strong>horizontal rule</strong> 的缩写，意为"水平尺"、"水平线"。</p>
+    <ul>
+        <li>horizontal 来自希腊语 "horizon"，意思是"地平线的"，引申为"水平的"</li>
+        <li>rule 是"尺子"、"规则"的意思</li>
+        <li>horizontal rule 字面意思就是"水平方向的尺子线"</li>
+        <li>在排版中，水平线常用于分隔内容</li>
+    </ul>
 
-        <h2>第二步：掌握常用标签</h2>
-        <p>需要掌握的标签包括：标题标签(h1-h6)、段落标签(p)、链接标签(a)、图片标签(img)等。</p>
+    <h3>5.2 代码示例</h3>
+    <pre>
+&lt;p&gt;上面的内容&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;下面的内容&lt;/p&gt;
+    </pre>
 
-        <h2>第三步：动手实践</h2>
-        <p>学习编程最重要的是动手实践。多写代码，多调试，逐步掌握HTML。</p>
-    </div>
+    <h3>5.3 浏览器显示效果</h3>
+    <p>上面的内容</p>
+    <hr>
+    <p>下面的内容</p>
 
-    <div class="theory">
-        <h3>SEO提示</h3>
-        <ul>
-            <li>每个页面应该只有一个h1标签，包含页面核心主题</li>
-            <li>标题要按层级使用，不要跳级（如不要直接从h1跳到h4）</li>
-            <li>标题应该简洁明了，包含关键词</li>
-            <li>搜索引擎会依据标题判断页面内容的重要性和结构</li>
-        </ul>
-    </div>
+    <h2>六、综合示例</h2>
+
+    <h3>6.1 典型文章结构</h3>
+    <pre>
+&lt;h1&gt;如何学习HTML&lt;/h1&gt;
+
+&lt;p&gt;HTML是超文本标记语言，是构建网页的基础。&lt;/p&gt;
+
+&lt;h2&gt;第一步：了解基本概念&lt;/h2&gt;
+&lt;p&gt;HTML使用标签来描述页面的结构...&lt;/p&gt;
+
+&lt;h2&gt;第二步：动手实践&lt;/h2&gt;
+&lt;p&gt;学习编程最重要的是多动手练习...&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;p&gt;版权所有，转载须注明出处&lt;/p&gt;
+    </pre>
+
+    <h3>6.2 实际显示效果</h3>
+    <h1>如何学习HTML</h1>
+    <p>HTML是超文本标记语言，是构建网页的基础。本文将介绍学习HTML的方法和技巧。</p>
+
+    <h2>第一步：了解基本概念</h2>
+    <p>HTML使用标签来描述页面的结构。每个标签都有特定的含义和用途。</p>
+
+    <h2>第二步：动手实践</h2>
+    <p>学习编程最重要的是多动手练习。多写代码，多调试，逐步掌握HTML的用法。</p>
+
+    <hr>
+    <p>版权所有，转载须注明出处</p>
+
+    <h2>七、本章标签汇总</h2>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>标签</th>
+            <th>英文全称</th>
+            <th>中文含义</th>
+            <th>说明</th>
+        </tr>
+        <tr>
+            <td>&lt;h1&gt; ~ &lt;h6&gt;</td>
+            <td>heading</td>
+            <td>标题</td>
+            <td>6个级别的标题，h1最大，h6最小</td>
+        </tr>
+        <tr>
+            <td>&lt;p&gt;</td>
+            <td>paragraph</td>
+            <td>段落</td>
+            <td>定义一个段落，自动产生上下间距</td>
+        </tr>
+        <tr>
+            <td>&lt;br&gt;</td>
+            <td>line break</td>
+            <td>换行</td>
+            <td>强制换行，单标签，无间距</td>
+        </tr>
+        <tr>
+            <td>&lt;hr&gt;</td>
+            <td>horizontal rule</td>
+            <td>水平线</td>
+            <td>创建一条水平分隔线，单标签</td>
+        </tr>
+    </table>
+
+    <h2>八、注意事项</h2>
+
+    <h3>8.1 标题使用原则</h3>
+    <ul>
+        <li>每个页面应该只有一个&lt;h1&gt;标签</li>
+        <li>标题要按层级使用，不要跳级（如不要从h1直接跳到h4）</li>
+        <li>不要用标题标签来变大或加粗文字，应该用CSS实现</li>
+        <li>标题要有语义含义，搜索引擎会根据标题理解页面结构</li>
+    </ul>
+
+    <h3>8.2 段落使用原则</h3>
+    <ul>
+        <li>每个&lt;p&gt;标签代表一个完整的段落</li>
+        <li>不要用&lt;br&gt;标签来创建段落间的间距</li>
+        <li>段落之间自然产生的间距已经足够区分内容</li>
+    </ul>
+
+    <h3>8.3 常见错误</h3>
+    <p><strong>错误1：</strong>在一个页面使用多个h1</p>
+    <pre>
+&lt;h1&gt;页面标题1&lt;/h1&gt;
+...
+&lt;h1&gt;这是另一个h1，错误！&lt;/h1&gt;
+    </pre>
+
+    <p><strong>错误2：</strong>跳过标题层级</p>
+    <pre>
+&lt;h1&gt;一级标题&lt;/h1&gt;
+&lt;h4&gt;直接跳到四级标题，错误！应该用h2、h3&lt;/h4&gt;
+    </pre>
+
+    <p><strong>错误3：</strong>用br代替段落</p>
+    <pre>
+&lt;p&gt;第一段文字&lt;/p&gt;
+&lt;br&gt;&lt;br&gt;
+&lt;p&gt;第二段文字&lt;/p&gt;
+    </pre>
 
 </body>
 
