@@ -1,184 +1,603 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>文本格式化</title>
-    <style>
-        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.8; }
-        h1 { color: #333; border-bottom: 2px solid #FF9800; padding-bottom: 10px; }
-        h2 { color: #FF9800; margin-top: 30px; }
-        .theory { background: #f5f5f5; padding: 15px; border-left: 4px solid #FF9800; margin: 15px 0; }
-        .code-block { background: #272822; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; }
-        .tag { color: #f92672; }
-        .attr { color: #a6e22e; }
-        .value { color: #e6db74; }
-        .comment { color: #75715e; }
-        .demo { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 5px; }
-        .demo-title { background: #FF9800; color: white; padding: 5px 15px; display: inline-block; border-radius: 3px; margin-bottom: 10px; }
-        pre { margin: 0; }
-        table { border-collapse: collapse; width: 100%; margin: 15px 0; }
-        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
-        th { background: #FF9800; color: white; }
-    </style>
 </head>
+
 <body>
 
-<h1>03 - 文本格式化</h1>
+    <h1>03 - 文本格式化</h1>
 
-<h2>一、理论知识</h2>
+    <h2>一、本章简介</h2>
+    <p>本章介绍HTML中的文本格式化标签。这些标签用于改变文本的显示效果，包括字体样式、强调效果、引用、代码等。理解每个标签的语义含义对于编写结构良好的网页至关重要。</p>
 
-<div class="theory">
-    <p><strong>文本格式化标签</strong>用于改变文本的显示效果，分为物理样式（视觉）和逻辑样式（语义）两大类。</p>
-    
-    <p><strong>物理样式标签（直接效果）：</strong></p>
+    <h2>二、基本字体标签</h2>
+
+    <h3>2.1 粗体标签（b 和 strong）</h3>
+
+    <h4>标签含义</h4>
+    <p><strong>b</strong> 是 <strong>bold</strong> 的缩写，意为"粗体"、"加粗"。</p>
     <ul>
-        <li>&lt;b&gt; - 粗体文本</li>
-        <li>&lt;i&gt; - 斜体文本</li>
-        <li>&lt;u&gt; - 下划线文本</li>
-        <li>&lt;s&gt; - 删除线文本</li>
-        <li>&lt;small&gt; - 小号文本</li>
-        <li>&lt;sub&gt; - 下标文本</li>
-        <li>&lt;sup&gt; - 上标文本</li>
+        <li>bold 源自古英语 "bald"，意思是"勇敢的"、"突出的"</li>
+        <li>在排版中，bold 表示字体比正文字体更粗更黑，用于强调</li>
+        <li>物理样式标签，仅表示视觉上的加粗效果</li>
     </ul>
 
-    <p><strong>语义样式标签（强调含义）：</strong></p>
+    <p><strong>strong</strong> 意为"强壮的"、"强调的"、"重要的"。</p>
     <ul>
-        <li>&lt;strong&gt; - 重要文本（默认加粗）</li>
-        <li>&lt;em&gt; - 强调文本（默认斜体）</li>
-        <li>&lt;mark&gt; - 标记/高亮文本</li>
-        <li>&lt;ins&gt; - 插入文本（默认下划线）</li>
-        <li>&lt;del&gt; - 删除文本（默认删除线）</li>
-        <li>&lt;abbr&gt; - 缩写</li>
-        <li>&lt;blockquote&gt; - 块引用</li>
-        <li>&lt;q&gt; - 短引用</li>
-        <li>&lt;cite&gt; - 作品标题</li>
-        <li>&lt;address&gt; - 联系信息</li>
-        <li>&lt;code&gt; - 代码片段</li>
-        <li>&lt;pre&gt; - 预格式化文本</li>
-        <li>&lt;kbd&gt; - 键盘输入</li>
-        <li>&lt;samp&gt; - 样本输出</li>
-        <li>&lt;var&gt; - 变量</li>
+        <li>strong 是英语单词，本身就是"强"的含义</li>
+        <li>语义标签，表示内容的重要性</li>
+        <li>浏览器默认显示为粗体，但语义与 b 不同</li>
     </ul>
-</div>
 
-<h2>二、标签对照表</h2>
-<table>
-    <tr><th>标签</th><th>作用</th><th>示例</th></tr>
-    <tr><td>&lt;b&gt;</td><td>粗体</td><td><b>粗体文字</b></td></tr>
-    <tr><td>&lt;strong&gt;</td><td>重要（语义）</td><td><strong>重要文字</strong></td></tr>
-    <tr><td>&lt;i&gt;</td><td>斜体</td><td><i>斜体文字</i></td></tr>
-    <tr><td>&lt;em&gt;</td><td>强调（语义）</td><td><em>强调文字</em></td></tr>
-    <tr><td>&lt;u&gt;</td><td>下划线</td><td><u>下划线文字</u></td></tr>
-    <tr><td>&lt;s&gt;</td><td>删除线</td><td><s>删除线文字</s></td></tr>
-    <tr><td>&lt;del&gt;</td><td>删除（语义）</td><td><del>删除的文字</del></td></tr>
-    <tr><td>&lt;ins&gt;</td><td>插入（语义）</td><td><ins>插入的文字</ins></td></tr>
-    <tr><td>&lt;mark&gt;</td><td>高亮</td><td><mark>高亮文字</mark></td></tr>
-    <tr><td>&lt;small&gt;</td><td>小号</td><td><small>小号文字</small></td></tr>
-    <tr><td>&lt;sub&gt;</td><td>下标</td><td>水 H<sub>2</sub>O</td></tr>
-    <tr><td>&lt;sup&gt;</td><td>上标</td><td>10<sup>2</sup> = 100</td></tr>
-</table>
+    <h4>代码示例</h4>
+    <pre>
+&lt;b&gt;这是粗体文字&lt;/b&gt;
+&lt;strong&gt;这是重要文字，表示强调&lt;/strong&gt;
+    </pre>
 
-<h2>三、代码示例</h2>
-
-<div class="code-block">
-<pre>
-<span class="comment">&lt;!-- 基础格式化 --&gt;</span>
-<span class="tag">&lt;b&gt;</span>粗体文本<span class="tag">&lt;/b&gt;</span>
-<span class="tag">&lt;strong&gt;</span>重要文本<span class="tag">&lt;/strong&gt;</span>
-<span class="tag">&lt;i&gt;</span>斜体文本<span class="tag">&lt;/i&gt;</span>
-<span class="tag">&lt;em&gt;</span>强调文本<span class="tag">&lt;/em&gt;</span>
-<span class="tag">&lt;u&gt;</span>下划线文本<span class="tag">&lt;/u&gt;</span>
-<span class="tag">&lt;s&gt;</span>删除线文本<span class="tag">&lt;/s&gt;</span>
-
-<span class="comment">&lt;!-- 上下标 --&gt;</span>
-<span class="tag">&lt;p&gt;</span>水的化学式：H<span class="tag">&lt;sub&gt;</span>2<span class="tag">&lt;/sub&gt;</span>O<span class="tag">&lt;/p&gt;</span>
-<span class="tag">&lt;p&gt;</span>平方：x<span class="tag">&lt;sup&gt;</span>2<span class="tag">&lt;/sup&gt;</span><span class="tag">&lt;/p&gt;</span>
-
-<span class="comment">&lt;!-- 引用 --&gt;</span>
-<span class="tag">&lt;blockquote&gt;</span>这是块引用，会缩进显示<span class="tag">&lt;/blockquote&gt;</span>
-<span class="tag">&lt;q&gt;</span>这是短引用，会自动加引号<span class="tag">&lt;/q&gt;</span>
-
-<span class="comment">&lt;!-- 代码相关 --&gt;</span>
-<span class="tag">&lt;code&gt;</span>console.log('Hello')<span class="tag">&lt;/code&gt;</span>
-<span class="tag">&lt;pre&gt;</span>预格式化文本，保留空格和换行<span class="tag">&lt;/pre&gt;</span>
-
-<span class="comment">&lt;!-- 缩写 --&gt;</span>
-<span class="tag">&lt;abbr</span> <span class="attr">title</span>=<span class="value">"HyperText Markup Language"</span><span class="tag">&gt;</span>HTML<span class="tag">&lt;/abbr&gt;</span>
-</pre>
-</div>
-
-<h2>四、案例演示</h2>
-
-<div class="demo">
-    <div class="demo-title">常用文本格式化</div>
+    <h4>浏览器显示效果</h4>
     <p><b>这是粗体文字（b标签）</b></p>
-    <p><strong>这是重要文字（strong标签）</strong> - 语义上表示重要</p>
+    <p><strong>这是重要文字，表示强调（strong标签）</strong></p>
+
+    <h4>b 与 strong 的区别</h4>
+    <ul>
+        <li>&lt;b&gt; 是物理样式标签，仅用于改变外观</li>
+        <li>&lt;strong&gt; 是语义标签，表示内容的重要性</li>
+        <li>两者视觉效果相似，但含义不同</li>
+        <li>建议优先使用 strong，因为它对搜索引擎和屏幕阅读器更有意义</li>
+    </ul>
+
+    <h3>2.2 斜体标签（i 和 em）</h3>
+
+    <h4>标签含义</h4>
+    <p><strong>i</strong> 是 <strong>italic</strong> 的缩写，意为"斜体"、"意大利体"。</p>
+    <ul>
+        <li>italic 源自"意大利的"，最初指意大利人书写字体的风格</li>
+        <li>在排版中用于书名、外来语、术语等</li>
+        <li>物理样式标签，仅表示视觉上的斜体效果</li>
+    </ul>
+
+    <p><strong>em</strong> 是 <strong>emphasis</strong> 的缩写，意为"强调"。</p>
+    <ul>
+        <li>emphasis 源自希腊语 "emphasis"，意思是"重点"、"强调"</li>
+        <li>语义标签，表示内容的语调或重点</li>
+        <li>浏览器默认显示为斜体，但语义与 i 不同</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;i&gt;这是斜体文字&lt;/i&gt;
+&lt;em&gt;这是强调文字，表示语调变化&lt;/em&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
     <p><i>这是斜体文字（i标签）</i></p>
-    <p><em>这是强调文字（em标签）</em> - 语义上表示强调</p>
-    <p><u>这是下划线文字</u></p>
-    <p><s>这是删除线文字</s></p>
-    <p><mark>这是高亮文字</mark></p>
-    <p><small>这是小号文字</small></p>
-</div>
+    <p><em>这是强调文字，表示语调变化（em标签）</em></p>
 
-<div class="demo">
-    <div class="demo-title">上下标应用</div>
+    <h3>2.3 下划线标签（u）</h3>
+
+    <h4>标签含义</h4>
+    <p><strong>u</strong> 是 <strong>underline</strong> 的缩写，意为"下划线"。</p>
+    <ul>
+        <li>underline 由 "under"（在...下面）+ "line"（线）组成</li>
+        <li>表示文字下方的线条</li>
+        <li>注意：在现代网页中，下划线通常表示链接，不要滥用</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;u&gt;这是下划线文字&lt;/u&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p><u>这是下划线文字（u标签）</u></p>
+
+    <h3>2.4 删除线标签（s 和 del）</h3>
+
+    <h4>标签含义</h4>
+    <p><strong>s</strong> 是 <strong>strikethrough</strong> 的缩写，意为"删除线"。</p>
+    <ul>
+        <li>strikethrough 直译是"划过去"，表示文字上有一条线</li>
+        <li>物理样式标签，仅表示视觉上的删除效果</li>
+        <li>用于表示不再准确或已过时的信息</li>
+    </ul>
+
+    <p><strong>del</strong> 是 <strong>deleted</strong> 的缩写，意为"已删除的"。</p>
+    <ul>
+        <li>deleted 是"删除"的过去分词形式</li>
+        <li>语义标签，表示文档中的删除部分</li>
+        <li>常与 ins 标签配合使用，表示文档的修改</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;s&gt;原价：¥199&lt;/s&gt;
+&lt;del&gt;已删除的内容&lt;/del&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p><s>原价：¥199（s标签）</s></p>
+    <p><del>已删除的内容（del标签）</del></p>
+
+    <h2>三、上下标标签</h2>
+
+    <h3>3.1 下标标签（sub）</h3>
+
+    <p><strong>sub</strong> 是 <strong>subscript</strong> 的缩写，意为"下标"。</p>
+    <ul>
+        <li>sub 是 "subscript" 的简写</li>
+        <li>subscript 源自拉丁语 "subscribere"，"写在下面"的意思</li>
+        <li>用于化学式、数学公式等</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;p&gt;水的化学式：H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;
+&lt;p&gt;水的化学式：H₂O&lt;/p&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p>水的化学式：H<sub>2</sub>O</p>
+
+    <h3>3.2 上标标签（sup）</h3>
+
+    <p><strong>sup</strong> 是 <strong>superscript</strong> 的缩写，意为"上标"。</p>
+    <ul>
+        <li>sup 是 "superscript" 的简写</li>
+        <li>superscript 源自拉丁语 "superscribere"，"写在上面"的意思</li>
+        <li>用于指数、序号、注释等</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;p&gt;10的平方：10&lt;sup&gt;2&lt;/sup&gt; = 100&lt;/p&gt;
+&lt;p&gt;10的平方：10² = 100&lt;/p&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p>10的平方：10<sup>2</sup> = 100</p>
+
+    <h3>3.3 上下标应用示例</h3>
+    <pre>
+&lt;p&gt;数学公式：x&lt;sup&gt;2&lt;/sup&gt; + y&lt;sup&gt;2&lt;/sup&gt; = z&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;
+&lt;p&gt;化学公式：CO&lt;sub&gt;2&lt;/sub&gt;（二氧化碳）&lt;/p&gt;
+&lt;p&gt;日期：2024年&lt;sup&gt;1&lt;/sup&gt;/&lt;sub&gt;12&lt;/sub&gt;&lt;/p&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
     <p>数学公式：x<sup>2</sup> + y<sup>2</sup> = z<sup>2</sup></p>
-    <p>化学公式：H<sub>2</sub>O（水）、CO<sub>2</sub>（二氧化碳）</p>
+    <p>化学公式：CO<sub>2</sub>（二氧化碳）</p>
     <p>日期：2024年<sup>1</sup>/<sub>12</sub></p>
-</div>
 
-<div class="demo">
-    <div class="demo-title">引用示例</div>
+    <h2>四、标记和插入删除标签</h2>
+
+    <h3>4.1 高亮标签（mark）</h3>
+
+    <p><strong>mark</strong> 意为"标记"、"荧光笔效果"。</p>
+    <ul>
+        <li>mark 是英语单词，就是"标记"的意思</li>
+        <li>类似荧光笔在纸上标记的效果</li>
+        <li>用于引起读者注意的内容</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;mark&gt;这是高亮文字&lt;/mark&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p><mark>这是高亮文字（mark标签）</mark></p>
+
+    <h3>4.2 插入标签（ins）</h3>
+
+    <p><strong>ins</strong> 是 <strong>inserted</strong> 的缩写，意为"插入的"。</p>
+    <ul>
+        <li>inserted 是"插入"的过去分词形式</li>
+        <li>语义标签，表示文档中添加的新内容</li>
+        <li>浏览器默认显示为下划线</li>
+        <li>常与 del 配合使用，表示文档的修订</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;p&gt;原价：&lt;del&gt;¥199&lt;/del&gt; 现价：&lt;ins&gt;¥159&lt;/ins&gt;&lt;/p&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p>原价：<del>¥199</del> 现价：<ins>¥159</ins></p>
+
+    <h3>4.3 small 标签</h3>
+
+    <p><strong>small</strong> 意为"小号的"、"小字体"。</p>
+    <ul>
+        <li>small 是英语单词，就是"小"的意思</li>
+        <li>用于声明、版权信息等次要文字</li>
+        <li>HTML5 中表示"小字"或"不重要的注释"</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;p&gt;正文内容...&lt;/p&gt;
+&lt;p&gt;&lt;small&gt;以上内容仅供参考，版权归作者所有&lt;/small&gt;&lt;/p&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p>正文内容...</p>
+    <p><small>以上内容仅供参考，版权归作者所有（small标签）</small></p>
+
+    <h2>五、引用标签</h2>
+
+    <h3>5.1 块引用标签（blockquote）</h3>
+
+    <p><strong>blockquote</strong> 是 <strong>block quote</strong> 的缩写，意为"块引用"。</p>
+    <ul>
+        <li>block 意为"块"，quote 意为"引用"</li>
+        <li>用于引用较长的文本内容</li>
+        <li>浏览器通常会缩进显示</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;blockquote&gt;
+    &lt;p&gt;这是引用的一段文字。&lt;/p&gt;
+    &lt;p&gt;可以包含多个段落。&lt;/p&gt;
+&lt;/blockquote&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
     <blockquote>
-        <p>块引用blockquote会创建一个独立的引用块，内容会缩进显示。这适合引用较长的文本内容。</p>
+        <p>这是块引用的内容。浏览器通常会缩进显示这段引用文字。</p>
         <p>可以包含多个段落。</p>
     </blockquote>
 
-    <p>这是短引用：<q>鲁迅说："时间就像海绵里的水，只要愿意挤，总还是有的。"</q></p>
-    
-    <p><cite>《呐喊》</cite>是鲁迅的短篇小说集。</p>
-    
-    <address>
-        联系地址：北京市朝阳区某街道<br>
-        邮箱：example@example.com
-    </address>
-</div>
+    <h3>5.2 短引用标签（q）</h3>
 
-<div class="demo">
-    <div class="demo-title">代码格式化</div>
-    <p>内联代码：<code>console.log("Hello World")</code></p>
-    
-    <p>预格式化文本（保留空格和换行）：</p>
+    <p><strong>q</strong> 是 <strong>quote</strong> 的缩写，意为"引用"。</p>
+    <ul>
+        <li>quote 是"引用"的意思</li>
+        <li>用于短引用，浏览器会自动添加引号</li>
+        <li>适用于句子或短语级别的引用</li>
+    </ul>
+
+    <h4>代码示例</h4>
     <pre>
-function greet(name) {
-    console.log("Hello, " + name + "!");
+&lt;p&gt;俗话说：&lt;q&gt;熟能生巧&lt;/q&gt;。&lt;/p&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p>俗话说：<q>熟能生巧</q>。</p>
+
+    <h3>5.3 引用来源标签（cite）</h3>
+
+    <p><strong>cite</strong> 是 <strong>citation</strong> 的缩写，意为"引用"、"出处"。</p>
+    <ul>
+        <li>citation 源自拉丁语 "citare"，意思是"引用"、"召唤"</li>
+        <li>用于标记作品标题（书名、电影名、歌曲名等）</li>
+        <li>浏览器通常以斜体显示</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;p&gt;&lt;cite&gt;《呐喊》&lt;/cite&gt;是鲁迅的短篇小说集。&lt;/p&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p><cite>《呐喊》</cite>是鲁迅的短篇小说集。</p>
+
+    <h3>5.4 地址标签（address）</h3>
+
+    <p><strong>address</strong> 意为"地址"、"联系信息"。</p>
+    <ul>
+        <li>address 源自拉丁语 "adaptare"，意思是"使适应"</li>
+        <li>用于标记联系信息（地址、邮箱、电话等）</li>
+        <li>通常以斜体显示</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;address&gt;
+    作者：张三&lt;br&gt;
+    邮箱：zhang@example.com&lt;br&gt;
+    地址：北京市朝阳区某街道
+&lt;/address&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <address>
+        作者：张三<br>
+        邮箱：zhang@example.com<br>
+        地址：北京市朝阳区某街道
+    </address>
+
+    <h2>六、代码相关标签</h2>
+
+    <h3>6.1 内联代码标签（code）</h3>
+
+    <p><strong>code</strong> 意为"代码"。</p>
+    <ul>
+        <li>code 是英语单词，就是"代码"的意思</li>
+        <li>用于标记行内的代码片段</li>
+        <li>浏览器通常以等宽字体显示</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;p&gt;使用&lt;code&gt;console.log()&lt;/code&gt;输出信息。&lt;/p&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p>使用<code>console.log()</code>输出信息。</p>
+
+    <h3>6.2 预格式化标签（pre）</h3>
+
+    <p><strong>pre</strong> 是 <strong>preformatted</strong> 的缩写，意为"预格式化的"。</p>
+    <ul>
+        <li>pre 是"预先"的意思，formatted 是"格式化"的意思</li>
+        <li>保留文本中的空格和换行</li>
+        <li>常用于显示代码块</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;pre&gt;
+function sayHello() {
+    console.log("Hello!");
+    return true;
+}
+&lt;/pre&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <pre>
+function sayHello() {
+    console.log("Hello!");
     return true;
 }</pre>
 
-    <p>键盘输入：<kbd>Ctrl</kbd> + <kbd>C</kbd> 复制</p>
-    <p>样本输出：<samp>Error: File not found</samp></p>
-    <p>变量：<var>x</var> + <var>y</var> = <var>z</var></p>
-</div>
+    <h3>6.3 键盘输入标签（kbd）</h3>
 
-<div class="demo">
-    <div class="demo-title">缩写示例</div>
-    <p><abbr title="HyperText Markup Language">HTML</abbr> 是网页标记语言</p>
-    <p><abbr title="Cascading Style Sheets">CSS</abbr> 用于控制页面样式</p>
-    <p><abbr title="JavaScript">JS</abbr> 用于实现页面交互</p>
-    <p>鼠标悬停在缩写上可以看到完整含义</p>
-</div>
-
-<div class="theory">
-    <h3>最佳实践</h3>
+    <p><strong>kbd</strong> 是 <strong>keyboard</strong> 的缩写，意为"键盘"。</p>
     <ul>
-        <li>优先使用语义标签（strong、em）而非物理标签（b、i），便于搜索引擎和辅助技术理解</li>
-        <li>strong表示重要性，em表示强调，两者语义不同</li>
-        <li>pre标签用于显示代码，保持原始格式</li>
-        <li>abbr标签配合title属性提供缩写解释</li>
+        <li>keyboard 就是"键盘"的意思</li>
+        <li>用于标记键盘按键</li>
+        <li>浏览器通常以等宽字体显示</li>
     </ul>
-</div>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;p&gt;按&lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;C&lt;/kbd&gt;复制。&lt;/p&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p>按<kbd>Ctrl</kbd> + <kbd>C</kbd>复制。</p>
+
+    <h3>6.4 样本输出标签（samp）</h3>
+
+    <p><strong>samp</strong> 是 <strong>sample</strong> 的缩写，意为"样本"、"示例"。</p>
+    <ul>
+        <li>sample 是"样本"、"例子"的意思</li>
+        <li>用于标记程序或系统的示例输出</li>
+        <li>浏览器通常以等宽字体显示</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;p&gt;错误信息：&lt;samp&gt;Error: File not found&lt;/samp&gt;&lt;/p&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p>错误信息：<samp>Error: File not found</samp></p>
+
+    <h3>6.5 变量标签（var）</h3>
+
+    <p><strong>var</strong> 是 <strong>variable</strong> 的缩写，意为"变量"。</p>
+    <ul>
+        <li>variable 源自拉丁语 "variabilis"，意思是"可变的"</li>
+        <li>用于标记数学表达式或代码中的变量</li>
+        <li>浏览器通常以斜体显示</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;p&gt;变量 x 和 y 的关系：&lt;var&gt;x&lt;/var&gt; + &lt;var&gt;y&lt;/var&gt; = &lt;var&gt;z&lt;/var&gt;&lt;/p&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p>变量 x 和 y 的关系：<var>x</var> + <var>y</var> = <var>z</var></p>
+
+    <h2>七、缩写标签</h2>
+
+    <h3>7.1 abbr 标签</h3>
+
+    <p><strong>abbr</strong> 是 <strong>abbreviation</strong> 的缩写，意为"缩写"。</p>
+    <ul>
+        <li>abbreviation 源自拉丁语 "abbreviare"，意思是"缩短"</li>
+        <li>用于标记缩写词或首字母缩写</li>
+        <li>配合 title 属性显示完整含义</li>
+        <li>鼠标悬停时显示完整文字</li>
+    </ul>
+
+    <h4>代码示例</h4>
+    <pre>
+&lt;p&gt;&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;是网页标记语言。&lt;/p&gt;
+&lt;p&gt;&lt;abbr title="Cascading Style Sheets"&gt;CSS&lt;/abbr&gt;用于控制页面样式。&lt;/p&gt;
+&lt;p&gt;&lt;abbr title="JavaScript"&gt;JS&lt;/abbr&gt;用于页面交互。&lt;/p&gt;
+    </pre>
+
+    <h4>浏览器显示效果</h4>
+    <p><abbr title="HyperText Markup Language">HTML</abbr>是网页标记语言。</p>
+    <p><abbr title="Cascading Style Sheets">CSS</abbr>用于控制页面样式。</p>
+    <p><abbr title="JavaScript">JS</abbr>用于页面交互。</p>
+    <p>（鼠标悬停在缩写词上可查看完整含义）</p>
+
+    <h2>八、标签汇总表</h2>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>标签</th>
+            <th>英文全称</th>
+            <th>中文含义</th>
+            <th>类别</th>
+        </tr>
+        <tr>
+            <td>&lt;b&gt;</td>
+            <td>bold</td>
+            <td>粗体</td>
+            <td>物理样式</td>
+        </tr>
+        <tr>
+            <td>&lt;strong&gt;</td>
+            <td>strong</td>
+            <td>强调/重要</td>
+            <td>语义标签</td>
+        </tr>
+        <tr>
+            <td>&lt;i&gt;</td>
+            <td>italic</td>
+            <td>斜体</td>
+            <td>物理样式</td>
+        </tr>
+        <tr>
+            <td>&lt;em&gt;</td>
+            <td>emphasis</td>
+            <td>强调</td>
+            <td>语义标签</td>
+        </tr>
+        <tr>
+            <td>&lt;u&gt;</td>
+            <td>underline</td>
+            <td>下划线</td>
+            <td>物理样式</td>
+        </tr>
+        <tr>
+            <td>&lt;s&gt;</td>
+            <td>strikethrough</td>
+            <td>删除线</td>
+            <td>物理样式</td>
+        </tr>
+        <tr>
+            <td>&lt;del&gt;</td>
+            <td>deleted</td>
+            <td>已删除</td>
+            <td>语义标签</td>
+        </tr>
+        <tr>
+            <td>&lt;ins&gt;</td>
+            <td>inserted</td>
+            <td>已插入</td>
+            <td>语义标签</td>
+        </tr>
+        <tr>
+            <td>&lt;sub&gt;</td>
+            <td>subscript</td>
+            <td>下标</td>
+            <td>特殊文本</td>
+        </tr>
+        <tr>
+            <td>&lt;sup&gt;</td>
+            <td>superscript</td>
+            <td>上标</td>
+            <td>特殊文本</td>
+        </tr>
+        <tr>
+            <td>&lt;mark&gt;</td>
+            <td>mark</td>
+            <td>标记/高亮</td>
+            <td>语义标签</td>
+        </tr>
+        <tr>
+            <td>&lt;small&gt;</td>
+            <td>small</td>
+            <td>小号</td>
+            <td>物理样式</td>
+        </tr>
+        <tr>
+            <td>&lt;blockquote&gt;</td>
+            <td>block quote</td>
+            <td>块引用</td>
+            <td>引用标签</td>
+        </tr>
+        <tr>
+            <td>&lt;q&gt;</td>
+            <td>quote</td>
+            <td>短引用</td>
+            <td>引用标签</td>
+        </tr>
+        <tr>
+            <td>&lt;cite&gt;</td>
+            <td>citation</td>
+            <td>引用/出处</td>
+            <td>引用标签</td>
+        </tr>
+        <tr>
+            <td>&lt;address&gt;</td>
+            <td>address</td>
+            <td>地址</td>
+            <td>语义标签</td>
+        </tr>
+        <tr>
+            <td>&lt;code&gt;</td>
+            <td>code</td>
+            <td>代码</td>
+            <td>代码标签</td>
+        </tr>
+        <tr>
+            <td>&lt;pre&gt;</td>
+            <td>preformatted</td>
+            <td>预格式化</td>
+            <td>代码标签</td>
+        </tr>
+        <tr>
+            <td>&lt;kbd&gt;</td>
+            <td>keyboard</td>
+            <td>键盘</td>
+            <td>代码标签</td>
+        </tr>
+        <tr>
+            <td>&lt;samp&gt;</td>
+            <td>sample</td>
+            <td>样本</td>
+            <td>代码标签</td>
+        </tr>
+        <tr>
+            <td>&lt;var&gt;</td>
+            <td>variable</td>
+            <td>变量</td>
+            <td>代码标签</td>
+        </tr>
+        <tr>
+            <td>&lt;abbr&gt;</td>
+            <td>abbreviation</td>
+            <td>缩写</td>
+            <td>语义标签</td>
+        </tr>
+    </table>
+
+    <h2>九、注意事项</h2>
+
+    <h3>9.1 物理样式 vs 语义标签</h3>
+    <p>HTML4 时期主要使用物理样式标签（b、i、u、s），HTML5 引入了更多语义标签。推荐：</p>
+    <ul>
+        <li>需要表达语义时（如重要、强调），使用语义标签（strong、em）</li>
+        <li>仅需要视觉样式时，可使用物理样式标签或CSS</li>
+        <li>语义标签对搜索引擎优化（SEO）和屏幕阅读器更友好</li>
+    </ul>
+
+    <h3>9.2 常见错误</h3>
+    <p><strong>错误1：</strong>使用 b 标签代替 strong</p>
+    <pre>
+&lt;p&gt;&lt;b&gt;重要：&lt;/b&gt;请注意...&lt;/p&gt;  &lt;!-- 不推荐 --&gt;
+&lt;p&gt;&lt;strong&gt;重要：&lt;/strong&gt;请注意...&lt;/p&gt;  &lt;!-- 推荐 --&gt;
+    </pre>
+
+    <p><strong>错误2：</strong>滥用下划线</p>
+    <pre>
+&lt;p&gt;这&lt;u&gt;个词&lt;/u&gt;需要记住。&lt;/p&gt;  &lt;!-- 不推荐，下划线易与链接混淆 --&gt;
+    </pre>
 
 </body>
+
 </html>
