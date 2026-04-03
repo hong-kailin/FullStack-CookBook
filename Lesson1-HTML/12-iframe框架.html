@@ -2,147 +2,371 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iframe框架</title>
-    <style>
-        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.8; }
-        h1 { color: #333; border-bottom: 2px solid #3F51B5; padding-bottom: 10px; }
-        h2 { color: #3F51B5; margin-top: 30px; }
-        .theory { background: #f5f5f5; padding: 15px; border-left: 4px solid #3F51B5; margin: 15px 0; }
-        .code-block { background: #272822; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; }
-        .tag { color: #f92672; }
-        .attr { color: #a6e22e; }
-        .value { color: #e6db74; }
-        .comment { color: #75715e; }
-        .demo { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 5px; }
-        .demo-title { background: #3F51B5; color: white; padding: 5px 15px; display: inline-block; border-radius: 3px; margin-bottom: 10px; }
-        pre { margin: 0; }
-    </style>
+    <title>12 - iframe框架</title>
 </head>
 <body>
 
 <h1>12 - iframe框架</h1>
 
-<h2>一、理论知识</h2>
+<h2>一、本章简介</h2>
 
-<div class="theory">
-    <p><strong>iframe (Inline Frame)</strong></p>
-    <p>&lt;iframe&gt;是内联框架，用于在当前页面中嵌入另一个独立的HTML页面。</p>
+<p>iframe（内联框架）是 HTML 中用于在当前页面中嵌入另一个独立 HTML 页面的标签。它允许你在一个网页中显示另一个网页的内容，常用于嵌入第三方内容（如视频、地图）、创建页面布局等。</p>
 
-    <p><strong>常用属性：</strong></p>
-    <ul>
-        <li><strong>src</strong> - 要嵌入的页面URL</li>
-        <li><strong>width/height</strong> - 宽高（可以用像素或百分比）</li>
-        <li><strong>name</strong> - 框架名称（用于target链接）</li>
-        <li><strong>frameborder</strong> - 边框（0或1）</li>
-        <li><strong>scrolling</strong> - 滚动条（auto/yes/no）</li>
-        <li><strong>allow</strong> - 权限策略（如 allowfullscreen）</li>
-        <li><strong>sandbox</strong> - 安全沙箱（限制iframe内的操作）</li>
-        <li><strong>loading</strong> - 加载方式（eager/lazy）</li>
-    </ul>
+<p>本章将学习 iframe 标签的基本用法、常用属性，以及使用 iframe 时的安全注意事项。</p>
 
-    <p><strong>常见用途：</strong></p>
-    <ul>
-        <li>嵌入第三方内容（YouTube视频、地图等）</li>
-        <li>在页面中嵌入广告</li>
-        <li>创建多区域布局（旧方法）</li>
-        <li>跨域通信（通过postMessage）</li>
-    </ul>
+<hr>
 
-    <p><strong>安全性考虑：</strong></p>
-    <ul>
-        <li>避免在iframe中嵌入不可信内容</li>
-        <li>使用sandbox属性限制权限</li>
-        <li>避免与钓鱼网站结合（点击劫持）</li>
-        <li>现代应用更倾向于使用div+ajax动态加载内容</li>
-    </ul>
-</div>
+<h2>二、iframe标签 - 内联框架</h2>
 
-<h2>二、代码示例</h2>
+<h3>2.1 标签含义</h3>
 
-<div class="code-block">
+<p><strong>iframe</strong> 用于在当前 HTML 页面中嵌入另一个独立的 HTML 页面。</p>
+
+<p><strong>iframe</strong> 是 "inline frame" 的缩写，意为"内联框架"。</p>
+
+<ul>
+    <li><strong>inline</strong> 意为"内联"、"行内"，表示该元素在文档流中与其他内容同行显示</li>
+    <li><strong>frame</strong> 意为"框架"、"边框"，源自古英语 "framian"（塑造、构成）</li>
+    <li>iframe 最早由 Microsoft 在 IE4 中引入，后被 HTML4 和 HTML5 采纳为标准</li>
+    <li>与 frame 标签不同，iframe 可以放在页面任何位置，不需要 frameset</li>
+</ul>
+
+<h3>2.2 基本语法</h3>
+
 <pre>
-<span class="comment">&lt;!-- 基础iframe --&gt;</span>
-<span class="tag">&lt;iframe</span> <span class="attr">src</span>=<span class="value">"page.html"</span> <span class="attr">width</span>=<span class="value">"600"</span> <span class="attr">height</span>=<span class="value">"400"</span><span class="tag">&gt;&lt;/iframe&gt;</span>
-
-<span class="comment">&lt;!-- 无边框iframe --&gt;</span>
-<span class="tag">&lt;iframe</span> <span class="attr">src</span>=<span class="value">"page.html"</span> <span class="attr">frameborder</span>=<span class="value">"0"</span> <span class="attr">width</span>=<span class="value">"100%"</span> <span class="attr">height</span>=<span class="value">"300"</span><span class="tag">&gt;&lt;/iframe&gt;</span>
-
-<span class="comment">&lt;!-- 作为链接目标 --&gt;</span>
-<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="value">"page1.html"</span> <span class="attr">target</span>=<span class="value">"myframe"</span><span class="tag">&gt;</span>显示page1<span class="tag">&lt;/a&gt;</span>
-<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="value">"page2.html"</span> <span class="attr">target</span>=<span class="value">"myframe"</span><span class="tag">&gt;</span>显示page2<span class="tag">&lt;/a&gt;</span>
-<span class="tag">&lt;iframe</span> <span class="attr">name</span>=<span class="value">"myframe"</span> <span class="attr">src</span>=<span class="value">"default.html"</span><span class="tag">&gt;&lt;/iframe&gt;</span>
-
-<span class="comment">&lt;!-- 安全沙箱 --&gt;</span>
-<span class="tag">&lt;iframe</span> <span class="attr">src</span>=<span class="value">"page.html"</span> <span class="attr">sandbox</span>=<span class="value">"allow-scripts"</span><span class="tag">&gt;&lt;/iframe&gt;</span>
-
-<span class="comment">&lt;!-- srcdoc内联内容 --&gt;</span>
-<span class="tag">&lt;iframe</span> <span class="attr">srcdoc</span>=<span class="value">"&lt;h1&gt;Hello&lt;/h1&gt;&lt;p&gt;直接在iframe中显示的内容&lt;/p&gt;"</span><span class="tag">&gt;&lt;/iframe&gt;</span>
+&lt;iframe src="page.html" width="600" height="400"&gt;
+    您的浏览器不支持 iframe
+&lt;/iframe&gt;
 </pre>
-</div>
 
-<h2>三、案例演示</h2>
+<p><strong>说明：</strong>标签内的文字"您的浏览器不支持 iframe"是 fallback（备用）内容，当浏览器不支持 iframe 标签时显示。现代浏览器都支持 iframe，这段文字通常不会显示。</p>
 
-<div class="demo">
-    <div class="demo-title">基础iframe嵌入页面</div>
-    <iframe src="https://zh.wikipedia.org/wiki/HTML" width="100%" height="300" loading="lazy"></iframe>
-    <p>嵌入维基百科HTML词条页面</p>
-</div>
+<h3>2.3 浏览器显示效果</h3>
 
-<div class="demo">
-    <div class="demo-title">使用name作为链接目标</div>
-    <p>点击链接，页面会在下面的iframe中显示：</p>
-    <div>
-        <a href="https://www.baidu.com" target="embed-frame">百度</a> |
-        <a href="https://www.google.com" target="embed-frame">Google</a> |
-        <a href="04-链接和图片.html" target="embed-frame">本地页面</a>
-    </div>
-    <iframe name="embed-frame" src="about:blank" width="100%" height="200" style="border: 1px solid #ccc;"></iframe>
-</div>
+<iframe src="04-链接和图片.html" width="100%" height="300">
+    您的浏览器不支持 iframe
+</iframe>
 
-<div class="demo">
-    <div class="demo-title">嵌入YouTube视频</div>
-    <iframe width="400" height="225" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen loading="lazy"></iframe>
-    <p>使用iframe嵌入YouTube视频（注意：在中国可能无法直接访问YouTube）</p>
-</div>
+<p>上面的 iframe 嵌入了本地的一个 HTML 文件。</p>
 
-<div class="demo">
-    <div class="demo-title">嵌入百度地图</div>
-    <iframe src="https://map.baidu.com" width="100%" height="300" loading="lazy"></iframe>
-    <p>使用iframe嵌入百度地图</p>
-</div>
+<h3>2.4 iframe的常用属性</h3>
 
-<div class="demo">
-    <div class="demo-title">使用srcdoc内联内容</div>
-    <iframe srcdoc="<h2>这是srcdoc内容</h2><p>不需要外部文件，直接在iframe中显示HTML内容</p><button onclick='alert(1)'>点击我</button>" width="100%" height="100"></iframe>
-    <p>srcdoc属性可以直接在iframe中显示HTML内容</p>
-</div>
+<table border="1">
+    <tr>
+        <th>属性</th>
+        <th>说明</th>
+        <th>示例</th>
+    </tr>
+    <tr>
+        <td>src</td>
+        <td>要嵌入的页面 URL</td>
+        <td>src="page.html"</td>
+    </tr>
+    <tr>
+        <td>width</td>
+        <td>框架宽度（像素或百分比）</td>
+        <td>width="600" 或 width="100%"</td>
+    </tr>
+    <tr>
+        <td>height</td>
+        <td>框架高度（像素或百分比）</td>
+        <td>height="400" 或 height="50%"</td>
+    </tr>
+    <tr>
+        <td>name</td>
+        <td>框架名称（用于 target 属性）</td>
+        <td>name="content-frame"</td>
+    </tr>
+    <tr>
+        <td>frameborder</td>
+        <td>是否显示边框（0 或 1，已废弃）</td>
+        <td>frameborder="0"</td>
+    </tr>
+    <tr>
+        <td>scrolling</td>
+        <td>滚动条设置（yes/no/auto，已废弃）</td>
+        <td>scrolling="auto"</td>
+    </tr>
+    <tr>
+        <td>sandbox</td>
+        <td>安全沙箱（限制 iframe 内的操作）</td>
+        <td>sandbox="allow-scripts"</td>
+    </tr>
+    <tr>
+        <td>allow</td>
+        <td>允许的功能（如全屏、摄像头等）</td>
+        <td>allow="fullscreen"</td>
+    </tr>
+    <tr>
+        <td>loading</td>
+        <td>加载方式（eager 立即加载 / lazy 懒加载）</td>
+        <td>loading="lazy"</td>
+    </tr>
+</table>
 
-<div class="demo">
-    <div class="demo-title">沙箱模式 sandbox</div>
-    <p>使用sandbox属性可以限制iframe内的操作权限：</p>
-    <table>
-        <tr><th>值</th><th>允许的操作</th></tr>
-        <tr><td>allow-scripts</td><td>运行JavaScript脚本</td></tr>
-        <tr><td>allow-same-origin</td><td>允许同源访问</td></tr>
-        <tr><td>allow-forms</td><td>允许表单提交</td></tr>
-        <tr><td>allow-popups</td><td>允许弹窗</td></tr>
-        <tr><td>allow-top-navigation</td><td>允许顶层导航</td></tr>
-    </table>
-    <p>不设置sandbox属性表示最严格的限制。</p>
-</div>
+<hr>
 
-<div class="theory">
-    <h3>最佳实践</h3>
-    <ul>
-        <li>尽量避免使用iframe，优先考虑ajax动态加载或服务器端include</li>
-        <li>必须设置明确的width和height，避免页面抖动</li>
-        <li>嵌入第三方内容时设置frameborder="0"</li>
-        <li>使用sandbox属性限制安全风险</li>
-        <li>loading="lazy"实现懒加载，提升页面性能</li>
-        <li>iframe不利于SEO，重要内容不要放在iframe中</li>
-    </ul>
+<h2>三、src属性 - 指定嵌入内容</h2>
+
+<h3>3.1 属性说明</h3>
+
+<p><strong>src</strong> 属性用于指定要在 iframe 中显示的文档地址。</p>
+
+<p><strong>src</strong> 是 "source" 的缩写，意为"来源"、"源头"。</p>
+
+<ul>
+    <li>src 属性可以指向本地文件（相对路径）或网络资源（完整 URL）</li>
+    <li>如果不指定 src，iframe 显示为空白</li>
+    <li>可以使用 JavaScript 动态修改 src 来切换显示的内容</li>
+</ul>
+
+<h3>3.2 示例代码</h3>
+
+<pre>
+&lt;!-- 嵌入本地文件 --&gt;
+&lt;iframe src="04-链接和图片.html" width="100%" height="300"&gt;&lt;/iframe&gt;
+
+&lt;!-- 嵌入外部网站（注意：某些网站可能拒绝被嵌入） --&gt;
+&lt;iframe src="https://example.com" width="100%" height="400"&gt;&lt;/iframe&gt;
+</pre>
+
+<hr>
+
+<h2>四、name属性 - 作为链接目标</h2>
+
+<h3>4.1 属性说明</h3>
+
+<p><strong>name</strong> 属性为 iframe 指定一个名称，使得其他链接可以将该 iframe 作为目标窗口。</p>
+
+<p>当链接的 target 属性与 iframe 的 name 属性匹配时，链接会在该 iframe 中打开。</p>
+
+<h3>4.2 示例代码</h3>
+
+<pre>
+&lt;!-- 创建链接，target指向iframe的name --&gt;
+&lt;a href="01-HTML基础结构.html" target="my-frame"&gt;显示页面1&lt;/a&gt; |
+&lt;a href="02-标题和段落.html" target="my-frame"&gt;显示页面2&lt;/a&gt; |
+&lt;a href="03-文本格式化.html" target="my-frame"&gt;显示页面3&lt;/a&gt;
+
+&lt;!-- 创建iframe，设置name属性 --&gt;
+&lt;iframe name="my-frame" src="about:blank" width="100%" height="300"&gt;
+&lt;/iframe&gt;
+</pre>
+
+<h3>4.3 浏览器显示效果</h3>
+
+<p>点击下面的链接，页面会在下方的 iframe 中显示：</p>
+
+<div>
+    <a href="01-HTML基础结构.html" target="demo-frame">页面1</a> |
+    <a href="02-标题和段落.html" target="demo-frame">页面2</a> |
+    <a href="03-文本格式化.html" target="demo-frame">页面3</a>
 </div>
+<br>
+<iframe name="demo-frame" src="about:blank" width="100%" height="300">
+    您的浏览器不支持 iframe
+</iframe>
+
+<hr>
+
+<h2>五、sandbox属性 - 安全沙箱</h2>
+
+<h3>5.1 属性说明</h3>
+
+<p><strong>sandbox</strong> 属性为 iframe 启用额外的安全限制，限制嵌入内容的操作权限。</p>
+
+<p><strong>sandbox</strong> 源自英语单词 "sandbox"，原意是"沙盒"、"沙箱"。</p>
+
+<ul>
+    <li>沙盒是一种安全机制，用于隔离程序运行环境</li>
+    <li>在计算机安全中，sandbox 指一个受限的执行环境</li>
+    <li>iframe 的 sandbox 可以限制脚本执行、表单提交、弹窗等操作</li>
+    <li>不设置 sandbox 属性时，iframe 没有任何限制</li>
+</ul>
+
+<h3>5.2 sandbox的值</h3>
+
+<table border="1">
+    <tr>
+        <th>值</th>
+        <th>说明</th>
+    </tr>
+    <tr>
+        <td>（空值）</td>
+        <td>应用所有限制（最严格）</td>
+    </tr>
+    <tr>
+        <td>allow-scripts</td>
+        <td>允许运行 JavaScript</td>
+    </tr>
+    <tr>
+        <td>allow-same-origin</td>
+        <td>允许将 iframe 视为同源</td>
+    </tr>
+    <tr>
+        <td>allow-forms</td>
+        <td>允许提交表单</td>
+    </tr>
+    <tr>
+        <td>allow-popups</td>
+        <td>允许打开弹窗</td>
+    </tr>
+    <tr>
+        <td>allow-top-navigation</td>
+        <td>允许顶层导航（改变整个页面）</td>
+    </tr>
+    <tr>
+        <td>allow-presentation</td>
+        <td>允许使用 Presentation API</td>
+    </tr>
+</table>
+
+<h3>5.3 示例代码</h3>
+
+<pre>
+&lt;!-- 最严格的沙箱（不允许任何操作） --&gt;
+&lt;iframe src="external.html" sandbox width="100%" height="300"&gt;&lt;/iframe&gt;
+
+&lt;!-- 允许脚本执行，但限制其他操作 --&gt;
+&lt;iframe src="external.html" sandbox="allow-scripts" width="100%" height="300"&gt;&lt;/iframe&gt;
+
+&lt;!-- 允许多个权限（用空格分隔） --&gt;
+&lt;iframe src="external.html" sandbox="allow-scripts allow-forms allow-same-origin" width="100%" height="300"&gt;&lt;/iframe&gt;
+</pre>
+
+<hr>
+
+<h2>六、综合示例</h2>
+
+<h3>6.1 基础iframe示例</h3>
+
+<pre>
+&lt;iframe src="04-链接和图片.html" width="600" height="400"&gt;
+    您的浏览器不支持 iframe
+&lt;/iframe&gt;
+</pre>
+
+<h3>6.2 作为链接目标的iframe</h3>
+
+<pre>
+&lt;nav&gt;
+    &lt;a href="page1.html" target="content"&gt;页面1&lt;/a&gt;
+    &lt;a href="page2.html" target="content"&gt;页面2&lt;/a&gt;
+    &lt;a href="page3.html" target="content"&gt;页面3&lt;/a&gt;
+&lt;/nav&gt;
+&lt;iframe name="content" src="default.html" width="100%" height="500"&gt;&lt;/iframe&gt;
+</pre>
+
+<h3>6.3 带安全限制的iframe</h3>
+
+<pre>
+&lt;!-- 嵌入第三方内容时，使用sandbox限制权限 --&gt;
+&lt;iframe src="https://external-site.com/widget" 
+        sandbox="allow-scripts allow-same-origin" 
+        width="100%" 
+        height="300"&gt;
+&lt;/iframe&gt;
+</pre>
+
+<hr>
+
+<h2>七、标签汇总表</h2>
+
+<table border="1">
+    <tr>
+        <th>标签</th>
+        <th>英文全称</th>
+        <th>中文含义</th>
+        <th>说明</th>
+    </tr>
+    <tr>
+        <td>&lt;iframe&gt;</td>
+        <td>inline frame</td>
+        <td>内联框架</td>
+        <td>在当前页面中嵌入另一个页面</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>八、注意事项</h2>
+
+<h3>8.1 常见错误</h3>
+
+<p><strong>错误1：忘记设置尺寸</strong></p>
+
+<pre>
+&lt;!-- 错误：没有设置宽高，iframe 可能显示为 0x0 --&gt;
+&lt;iframe src="page.html"&gt;&lt;/iframe&gt;
+</pre>
+
+<p><strong>正确写法：</strong></p>
+
+<pre>
+&lt;!-- 正确：始终设置明确的宽高 --&gt;
+&lt;iframe src="page.html" width="100%" height="400"&gt;&lt;/iframe&gt;
+</pre>
+
+<p><strong>错误2：嵌入不可信内容没有沙箱限制</strong></p>
+
+<pre>
+&lt;!-- 不推荐：嵌入第三方内容没有安全限制 --&gt;
+&lt;iframe src="https://untrusted-site.com"&gt;&lt;/iframe&gt;
+</pre>
+
+<p><strong>正确写法：</strong></p>
+
+<pre>
+&lt;!-- 正确：使用 sandbox 限制权限 --&gt;
+&lt;iframe src="https://untrusted-site.com" sandbox="allow-scripts"&gt;&lt;/iframe&gt;
+</pre>
+
+<h3>8.2 最佳实践</h3>
+
+<ol>
+    <li><strong>始终设置宽高</strong>：避免 iframe 尺寸为 0 或不明确导致的布局问题</li>
+    <li><strong>使用 sandbox</strong>：嵌入第三方内容时，使用 sandbox 属性限制其权限</li>
+    <li><strong>考虑替代方案</strong>：现代 Web 开发更推荐使用 AJAX 动态加载内容，而不是 iframe</li>
+    <li><strong>SEO 影响</strong>：搜索引擎可能无法很好地索引 iframe 中的内容，重要内容不要放在 iframe 中</li>
+    <li><strong>性能考虑</strong>：iframe 会创建新的浏览器上下文，消耗更多资源，使用 loading="lazy" 实现懒加载</li>
+    <li><strong>响应式设计</strong>：使用百分比宽度（width="100%"）使 iframe 适应不同屏幕尺寸</li>
+    <li><strong>备用内容</strong>：在 iframe 标签内提供 fallback 内容，用于不支持 iframe 的浏览器</li>
+</ol>
+
+<h3>8.3 iframe vs AJAX</h3>
+
+<table border="1">
+    <tr>
+        <th>特性</th>
+        <th>iframe</th>
+        <th>AJAX</th>
+    </tr>
+    <tr>
+        <td>加载方式</td>
+        <td>独立的浏览器上下文</td>
+        <td>当前页面内动态加载</td>
+    </tr>
+    <tr>
+        <td>性能</td>
+        <td>较重（创建新文档）</td>
+        <td>较轻（只加载数据）</td>
+    </tr>
+    <tr>
+        <td>SEO</td>
+        <td>难以索引</td>
+        <td>内容在页面中，可索引</td>
+    </tr>
+    <tr>
+        <td>样式控制</td>
+        <td>受限于同源策略</td>
+        <td>完全控制</td>
+    </tr>
+    <tr>
+        <td>适用场景</td>
+        <td>第三方内容、隔离环境</td>
+        <td>动态内容、单页应用</td>
+    </tr>
+</table>
 
 </body>
 </html>

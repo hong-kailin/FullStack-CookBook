@@ -2,226 +2,618 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>全局属性</title>
-    <style>
-        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.8; }
-        h1 { color: #333; border-bottom: 2px solid #607D8B; padding-bottom: 10px; }
-        h2 { color: #607D8B; margin-top: 30px; }
-        .theory { background: #f5f5f5; padding: 15px; border-left: 4px solid #607D8B; margin: 15px 0; }
-        .code-block { background: #272822; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; }
-        .tag { color: #f92672; }
-        .attr { color: #a6e22e; }
-        .value { color: #e6db74; }
-        .comment { color: #75715e; }
-        .demo { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 5px; }
-        .demo-title { background: #607D8B; color: white; padding: 5px 15px; display: inline-block; border-radius: 3px; margin-bottom: 10px; }
-        pre { margin: 0; }
-        .highlight { background: #FFEB3B; padding: 2px 5px; }
-        .box { padding: 10px; margin: 5px; border: 1px solid #607D8B; }
-        .box-blue { background: #E3F2FD; }
-        .box-green { background: #E8F5E9; }
-        [data-info] { color: #9C27B0; }
-    </style>
+    <title>14 - 全局属性</title>
 </head>
 <body>
 
 <h1>14 - 全局属性</h1>
 
-<h2>一、理论知识</h2>
+<h2>一、本章简介</h2>
 
-<div class="theory">
-    <p><strong>全局属性</strong>是所有HTML元素都可以使用的属性。这些属性可以用于任何HTML标签（部分元素可能对某些属性无效）。</p>
+<p>全局属性（Global Attributes）是所有 HTML 元素都可以使用的属性。无论你使用的是 div、p、img 还是其他标签，都可以添加这些属性。本章将学习这些属性的含义、用法和实际应用场景。</p>
 
-    <p><strong>主要全局属性：</strong></p>
-    <ul>
-        <li><strong>id</strong> - 元素的唯一标识符</li>
-        <li><strong>class</strong> - 元素的CSS类名（可多个，用空格分隔）</li>
-        <li><strong>style</strong> - 内联CSS样式</li>
-        <li><strong>title</strong> - 元素的额外信息（鼠标悬停显示）</li>
-        <li><strong>lang</strong> - 元素内容的语言</li>
-        <li><strong>dir</strong> - 文本方向（ltr/rtl/auto）</li>
-        <li><strong>data-*</strong> - 自定义数据属性</li>
-        <li><strong>draggable</strong> - 是否可拖拽</li>
-        <li><strong>hidden</strong> - 隐藏元素</li>
-        <li><strong>tabindex</strong> - Tab键导航顺序</li>
-        <li><strong>accesskey</strong> - 快捷键</li>
-        <li><strong>contenteditable</strong> - 内容可编辑</li>
-        <li><strong>spellcheck</strong> - 拼写检查</li>
-        <li><strong>translate</strong> - 是否可翻译</li>
-    </ul>
-</div>
+<p>通过学习本章，你将掌握 id、class、style、title 等常用全局属性，以及 data-* 自定义数据属性的使用方法。</p>
 
-<h2>二、id和class属性</h2>
+<hr>
 
-<div class="theory">
-    <p><strong>id属性：</strong></p>
-    <ul>
-        <li>元素的唯一标识符，在整个页面中必须唯一</li>
-        <li>用于CSS选择器、JavaScript操作、锚点链接</li>
-        <li>命名规范：字母、数字、-、_、:、.（不能数字开头）</li>
-    </ul>
+<h2>二、id属性 - 唯一标识</h2>
 
-    <p><strong>class属性：</strong></p>
-    <ul>
-        <li>元素所属的类别，可以有多个（用空格分隔）</li>
-        <li>用于CSS选择器、JavaScript批量操作</li>
-        <li>可重复使用，一个元素也可以有多个class</li>
-    </ul>
-</div>
+<h3>2.1 属性含义</h3>
 
-<div class="code-block">
+<p><strong>id</strong> 属性为 HTML 元素指定唯一的标识符。</p>
+
+<p><strong>id</strong> 源自英语单词 "identifier"，意为"标识符"、"身份证明"。</p>
+
+<ul>
+    <li>id 源自拉丁语 "idem"，意为"同样的"、"相同的"</li>
+    <li>在计算机科学中，id 用于唯一标识一个对象或实体</li>
+    <li>id 在 HTML 文档中必须是唯一的，不能重复</li>
+    <li>id 值区分大小写</li>
+</ul>
+
+<h3>2.2 基本语法</h3>
+
 <pre>
-<span class="comment">&lt;!-- id示例 --&gt;</span>
-<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="value">"header"</span><span class="tag">&gt;</span>页面头部<span class="tag">&lt;/div&gt;</span>
-<span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="value">"#content"</span><span class="tag">&gt;</span>跳转到内容<span class="tag">&lt;/a&gt;</span>
-<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="value">"content"</span><span class="tag">&gt;</span>内容区域<span class="tag">&lt;/div&gt;</span>
-
-<span class="comment">&lt;!-- class示例 --&gt;</span>
-<span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="value">"highlight important"</span><span class="tag">&gt;</span>高亮且重要的段落<span class="tag">&lt;/p&gt;</span>
-<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="value">"box rounded"</span><span class="tag">&gt;</span>有圆角效果的盒子<span class="tag">&lt;/div&gt;</span>
+&lt;div id="header"&gt;页面头部&lt;/div&gt;
+&lt;p id="intro"&gt;这是介绍段落&lt;/p&gt;
+&lt;img id="logo" src="logo.png" alt="Logo"&gt;
 </pre>
-</div>
 
-<h2>三、style和title属性</h2>
+<h3>2.3 id的命名规范</h3>
 
-<div class="code-block">
+<table border="1">
+    <tr>
+        <th>规范</th>
+        <th>说明</th>
+        <th>示例</th>
+    </tr>
+    <tr>
+        <td>唯一性</td>
+        <td>同一文档中不能有两个相同的id</td>
+        <td>正确：id="header"、id="footer"</td>
+    </tr>
+    <tr>
+        <td>起始字符</td>
+        <td>必须以字母开头</td>
+        <td>正确：id="nav1"；错误：id="1nav"</td>
+    </tr>
+    <tr>
+        <td>可用字符</td>
+        <td>字母、数字、连字符(-)、下划线(_)、冒号(:)、点号(.)</td>
+        <td>id="main-content"、id="user_name"</td>
+    </tr>
+    <tr>
+        <td>大小写敏感</td>
+        <td>id="Header" 和 id="header" 是不同的</td>
+        <td>建议全部使用小写</td>
+    </tr>
+</table>
+
+<h3>2.4 id的应用场景</h3>
+
+<p><strong>1. 锚点链接</strong></p>
+
 <pre>
-<span class="comment">&lt;!-- 内联样式 --&gt;</span>
-<span class="tag">&lt;p</span> <span class="attr">style</span>=<span class="value">"color: red; font-size: 18px;"</span><span class="tag">&gt;</span>红色大字号<span class="tag">&lt;/p&gt;</span>
+&lt;!-- 创建锚点 --&gt;
+&lt;h2 id="section1"&gt;第一节&lt;/h2&gt;
 
-<span class="comment">&lt;!-- title属性（鼠标悬停显示） --&gt;</span>
-<span class="tag">&lt;abbr</span> <span class="attr">title</span>=<span class="value">"HyperText Markup Language"</span><span class="tag">&gt;</span>HTML<span class="tag">&lt;/abbr&gt;</span>
-<span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="value">"photo.jpg"</span> <span class="attr">alt</span>=<span class="value">"照片"</span> <span class="attr">title</span>=<span class="value">"这是去年夏天的照片"</span><span class="tag">&gt;</span>
+&lt;!-- 链接到锚点 --&gt;
+&lt;a href="#section1"&gt;跳转到第一节&lt;/a&gt;
 </pre>
-</div>
 
-<h2>四、data-* 自定义数据属性</h2>
+<p><strong>2. CSS选择器</strong></p>
 
-<div class="theory">
-    <p><strong>data-*属性</strong>用于在HTML元素上存储自定义数据，供JavaScript读取使用。</p>
-    <ul>
-        <li>属性名必须以"data-"开头</li>
-        <li>后续部分可自定义（通常用连字符分隔）</li>
-        <li>可以通过JavaScript的dataset属性访问</li>
-    </ul>
-</div>
-
-<div class="code-block">
 <pre>
-<span class="comment">&lt;!-- data属性示例 --&gt;</span>
-<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="value">"user"</span> <span class="attr">data-name</span>=<span class="value">"张三"</span> <span class="attr">data-age</span>=<span class="value">"25"</span> <span class="attr">data-city</span>=<span class="value">"北京"</span><span class="tag">&gt;</span>
+&lt;!-- HTML --&gt;
+&lt;div id="sidebar"&gt;侧边栏内容&lt;/div&gt;
+
+&lt;!-- CSS（id选择器用#号） --&gt;
+#sidebar {
+    width: 200px;
+    background: #f0f0f0;
+}
+</pre>
+
+<p><strong>3. JavaScript操作</strong></p>
+
+<pre>
+&lt;!-- 获取元素 --&gt;
+&lt;div id="message"&gt;消息内容&lt;/div&gt;
+
+&lt;script&gt;
+    // 通过id获取元素
+    var element = document.getElementById('message');
+    element.textContent = '新的消息内容';
+&lt;/script&gt;
+</pre>
+
+<hr>
+
+<h2>三、class属性 - 类名</h2>
+
+<h3>3.1 属性含义</h3>
+
+<p><strong>class</strong> 属性为 HTML 元素指定一个或多个类名。</p>
+
+<p><strong>class</strong> 源自英语单词 "class"，意为"类别"、"等级"。</p>
+
+<ul>
+    <li>class 源自拉丁语 "classis"，原意是"召唤"、"召集"，后引申为"等级"、"分类"</li>
+    <li>在面向对象编程中，class 表示一类对象的模板</li>
+    <li>在 HTML 中，class 用于将元素分组，应用相同的样式或行为</li>
+    <li>与 id 不同，class 可以重复使用，一个元素也可以有多个 class</li>
+</ul>
+
+<h3>3.2 基本语法</h3>
+
+<pre>
+&lt;!-- 单个class --&gt;
+&lt;p class="highlight"&gt;高亮段落&lt;/p&gt;
+
+&lt;!-- 多个class（用空格分隔） --&gt;
+&lt;div class="box important"&gt;重要盒子&lt;/div&gt;
+
+&lt;!-- 多个元素使用相同的class --&gt;
+&lt;p class="note"&gt;注意1&lt;/p&gt;
+&lt;p class="note"&gt;注意2&lt;/p&gt;
+&lt;p class="note"&gt;注意3&lt;/p&gt;
+</pre>
+
+<h3>3.3 class的命名规范</h3>
+
+<table border="1">
+    <tr>
+        <th>规范</th>
+        <th>说明</th>
+        <th>示例</th>
+    </tr>
+    <tr>
+        <td>可重复</td>
+        <td>同一class可用于多个元素</td>
+        <td>多个p都可用class="text"</td>
+    </tr>
+    <tr>
+        <td>多类名</td>
+        <td>一个元素可有多个class</td>
+        <td>class="btn btn-primary"</td>
+    </tr>
+    <tr>
+        <td>起始字符</td>
+        <td>必须以字母开头</td>
+        <td>正确：class="nav-item"</td>
+    </tr>
+    <tr>
+        <td>推荐写法</td>
+        <td>使用连字符分隔单词</td>
+        <td>class="main-content"</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>四、style属性 - 内联样式</h2>
+
+<h3>4.1 属性含义</h3>
+
+<p><strong>style</strong> 属性用于在元素上直接定义 CSS 样式。</p>
+
+<p><strong>style</strong> 源自英语单词 "style"，意为"样式"、"风格"。</p>
+
+<ul>
+    <li>style 源自拉丁语 "stilus"，原意是"尖笔"、"雕刻刀"，后引申为"写作风格"</li>
+    <li>在 HTML 中，style 属性用于应用内联 CSS 样式</li>
+    <li>内联样式的优先级最高，会覆盖外部 CSS 和内部样式</li>
+    <li>不推荐大量使用，应保持 HTML 结构和 CSS 样式分离</li>
+</ul>
+
+<h3>4.2 基本语法</h3>
+
+<pre>
+&lt;!-- 设置文字颜色 --&gt;
+&lt;p style="color: red;"&gt;红色文字&lt;/p&gt;
+
+&lt;!-- 设置多个样式 --&gt;
+&lt;div style="color: blue; font-size: 18px; background: yellow;"&gt;
+    蓝色文字，18像素大小，黄色背景
+&lt;/div&gt;
+</pre>
+
+<h3>4.3 使用建议</h3>
+
+<table border="1">
+    <tr>
+        <th>场景</th>
+        <th>建议</th>
+    </tr>
+    <tr>
+        <td>快速测试</td>
+        <td>可以使用style属性临时测试样式</td>
+    </tr>
+    <tr>
+        <td>动态样式</td>
+        <td>JavaScript动态修改样式时可以使用</td>
+    </tr>
+    <tr>
+        <td>常规开发</td>
+        <td>推荐使用class和外部CSS文件</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>五、title属性 - 提示信息</h2>
+
+<h3>5.1 属性含义</h3>
+
+<p><strong>title</strong> 属性提供关于元素的额外信息，通常在鼠标悬停时显示为提示工具。</p>
+
+<p><strong>title</strong> 源自英语单词 "title"，意为"标题"、"名称"。</p>
+
+<ul>
+    <li>title 源自拉丁语 "titulus"，意为"标题"、"铭文"</li>
+    <li>title 属性值会在用户将鼠标移到元素上时显示为工具提示</li>
+    <li>常用于为缩写、链接、图片等提供额外说明</li>
+</ul>
+
+<h3>5.2 基本语法</h3>
+
+<pre>
+&lt;!-- 为链接添加提示 --&gt;
+&lt;a href="https://example.com" title="访问示例网站"&gt;
+    点击这里
+&lt;/a&gt;
+
+&lt;!-- 为图片添加提示 --&gt;
+&lt;img src="photo.jpg" alt="照片" title="这是去年夏天的照片"&gt;
+
+&lt;!-- 为缩写添加全称 --&gt;
+&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;
+</pre>
+
+<h3>5.3 浏览器显示效果</h3>
+
+<p>将鼠标悬停在下面的内容上查看 title 提示：</p>
+
+<p>
+    <abbr title="Cascading Style Sheets">CSS</abbr> 是用于控制网页样式的语言<br>
+    <span title="这是一段隐藏的提示信息">鼠标悬停在这里查看提示</span>
+</p>
+
+<hr>
+
+<h2>六、data-*属性 - 自定义数据</h2>
+
+<h3>6.1 属性含义</h3>
+
+<p><strong>data-*</strong> 属性允许你在 HTML 元素上存储自定义数据，供 JavaScript 使用。</p>
+
+<p><strong>data</strong> 源自英语单词 "data"，意为"数据"、"资料"。</p>
+
+<ul>
+    <li>data 源自拉丁语 "datum"，意为"给予的"、"已知的事实"</li>
+    <li>data-* 是 HTML5 引入的自定义数据属性机制</li>
+    <li>属性名必须以 "data-" 开头，后面可以跟任意自定义名称</li>
+    <li>可以通过 JavaScript 的 dataset 属性方便地读取和修改</li>
+</ul>
+
+<h3>6.2 基本语法</h3>
+
+<pre>
+&lt;!-- 在元素上存储自定义数据 --&gt;
+&lt;div id="user" data-name="张三" data-age="25" data-city="北京"&gt;
     用户信息
-<span class="tag">&lt;/div&gt;</span>
+&lt;/div&gt;
 
-<span class="comment">&lt;!-- JS访问方式 --&gt;</span>
-<span class="comment">// element.dataset.name 访问 data-name</span>
-<span class="comment">// element.dataset.age 访问 data-age</span>
+&lt;!-- 存储产品信息 --&gt;
+&lt;div class="product" data-product-id="1001" data-price="299" data-stock="50"&gt;
+    &lt;h3&gt;商品名称&lt;/h3&gt;
+    &lt;p&gt;价格：299元&lt;/p&gt;
+&lt;/div&gt;
 </pre>
-</div>
 
-<h2>五、案例演示</h2>
+<h3>6.3 JavaScript访问方式</h3>
 
-<div class="demo">
-    <div class="demo-title">id属性演示</div>
-    <div id="box-red" class="box" style="background: #FFCDD2;">
-        这是一个带id的红色盒子（id="box-red"）
-    </div>
-    <p><a href="#box-red">点击跳转到上面的红色盒子</a></p>
-</div>
-
-<div class="demo">
-    <div class="demo-title">class属性演示</div>
-    <div class="box box-blue">蓝色盒子</div>
-    <div class="box box-green">绿色盒子</div>
-    <div class="box box-blue">另一个蓝色盒子</div>
-    <p>蓝色和绿色盒子用了相同的class="box"，但样式不同因为有额外的类名</p>
-</div>
-
-<div class="demo">
-    <div class="demo-title">title属性演示</div>
-    <p>将鼠标移到下面的内容上查看title提示：</p>
-    <p><abbr title="Cascading Style Sheets">CSS</abbr> 是用于控制网页样式的语言</p>
-    <p><span title="这是一段隐藏的提示信息">鼠标悬停在这里</span></p>
-</div>
-
-<div class="demo">
-    <div class="demo-title">data-*属性演示</div>
-    <div class="box box-blue" data-product-id="1001" data-price="299" data-stock="50">
-        <h4>产品信息</h4>
-        <p>产品ID: <span class="highlight">1001</span></p>
-        <p>价格: <span class="highlight">299</span> 元</p>
-        <p>库存: <span class="highlight">50</span> 件</p>
-    </div>
-    <p>这些数据存储在data-*属性中，JavaScript可以读取：</p>
-    <div class="code-block">
 <pre>
-<span class="tag">const</span> box = document.querySelector(<span class="value">'[data-product-id]'</span>);
-console.log(box.dataset.productId);  <span class="comment">// "1001"</span>
-console.log(box.dataset.price);      <span class="comment">// "299"</span>
+// 获取元素
+var user = document.getElementById('user');
+
+// 读取data属性（自动转换为驼峰命名）
+console.log(user.dataset.name);     // "张三"
+console.log(user.dataset.age);      // "25"
+console.log(user.dataset.city);     // "北京"
+
+// 修改data属性
+user.dataset.age = "26";
+
+// 添加新的data属性
+user.dataset.email = "zhangsan@example.com";
 </pre>
-    </div>
-</div>
 
-<div class="demo">
-    <div class="demo-title">hidden属性演示</div>
-    <p>下面的段落被hidden属性隐藏：</p>
-    <p hidden>这段文字被 hidden 属性隐藏了</p>
-    <p>（上面应该有一段被hidden的文字，但浏览器不会显示它）</p>
-</div>
+<h3>6.4 命名规则</h3>
 
-<div class="demo">
-    <div class="demo-title">tabindex属性演示</div>
-    <p>按下Tab键在以下元素间切换焦点：</p>
-    <input type="text" placeholder="第1个 (tabindex=1)" tabindex="1">
-    <input type="text" placeholder="第2个 (tabindex=3)" tabindex="3">
-    <input type="text" placeholder="第3个 (tabindex=2)" tabindex="2">
-    <input type="text" placeholder="第4个 (无tabindex，最后)" tabindex="4">
-    <p>tabindex值越小，越先获得焦点</p>
-</div>
+<table border="1">
+    <tr>
+        <th>HTML属性</th>
+        <th>JavaScript访问</th>
+    </tr>
+    <tr>
+        <td>data-product-id</td>
+        <td>dataset.productId</td>
+    </tr>
+    <tr>
+        <td>data-user-name</td>
+        <td>dataset.userName</td>
+    </tr>
+    <tr>
+        <td>data-json-data</td>
+        <td>dataset.jsonData</td>
+    </tr>
+</table>
 
-<div class="demo">
-    <div class="demo-title">contenteditable属性演示</div>
-    <p contenteditable="true" style="background: #fffde7; padding: 10px; border: 1px dashed #ffc107;">
-        这段文字是可以编辑的！点击试试，可以修改内容。
-    </p>
-    <p>contenteditable="true" 让元素内容可编辑</p>
-</div>
+<p><strong>注意：</strong>HTML 中使用连字符（-），JavaScript 中自动转换为驼峰命名（camelCase）。</p>
 
-<div class="demo">
-    <div class="demo-title">accesskey快捷键演示</div>
-    <p>不同浏览器使用accesskey的方式：</p>
-    <ul>
-        <li>Chrome/Edge: Alt + 对应键</li>
-        <li>Firefox: Alt + Shift + 对应键</li>
-        <li>Safari: Ctrl + Alt + 对应键</li>
-    </ul>
-    <a href="#" accesskey="b">链接B (Alt+B / Ctrl+Alt+B)</a><br><br>
-    <button accesskey="c">按钮C (Alt+C / Ctrl+Alt+C)</button>
-</div>
+<hr>
 
-<div class="demo">
-    <div class="demo-title">dir文本方向</div>
-    <p>默认方向 (ltr - 从左到右)：</p>
-    <p>Hello World 你好世界</p>
-    
-    <p>从右到左 (rtl)：</p>
-    <p dir="rtl">Hello World 你好世界</p>
-    
-    <p>阿拉伯语、希伯来语等使用从右到左的文字方向</p>
-</div>
+<h2>七、其他常用全局属性</h2>
 
-<div class="theory">
-    <h3>最佳实践</h3>
-    <ul>
-        <li>id必须唯一，同一页面不能有重复的id</li>
-        <li>class可以重复，一个元素可有多个class（用空格分隔）</li>
-        <li>尽量使用class而非id进行样式绑定，id更适合JavaScript操作</li>
-        <li>data-*属性用于存储与元素相关的数据，不影响页面渲染</li>
-        <li>避免大量使用style属性，使用CSS类保持代码整洁</li>
-        <li>accesskey可能与浏览器快捷键冲突，慎用</li>
-    </ul>
-</div>
+<h3>7.1 hidden - 隐藏元素</h3>
+
+<pre>
+&lt;!-- 隐藏元素（浏览器不会显示） --&gt;
+&lt;p hidden&gt;这段文字被隐藏了&lt;/p&gt;
+</pre>
+
+<h3>7.2 tabindex - Tab导航顺序</h3>
+
+<pre>
+&lt;!-- 设置Tab键导航顺序 --&gt;
+&lt;input type="text" tabindex="1" placeholder="第一个"&gt;
+&lt;input type="text" tabindex="3" placeholder="第三个"&gt;
+&lt;input type="text" tabindex="2" placeholder="第二个"&gt;
+</pre>
+
+<h3>7.3 contenteditable - 可编辑内容</h3>
+
+<pre>
+&lt;!-- 使元素内容可编辑 --&gt;
+&lt;p contenteditable="true"&gt;
+    这段文字可以点击编辑
+&lt;/p&gt;
+</pre>
+
+<h3>7.4 dir - 文本方向</h3>
+
+<pre>
+&lt;!-- 从左到右（默认） --&gt;
+&lt;p dir="ltr"&gt;Hello World&lt;/p&gt;
+
+&lt;!-- 从右到左（用于阿拉伯语、希伯来语等） --&gt;
+&lt;p dir="rtl"&gt;مرحبا&lt;/p&gt;
+</pre>
+
+<h3>7.5 lang - 语言</h3>
+
+<pre>
+&lt;!-- 指定段落语言为英语 --&gt;
+&lt;p lang="en"&gt;This is English text&lt;/p&gt;
+
+&lt;!-- 指定段落语言为中文 --&gt;
+&lt;p lang="zh-CN"&gt;这是中文文本&lt;/p&gt;
+</pre>
+
+<hr>
+
+<h2>八、id vs class 对比</h2>
+
+<table border="1">
+    <tr>
+        <th>特性</th>
+        <th>id</th>
+        <th>class</th>
+    </tr>
+    <tr>
+        <td>唯一性</td>
+        <td>文档中必须唯一</td>
+        <td>可以重复使用</td>
+    </tr>
+    <tr>
+        <td>数量</td>
+        <td>一个元素只能有一个id</td>
+        <td>一个元素可以有多个class</td>
+    </tr>
+    <tr>
+        <td>CSS优先级</td>
+        <td>高（权重100）</td>
+        <td>中（权重10）</td>
+    </tr>
+    <tr>
+        <td>主要用途</td>
+        <td>JavaScript操作、锚点链接</td>
+        <td>CSS样式、元素分组</td>
+    </tr>
+    <tr>
+        <td>JavaScript获取</td>
+        <td>getElementById()</td>
+        <td>getElementsByClassName()</td>
+    </tr>
+    <tr>
+        <td>CSS选择器</td>
+        <td>#id</td>
+        <td>.class</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>九、标签汇总表</h2>
+
+<table border="1">
+    <tr>
+        <th>属性</th>
+        <th>英文全称</th>
+        <th>中文含义</th>
+        <th>说明</th>
+    </tr>
+    <tr>
+        <td>id</td>
+        <td>identifier</td>
+        <td>标识符</td>
+        <td>元素唯一标识</td>
+    </tr>
+    <tr>
+        <td>class</td>
+        <td>class</td>
+        <td>类</td>
+        <td>元素类名（可多个）</td>
+    </tr>
+    <tr>
+        <td>style</td>
+        <td>style</td>
+        <td>样式</td>
+        <td>内联CSS样式</td>
+    </tr>
+    <tr>
+        <td>title</td>
+        <td>title</td>
+        <td>标题</td>
+        <td>悬停提示信息</td>
+    </tr>
+    <tr>
+        <td>data-*</td>
+        <td>data</td>
+        <td>数据</td>
+        <td>自定义数据属性</td>
+    </tr>
+    <tr>
+        <td>hidden</td>
+        <td>hidden</td>
+        <td>隐藏</td>
+        <td>隐藏元素</td>
+    </tr>
+    <tr>
+        <td>tabindex</td>
+        <td>tab index</td>
+        <td>Tab索引</td>
+        <td>Tab键导航顺序</td>
+    </tr>
+    <tr>
+        <td>contenteditable</td>
+        <td>content editable</td>
+        <td>内容可编辑</td>
+        <td>使内容可编辑</td>
+    </tr>
+    <tr>
+        <td>dir</td>
+        <td>direction</td>
+        <td>方向</td>
+        <td>文本方向（ltr/rtl）</td>
+    </tr>
+    <tr>
+        <td>lang</td>
+        <td>language</td>
+        <td>语言</td>
+        <td>内容语言</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>十、注意事项</h2>
+
+<h3>10.1 常见错误</h3>
+
+<p><strong>错误1：id重复</strong></p>
+
+<pre>
+&lt;!-- 错误：同一文档中id不能重复 --&gt;
+&lt;div id="box"&gt;盒子1&lt;/div&gt;
+&lt;div id="box"&gt;盒子2&lt;/div&gt;
+</pre>
+
+<p><strong>正确写法：</strong></p>
+
+<pre>
+&lt;!-- 正确：id必须唯一 --&gt;
+&lt;div id="box1"&gt;盒子1&lt;/div&gt;
+&lt;div id="box2"&gt;盒子2&lt;/div&gt;
+&lt;!-- 或者使用class --&gt;
+&lt;div class="box"&gt;盒子1&lt;/div&gt;
+&lt;div class="box"&gt;盒子2&lt;/div&gt;
+</pre>
+
+<p><strong>错误2：id以数字开头</strong></p>
+
+<pre>
+&lt;!-- 错误：id不能以数字开头 --&gt;
+&lt;div id="123box"&gt;内容&lt;/div&gt;
+</pre>
+
+<p><strong>正确写法：</strong></p>
+
+<pre>
+&lt;!-- 正确：id必须以字母开头 --&gt;
+&lt;div id="box123"&gt;内容&lt;/div&gt;
+</pre>
+
+<p><strong>错误3：过度使用style属性</strong></p>
+
+<pre>
+&lt;!-- 不推荐：大量使用内联样式，难以维护 --&gt;
+&lt;p style="color: red; font-size: 16px; line-height: 1.5; margin: 10px; padding: 5px;"&gt;
+    这段文字有很多样式
+&lt;/p&gt;
+</pre>
+
+<p><strong>正确写法：</strong></p>
+
+<pre>
+&lt;!-- 正确：使用class，样式放在CSS文件中 --&gt;
+&lt;p class="highlight-text"&gt;这段文字有很多样式&lt;/p&gt;
+
+&lt;!-- 在CSS文件中定义 --&gt;
+&lt;style&gt;
+.highlight-text {
+    color: red;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 10px;
+    padding: 5px;
+}
+&lt;/style&gt;
+</pre>
+
+<h3>10.2 最佳实践</h3>
+
+<ol>
+    <li><strong>id必须唯一</strong>：同一文档中不能有两个相同的id，建议使用语义化的名称</li>
+    <li><strong>优先使用class</strong>：需要应用样式时，优先使用class而非id，保持灵活性</li>
+    <li><strong>id用于JS操作</strong>：id更适合用于JavaScript操作和锚点链接</li>
+    <li><strong>避免style属性</strong>：尽量使用class和外部CSS文件，保持结构和样式分离</li>
+    <li><strong>合理使用data-*</strong>：在元素上存储与JavaScript交互相关的数据，而不是用于样式</li>
+    <li><strong>title属性</strong>：为缩写、链接、按钮等添加title，提升可访问性</li>
+    <li><strong>命名规范</strong>：使用有意义的名称，id和class建议使用连字符分隔（如main-content）</li>
+    <li><strong>大小写</strong>：建议全部使用小写，避免id="Header"和id="header"造成的混淆</li>
+</ol>
+
+<h3>10.3 选择指南</h3>
+
+<table border="1">
+    <tr>
+        <th>场景</th>
+        <th>推荐方案</th>
+        <th>原因</th>
+    </tr>
+    <tr>
+        <td>页面导航/锚点</td>
+        <td>id</td>
+        <td>唯一性确保链接准确</td>
+    </tr>
+    <tr>
+        <td>CSS样式</td>
+        <td>class</td>
+        <td>可重复使用，便于维护</td>
+    </tr>
+    <tr>
+        <td>JavaScript操作单个元素</td>
+        <td>id</td>
+        <td>getElementById()高效直接</td>
+    </tr>
+    <tr>
+        <td>JavaScript操作多个元素</td>
+        <td>class</td>
+        <td>便于批量操作</td>
+    </tr>
+    <tr>
+        <td>存储元素数据</td>
+        <td>data-*</td>
+        <td>专门用于存储自定义数据</td>
+    </tr>
+    <tr>
+        <td>临时测试样式</td>
+        <td>style</td>
+        <td>快速方便</td>
+    </tr>
+</table>
 
 </body>
 </html>
