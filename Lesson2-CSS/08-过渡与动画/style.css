@@ -1,0 +1,1618 @@
+/* ==============================
+   Chapter 08: 过渡与动画
+   Transition, Transform & Animation
+   ============================== */
+
+/* --- 全局重置 --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+  color: #333;
+  padding: 20px;
+  background-color: #f9f9f9;
+}
+
+/* --- 标题样式 --- */
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid #d35400;
+}
+
+h2 {
+  color: #2c3e50;
+  margin: 25px 0 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #eee;
+}
+
+h3 {
+  color: #34495e;
+  margin: 15px 0 10px;
+  font-size: 15px;
+}
+
+/* --- 白色卡片容器 --- */
+.demo-box {
+  background-color: white;
+  padding: 20px;
+  margin: 15px 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* --- 代码标签 --- */
+.label {
+  display: inline-block;
+  background-color: #ecf0f1;
+  color: #e74c3c;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+/* --- 提示说明 --- */
+.note {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 10px 15px;
+  margin: 10px 0;
+  border-radius: 0 4px 4px 0;
+  font-size: 14px;
+}
+
+/* --- 行内代码 --- */
+code {
+  background-color: #ecf0f1;
+  color: #e74c3c;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+}
+
+/* --- 描述段落 --- */
+.desc {
+  color: #666;
+  font-size: 14px;
+  margin: 5px 0 10px;
+  line-height: 1.6;
+}
+
+/* --- 子标题 --- */
+.sub-heading {
+  font-size: 16px;
+  border: none;
+  margin: 15px 0 10px;
+  color: #34495e;
+}
+
+/* --- 对比表格样式 --- */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.compare-table th {
+  background-color: #d35400;
+  color: white;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: bold;
+}
+
+.compare-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.compare-table tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.compare-table tr:hover {
+  background-color: #fef5ec;
+}
+
+
+/* =========================================
+   1. 通用演示行（横排展示多个方块）
+   ========================================= */
+
+.demo-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin: 15px 0;
+}
+
+.demo-row-center {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.demo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.demo-item .item-label {
+  font-size: 12px;
+  color: #888;
+  text-align: center;
+}
+
+
+/* =========================================
+   2. Transition 基础过渡演示
+   ========================================= */
+
+/* --- 2.1 颜色过渡 --- */
+.trans-color {
+  width: 120px;
+  height: 80px;
+  background-color: #3498db;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.4s ease;
+}
+
+.trans-color:hover {
+  background-color: #e74c3c;
+}
+
+/* --- 2.2 尺寸过渡 --- */
+.trans-size {
+  width: 100px;
+  height: 80px;
+  background-color: #2ecc71;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.trans-size:hover {
+  width: 160px;
+  height: 100px;
+}
+
+/* --- 2.3 阴影过渡 --- */
+.trans-shadow {
+  width: 120px;
+  height: 80px;
+  background-color: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.trans-shadow:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  border-color: #3498db;
+}
+
+/* --- 2.4 圆角过渡 --- */
+.trans-radius {
+  width: 100px;
+  height: 80px;
+  background-color: #9b59b6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-radius 0.5s ease;
+}
+
+.trans-radius:hover {
+  border-radius: 50%;
+}
+
+/* --- 2.5 透明度过渡 --- */
+.trans-opacity {
+  width: 120px;
+  height: 80px;
+  background-color: #f39c12;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.4s ease;
+}
+
+.trans-opacity:hover {
+  opacity: 0.3;
+}
+
+/* --- 2.6 变换过渡（上移 + 阴影） --- */
+.trans-transform {
+  width: 120px;
+  height: 80px;
+  background-color: #e67e22;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.trans-transform:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================
+   3. 时间函数对比
+   ========================================= */
+
+.timing-track {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  background-color: #ecf0f1;
+  border-radius: 25px;
+  margin: 8px 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.timing-ball {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #3498db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  transition: left 1.5s;
+}
+
+.timing-track:hover .timing-ball {
+  left: calc(100% - 46px);
+}
+
+/* 各种时间函数 */
+.timing-ease .timing-ball {
+  transition-timing-function: ease;
+  background-color: #3498db;
+}
+
+.timing-linear .timing-ball {
+  transition-timing-function: linear;
+  background-color: #e74c3c;
+}
+
+.timing-ease-in .timing-ball {
+  transition-timing-function: ease-in;
+  background-color: #2ecc71;
+}
+
+.timing-ease-out .timing-ball {
+  transition-timing-function: ease-out;
+  background-color: #f39c12;
+}
+
+.timing-ease-in-out .timing-ball {
+  transition-timing-function: ease-in-out;
+  background-color: #9b59b6;
+}
+
+.timing-bounce .timing-ball {
+  transition-timing-function: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  background-color: #e67e22;
+}
+
+.timing-label {
+  display: inline-block;
+  width: 140px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  color: #555;
+  font-weight: bold;
+}
+
+
+/* =========================================
+   4. Transform 2D 变换演示
+   ========================================= */
+
+.transform-box {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+  position: relative;
+}
+
+/* 变换前的虚线轮廓（参考位置） */
+.transform-wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.transform-ghost {
+  width: 100px;
+  height: 100px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* translate 演示 */
+.tf-translate {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.tf-translate:hover {
+  transform: translate(30px, -20px);
+}
+
+/* rotate 演示 */
+.tf-rotate {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.tf-rotate:hover {
+  transform: rotate(45deg);
+}
+
+/* scale 演示 */
+.tf-scale {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+}
+
+.tf-scale:hover {
+  transform: scale(1.4);
+}
+
+/* skewX 演示 */
+.tf-skew {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.tf-skew:hover {
+  transform: skewX(20deg);
+}
+
+/* 多重变换 */
+.tf-multi {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
+.tf-multi:hover {
+  transform: translate(15px, -10px) rotate(15deg) scale(1.2);
+}
+
+/* scale 缩小 */
+.tf-scale-down {
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+}
+
+.tf-scale-down:hover {
+  transform: scale(0.6);
+}
+
+
+/* =========================================
+   5. transform-origin 演示
+   ========================================= */
+
+.origin-box {
+  width: 100px;
+  height: 100px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 11px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+  background: linear-gradient(135deg, #d35400, #e67e22);
+}
+
+.origin-center {
+  transform-origin: center center;
+}
+
+.origin-center:hover {
+  transform: rotate(45deg);
+}
+
+.origin-top-left {
+  transform-origin: top left;
+}
+
+.origin-top-left:hover {
+  transform: rotate(45deg);
+}
+
+.origin-bottom-right {
+  transform-origin: bottom right;
+}
+
+.origin-bottom-right:hover {
+  transform: rotate(45deg);
+}
+
+.origin-top-center {
+  transform-origin: top center;
+}
+
+.origin-top-center:hover {
+  transform: rotate(45deg);
+}
+
+/* 原点标记小圆点 */
+.origin-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.origin-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: #fff;
+  border: 2px solid #c0392b;
+  border-radius: 50%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.origin-dot-center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.origin-dot-top-left {
+  top: -5px;
+  left: -5px;
+}
+
+.origin-dot-bottom-right {
+  bottom: -5px;
+  right: -5px;
+}
+
+.origin-dot-top-center {
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+/* =========================================
+   6. 3D Transform 演示
+   ========================================= */
+
+.perspective-container {
+  perspective: 600px;
+  display: inline-block;
+}
+
+.tf3d-box {
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.6s ease;
+}
+
+.tf3d-rotateX {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.tf3d-rotateX:hover {
+  transform: rotateX(45deg);
+}
+
+.tf3d-rotateY {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.tf3d-rotateY:hover {
+  transform: rotateY(45deg);
+}
+
+.tf3d-rotateZ {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+}
+
+.tf3d-rotateZ:hover {
+  transform: rotateZ(45deg);
+}
+
+.tf3d-combo {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
+.tf3d-combo:hover {
+  transform: rotateX(25deg) rotateY(25deg);
+}
+
+
+/* =========================================
+   7. @keyframes 动画定义
+   ========================================= */
+
+/* --- 旋转 --- */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- 弹跳 --- */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  50% {
+    transform: translateY(-80px);
+    animation-timing-function: ease-in;
+  }
+}
+
+/* --- 脉冲 --- */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.5);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 15px rgba(52, 152, 219, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+  }
+}
+
+/* --- 淡入 --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- 淡入从左 --- */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --- 淡入从右 --- */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --- 摇晃 --- */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-6px); }
+  20%, 40%, 60%, 80% { transform: translateX(6px); }
+}
+
+/* --- 呼吸灯（颜色渐变） --- */
+@keyframes breathe {
+  0%   { background-color: #3498db; }
+  25%  { background-color: #9b59b6; }
+  50%  { background-color: #e74c3c; }
+  75%  { background-color: #f39c12; }
+  100% { background-color: #3498db; }
+}
+
+/* --- 打字机光标闪烁 --- */
+@keyframes blink-caret {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* --- 打字机文字展开 --- */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* --- 浮动 --- */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* --- 弹性缩放 --- */
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* --- 横向滑动（来回） --- */
+@keyframes slideX {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(100px);
+  }
+}
+
+/* --- 旋转缩放 --- */
+@keyframes spinScale {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.6);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+
+/* =========================================
+   8. 动画演示方块
+   ========================================= */
+
+.anim-box {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 11px;
+  text-align: center;
+}
+
+.anim-spin {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  animation: spin 2s linear infinite;
+}
+
+.anim-bounce {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  border-radius: 50%;
+  animation: bounce 1s ease infinite;
+}
+
+.anim-pulse {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  border-radius: 50%;
+  animation: pulse 1.5s ease infinite;
+}
+
+.anim-shake {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+  animation: shake 0.8s ease infinite;
+}
+
+.anim-breathe {
+  animation: breathe 4s ease infinite;
+}
+
+.anim-float {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  animation: float 2s ease-in-out infinite;
+}
+
+.anim-pop {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+  animation: popIn 1s ease forwards;
+}
+
+.anim-slide-x {
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+  animation: slideX 2s ease-in-out infinite;
+}
+
+.anim-spin-scale {
+  background: linear-gradient(135deg, #e67e22, #d35400);
+  animation: spinScale 3s ease infinite;
+}
+
+
+/* =========================================
+   9. animation-direction 演示
+   ========================================= */
+
+@keyframes moveRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(150px);
+  }
+}
+
+.direction-track {
+  width: 230px;
+  height: 50px;
+  background-color: #ecf0f1;
+  border-radius: 25px;
+  position: relative;
+  margin: 8px 0;
+}
+
+.direction-ball {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 10px;
+  animation-name: moveRight;
+  animation-duration: 1.5s;
+  animation-iteration-count: infinite;
+}
+
+.dir-normal {
+  background-color: #3498db;
+  animation-direction: normal;
+}
+
+.dir-reverse {
+  background-color: #e74c3c;
+  animation-direction: reverse;
+}
+
+.dir-alternate {
+  background-color: #2ecc71;
+  animation-direction: alternate;
+}
+
+.dir-alt-reverse {
+  background-color: #f39c12;
+  animation-direction: alternate-reverse;
+}
+
+
+/* =========================================
+   10. animation-fill-mode 演示
+   ========================================= */
+
+@keyframes fillDemo {
+  from {
+    background-color: #3498db;
+    transform: translateX(0);
+  }
+  to {
+    background-color: #e74c3c;
+    transform: translateX(120px);
+  }
+}
+
+.fill-track {
+  width: 250px;
+  height: 50px;
+  background-color: #ecf0f1;
+  border-radius: 25px;
+  position: relative;
+  margin: 8px 0;
+}
+
+.fill-ball {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #95a5a6;
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 9px;
+  text-align: center;
+  animation-name: fillDemo;
+  animation-duration: 2s;
+  animation-delay: 1s;
+  animation-iteration-count: 1;
+}
+
+.fill-none {
+  animation-fill-mode: none;
+}
+
+.fill-forwards {
+  animation-fill-mode: forwards;
+}
+
+.fill-backwards {
+  animation-fill-mode: backwards;
+}
+
+.fill-both {
+  animation-fill-mode: both;
+}
+
+
+/* =========================================
+   11. 实用组件：加载旋转器
+   ========================================= */
+
+/* --- 基础旋转器 --- */
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #ecf0f1;
+  border-top-color: #3498db;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* --- 双色旋转器 --- */
+.spinner-dual {
+  width: 48px;
+  height: 48px;
+  border: 5px solid transparent;
+  border-top-color: #e74c3c;
+  border-bottom-color: #e74c3c;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* --- 圆点旋转器 --- */
+@keyframes dotSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner-dots {
+  width: 48px;
+  height: 48px;
+  position: relative;
+  animation: dotSpin 1.2s linear infinite;
+}
+
+.spinner-dots .dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #9b59b6;
+}
+
+.spinner-dots .dot:nth-child(1) {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 1;
+}
+
+.spinner-dots .dot:nth-child(2) {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  opacity: 0.75;
+}
+
+.spinner-dots .dot:nth-child(3) {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.5;
+}
+
+.spinner-dots .dot:nth-child(4) {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  opacity: 0.25;
+}
+
+/* --- 脉冲圆圈 --- */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.spinner-pulse {
+  width: 48px;
+  height: 48px;
+  position: relative;
+}
+
+.spinner-pulse .ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 3px solid #2ecc71;
+  border-radius: 50%;
+  animation: pulseRing 1.2s ease-out infinite;
+}
+
+.spinner-pulse .ring:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.spinner-pulse .ring:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+/* --- 条形加载 --- */
+@keyframes barLoad {
+  0%, 80%, 100% {
+    transform: scaleY(0.4);
+  }
+  40% {
+    transform: scaleY(1);
+  }
+}
+
+.spinner-bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+}
+
+.spinner-bars .bar {
+  width: 6px;
+  height: 36px;
+  background-color: #f39c12;
+  border-radius: 3px;
+  animation: barLoad 1s ease-in-out infinite;
+}
+
+.spinner-bars .bar:nth-child(1) { animation-delay: 0s; }
+.spinner-bars .bar:nth-child(2) { animation-delay: 0.1s; }
+.spinner-bars .bar:nth-child(3) { animation-delay: 0.2s; }
+.spinner-bars .bar:nth-child(4) { animation-delay: 0.3s; }
+.spinner-bars .bar:nth-child(5) { animation-delay: 0.4s; }
+
+
+/* =========================================
+   12. 实用组件：动画按钮
+   ========================================= */
+
+.btn-animated {
+  display: inline-block;
+  padding: 12px 30px;
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: "Microsoft YaHei", sans-serif;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 浮起按钮 */
+.btn-lift {
+  background-color: #3498db;
+}
+
+.btn-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+}
+
+.btn-lift:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+}
+
+/* 放大按钮 */
+.btn-grow {
+  background-color: #2ecc71;
+}
+
+.btn-grow:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+}
+
+/* 摇晃按钮 */
+.btn-shake {
+  background-color: #e74c3c;
+}
+
+.btn-shake:hover {
+  animation: shake 0.5s ease;
+}
+
+/* 脉冲按钮 */
+.btn-pulse {
+  background-color: #9b59b6;
+}
+
+.btn-pulse:hover {
+  animation: pulse 1s ease infinite;
+}
+
+/* 波纹效果按钮 */
+@keyframes ripple {
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.btn-ripple {
+  background-color: #f39c12;
+}
+
+.btn-ripple::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+  transform: scale(0);
+  opacity: 1;
+  border-radius: 6px;
+}
+
+.btn-ripple:hover::after {
+  animation: ripple 0.6s ease-out;
+}
+
+/* 渐变流动按钮 */
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.btn-gradient {
+  background: linear-gradient(270deg, #e74c3c, #f39c12, #2ecc71, #3498db, #9b59b6);
+  background-size: 300% 300%;
+}
+
+.btn-gradient:hover {
+  animation: gradientFlow 2s ease infinite;
+}
+
+
+/* =========================================
+   13. 实用组件：卡片翻转
+   ========================================= */
+
+.card-container {
+  perspective: 800px;
+  width: 220px;
+  height: 300px;
+  cursor: pointer;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s ease;
+}
+
+.card-container:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-front {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+.card-front .card-icon {
+  font-size: 64px;
+  margin-bottom: 15px;
+}
+
+.card-front .card-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.card-front .card-subtitle {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 6px;
+}
+
+.card-back {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.card-back .card-info-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.card-back .card-info-text {
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+  opacity: 0.9;
+}
+
+
+/* =========================================
+   14. 实用组件：弹跳球
+   ========================================= */
+
+.bounce-scene {
+  width: 120px;
+  height: 180px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+@keyframes bounceBall {
+  0%, 100% {
+    bottom: 10px;
+    animation-timing-function: ease-in;
+  }
+  15% {
+    bottom: 130px;
+    animation-timing-function: ease-out;
+  }
+  30% {
+    bottom: 10px;
+    animation-timing-function: ease-in;
+  }
+  42% {
+    bottom: 80px;
+    animation-timing-function: ease-out;
+  }
+  54% {
+    bottom: 10px;
+    animation-timing-function: ease-in;
+  }
+  63% {
+    bottom: 40px;
+    animation-timing-function: ease-out;
+  }
+  72% {
+    bottom: 10px;
+    animation-timing-function: ease-in;
+  }
+  78% {
+    bottom: 20px;
+    animation-timing-function: ease-out;
+  }
+  84%, 100% {
+    bottom: 10px;
+  }
+}
+
+@keyframes ballShadow {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.6;
+  }
+  15% {
+    transform: scaleX(0.5);
+    opacity: 0.2;
+  }
+  30% {
+    transform: scaleX(1);
+    opacity: 0.6;
+  }
+  42% {
+    transform: scaleX(0.6);
+    opacity: 0.3;
+  }
+  54% {
+    transform: scaleX(1);
+    opacity: 0.6;
+  }
+  63% {
+    transform: scaleX(0.7);
+    opacity: 0.4;
+  }
+  72%, 84%, 100% {
+    transform: scaleX(1);
+    opacity: 0.6;
+  }
+}
+
+@keyframes ballSquash {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  28% {
+    transform: scaleX(1.2) scaleY(0.8);
+  }
+  35% {
+    transform: scaleX(0.9) scaleY(1.1);
+  }
+}
+
+.bounce-ball {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff6b6b, #e74c3c, #c0392b);
+  position: absolute;
+  bottom: 10px;
+  animation: bounceBall 2.5s infinite, ballSquash 2.5s infinite;
+  box-shadow: inset -4px -4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.bounce-shadow {
+  width: 40px;
+  height: 8px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  margin-bottom: 0;
+  animation: ballShadow 2.5s infinite;
+}
+
+.bounce-ground {
+  width: 100%;
+  height: 3px;
+  background-color: #bdc3c7;
+  border-radius: 2px;
+}
+
+
+/* =========================================
+   15. 实用组件：打字机效果
+   ========================================= */
+
+.typing-container {
+  background-color: #2c3e50;
+  border-radius: 8px;
+  padding: 25px 30px;
+  display: inline-block;
+  min-width: 400px;
+}
+
+.typing-line {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 18px;
+  color: #2ecc71;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #2ecc71;
+  width: 0;
+  animation: typing 3.5s steps(22, end) forwards,
+             blink-caret 0.7s step-end infinite;
+}
+
+.typing-line-2 {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 18px;
+  color: #3498db;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #3498db;
+  width: 0;
+  animation: typing 3s steps(18, end) forwards,
+             blink-caret 0.7s step-end infinite;
+  animation-delay: 4s, 4s;
+}
+
+.typing-prompt {
+  color: #e74c3c;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 18px;
+  margin-right: 5px;
+  display: inline;
+}
+
+
+/* =========================================
+   16. 实用组件：进度条动画
+   ========================================= */
+
+@keyframes progressFill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 85%;
+  }
+}
+
+@keyframes progressStripe {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 0;
+  }
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 24px;
+  background-color: #ecf0f1;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3498db, #2ecc71);
+  animation: progressFill 2s ease forwards;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.progress-bar-striped .progress-bar-fill {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.2) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.2) 75%,
+    transparent 75%,
+    transparent 100%
+  );
+  background-size: 40px 40px;
+  animation: progressFill 2s ease forwards,
+             progressStripe 1s linear infinite;
+}
+
+
+/* =========================================
+   17. 悬停暂停动画
+   ========================================= */
+
+.pause-on-hover {
+  cursor: pointer;
+}
+
+.pause-on-hover:hover {
+  animation-play-state: paused;
+}
+
+
+/* =========================================
+   18. 交错动画（Staggered）
+   ========================================= */
+
+.stagger-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stagger-item {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  animation: fadeIn 0.6s ease both;
+}
+
+.stagger-item:nth-child(1)  { background-color: #3498db; animation-delay: 0s; }
+.stagger-item:nth-child(2)  { background-color: #e74c3c; animation-delay: 0.1s; }
+.stagger-item:nth-child(3)  { background-color: #2ecc71; animation-delay: 0.2s; }
+.stagger-item:nth-child(4)  { background-color: #f39c12; animation-delay: 0.3s; }
+.stagger-item:nth-child(5)  { background-color: #9b59b6; animation-delay: 0.4s; }
+.stagger-item:nth-child(6)  { background-color: #1abc9c; animation-delay: 0.5s; }
+.stagger-item:nth-child(7)  { background-color: #e67e22; animation-delay: 0.6s; }
+.stagger-item:nth-child(8)  { background-color: #2c3e50; animation-delay: 0.7s; }
+
+
+/* =========================================
+   19. 通知滑入动画
+   ========================================= */
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notification {
+  padding: 14px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 8px 0;
+  animation: slideDown 0.5s ease both;
+}
+
+.notification-success {
+  background-color: #2ecc71;
+  animation-delay: 0s;
+}
+
+.notification-warning {
+  background-color: #f39c12;
+  animation-delay: 0.2s;
+}
+
+.notification-error {
+  background-color: #e74c3c;
+  animation-delay: 0.4s;
+}
+
+.notification-info {
+  background-color: #3498db;
+  animation-delay: 0.6s;
+}

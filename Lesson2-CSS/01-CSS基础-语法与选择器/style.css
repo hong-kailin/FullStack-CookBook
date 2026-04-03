@@ -1,0 +1,164 @@
+/* ==============================
+   Chapter 01: CSS 基础 - 语法与选择器
+   ============================== */
+
+/* --- 1. 通配符选择器：重置所有元素默认边距 --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- 2. 元素选择器（标签选择器） --- */
+body {
+  font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+  line-height: 1.6;
+  color: #333;
+  padding: 20px;
+  background-color: #f9f9f9;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 22px;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 5px;
+}
+
+p {
+  margin-bottom: 10px;
+}
+
+/* --- 3. 类选择器（.开头） --- */
+.highlight {
+  background-color: #fff3cd;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.text-red {
+  color: #e74c3c;
+}
+
+.text-blue {
+  color: #3498db;
+}
+
+.text-green {
+  color: #27ae60;
+}
+
+.big-text {
+  font-size: 24px;
+}
+
+.small-text {
+  font-size: 12px;
+}
+
+/* --- 4. ID 选择器（#开头） --- */
+#page-title {
+  color: #d42370;
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 3px solid #30bd8e;
+  margin-bottom: 20px;
+}
+
+#special-paragraph {
+  background-color: #e8f4fd;
+  padding: 15px;
+  border-left: 4px solid #3498db;
+  border-radius: 4px;
+}
+
+/* --- 5. 后代选择器（空格） --- */
+.nav-demo a {
+  color: #e74c3c;
+  text-decoration: none;
+  margin-right: 15px;
+}
+
+/* --- 6. 子元素选择器（>） --- */
+.list-demo>li {
+  color: #8e44ad;
+  font-weight: bold;
+}
+
+/* 注意：孙子 li 不会被选中，因为用的是 > */
+
+/* --- 7. 群组选择器（逗号） --- */
+.section-a,
+.section-b,
+.section-c {
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px dashed #bdc3c7;
+  border-radius: 4px;
+}
+
+/* --- 8. 伪类选择器 --- */
+.hover-demo:hover {
+  background-color: #3498db;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.link-demo a:hover {
+  color: #e74c3c;
+  text-decoration: underline;
+}
+
+.list-pseudo li:first-child {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.list-pseudo li:last-child {
+  color: #95a5a6;
+  font-style: italic;
+}
+
+/* --- 9. 优先级演示 --- */
+/* 元素选择器 - 权重 1 */
+.priority-demo p {
+  color: gray;
+}
+
+/* 类选择器 - 权重 10 */
+.priority-demo .priority-class {
+  color: blue;
+}
+
+/* ID 选择器 - 权重 100 */
+.priority-demo #priority-id {
+  color: red;
+}
+
+/* --- 工具类 --- */
+.demo-box {
+  background-color: white;
+  padding: 20px;
+  margin: 15px 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.code-label {
+  display: inline-block;
+  background-color: #ecf0f1;
+  color: #e74c3c;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+  margin-bottom: 8px;
+}

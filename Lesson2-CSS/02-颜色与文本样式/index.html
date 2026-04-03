@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 02: 颜色与文本样式</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Chapter 02: 颜色与文本样式</h1>
+
+  <!-- ====== 1. 颜色表示法 ====== -->
+  <h2>1. 颜色表示法</h2>
+  <div class="demo-box">
+    <div class="color-grid">
+      <div class="color-swatch color-keyword">tomato<br>(关键词)</div>
+      <div class="color-swatch color-hex">#3498db<br>(十六进制)</div>
+      <div class="color-swatch color-rgb">rgb(46,204,113)<br>(RGB)</div>
+      <div class="color-swatch color-rgba">rgba(155,89,182,0.7)<br>(RGBA)</div>
+      <div class="color-swatch color-hsl">hsl(48,100%,50%)<br>(HSL)</div>
+      <div class="color-swatch color-hsla">hsla(340,82%,52%,0.8)<br>(HSLA)</div>
+    </div>
+  </div>
+
+  <!-- ====== 2. 字体族 ====== -->
+  <h2>2. 字体族（font-family）</h2>
+  <div class="demo-box">
+    <p class="font-serif"><span class="label">serif 衬线字体</span><br>宋体 / Georgia - 笔画末端有装饰</p>
+    <p class="font-sans"><span class="label">sans-serif 无衬线字体</span><br>微软雅黑 / Arial - 笔画末端平滑</p>
+    <p class="font-mono"><span class="label">monospace 等宽字体</span><br>Consolas / Courier - 每个字符等宽</p>
+  </div>
+
+  <!-- ====== 3. 字体大小 ====== -->
+  <h2>3. 字体大小（font-size）</h2>
+  <div class="demo-box">
+    <p class="font-size-sm"><span class="label">12px</span> 小号文字</p>
+    <p class="font-size-md"><span class="label">16px</span> 默认大小文字</p>
+    <p class="font-size-lg"><span class="label">24px</span> 大号文字</p>
+    <p class="font-size-xl"><span class="label">32px</span> 特大号文字</p>
+  </div>
+
+  <!-- ====== 4. 字体粗细 ====== -->
+  <h2>4. 字体粗细（font-weight）</h2>
+  <div class="demo-box">
+    <p class="weight-100"><span class="label">100</span> Thin 极细</p>
+    <p class="weight-400"><span class="label">400</span> Normal 正常</p>
+    <p class="weight-700"><span class="label">700</span> Bold 粗体</p>
+    <p class="weight-900"><span class="label">900</span> Black 极粗</p>
+  </div>
+
+  <!-- ====== 5. 文本对齐 ====== -->
+  <h2>5. 文本对齐（text-align）</h2>
+  <div class="demo-box">
+    <p class="text-left"><span class="label">left</span> 左对齐（默认）</p>
+    <p class="text-center"><span class="label">center</span> 居中对齐</p>
+    <p class="text-right"><span class="label">right</span> 右对齐</p>
+  </div>
+
+  <!-- ====== 6. 文本装饰 ====== -->
+  <h2>6. 文本装饰（text-decoration）</h2>
+  <div class="demo-box">
+    <p class="text-underline"><span class="label">underline</span> 下划线</p>
+    <p class="text-line-through"><span class="label">line-through</span> 删除线</p>
+    <p class="text-overline"><span class="label">overline</span> 上划线</p>
+    <p class="text-none"><span class="label">none</span> 无装饰（常用于去除链接下划线）</p>
+  </div>
+
+  <!-- ====== 7. 大小写转换 ====== -->
+  <h2>7. 大小写转换（text-transform）</h2>
+  <div class="demo-box">
+    <p class="text-uppercase"><span class="label">uppercase</span> hello world</p>
+    <p class="text-lowercase"><span class="label">lowercase</span> HELLO WORLD</p>
+    <p class="text-capitalize"><span class="label">capitalize</span> hello world from css</p>
+  </div>
+
+  <!-- ====== 8. 行高与间距 ====== -->
+  <h2>8. 行高与间距</h2>
+  <div class="demo-box">
+    <p class="line-height-tight mb-10">
+      <span class="label">line-height: 1.0</span><br>
+      行高紧凑。这段文字的行高为1.0，行与行之间没有额外间距，看起来比较拥挤。适合标题等不需要大段阅读的场景。
+    </p>
+    <p class="line-height-normal mb-10">
+      <span class="label">line-height: 1.6</span><br>
+      行高适中。这段文字的行高为1.6，是最常用的正文行高，阅读起来舒适自然。大多数网站的正文都会使用1.5到1.8之间的行高。
+    </p>
+    <p class="line-height-loose">
+      <span class="label">line-height: 2.5</span><br>
+      行高宽松。这段文字的行高为2.5，行与行之间间距很大，适合需要特殊强调或笔记类排版。
+    </p>
+
+    <p class="text-spacing mt-10"><span class="label">letter-spacing: 4px</span> 字间距加宽的效果</p>
+    <p class="word-spacing mt-10"><span class="label">word-spacing: 10px</span> Word spacing increased effect</p>
+  </div>
+
+  <!-- ====== 9. 首行缩进 ====== -->
+  <h2>9. 首行缩进（text-indent）</h2>
+  <div class="demo-box">
+    <p class="text-indent">
+      这是一段首行缩进两个字符的文字。在中文排版中，段落首行缩进两个字符（2em）是非常常见的排版规范。这样可以让读者更清晰地区分段落边界，提高阅读体验。
+    </p>
+  </div>
+
+  <!-- ====== 10. 文字阴影 ====== -->
+  <h2>10. 文字阴影（text-shadow）</h2>
+  <div class="demo-box">
+    <p class="shadow-basic"><span class="label">基础阴影</span> Shadow</p>
+    <p class="shadow-glow mt-10"><span class="label">发光效果</span> Glow</p>
+    <p class="shadow-3d mt-10"><span class="label">3D 效果</span> 3D Text</p>
+  </div>
+
+  <!-- ====== 11. 文本溢出 ====== -->
+  <h2>11. 文本溢出处理</h2>
+  <div class="demo-box">
+    <p><span class="label">单行省略号</span></p>
+    <div class="ellipsis-single">
+      这是一段很长很长的文字，当内容超出容器宽度时，会显示省略号代替被隐藏的内容。
+    </div>
+
+    <p class="mt-10"><span class="label">多行省略号（3行）</span></p>
+    <div class="ellipsis-multi">
+      这是一段很长的文字，用于演示多行文本的溢出处理。当文字内容超过指定的行数时，超出的部分会被隐藏，并在末尾显示省略号。这种效果在文章列表的摘要展示中非常常用，可以保持界面的整齐和统一。
+    </div>
+  </div>
+
+</body>
+</html>

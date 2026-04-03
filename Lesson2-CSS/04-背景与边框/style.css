@@ -1,0 +1,810 @@
+/* ==============================
+   Chapter 04: 背景与边框
+   Backgrounds & Borders
+   ============================== */
+
+/* --- 全局重置 --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+  color: #333;
+  padding: 20px;
+  background-color: #f9f9f9;
+}
+
+/* --- 标题样式 --- */
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid #e74c3c;
+}
+
+h2 {
+  color: #2c3e50;
+  margin: 25px 0 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #eee;
+}
+
+/* --- 通用组件 --- */
+.demo-box {
+  background-color: white;
+  padding: 20px;
+  margin: 15px 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.label {
+  display: inline-block;
+  background-color: #ecf0f1;
+  color: #e74c3c;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.note {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 10px 15px;
+  margin: 10px 0;
+  border-radius: 0 4px 4px 0;
+  font-size: 14px;
+}
+
+/* 通用示例容器布局 */
+.examples-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.example-item {
+  text-align: center;
+}
+
+.example-item .label {
+  display: block;
+  margin-top: 8px;
+}
+
+/* ============================
+   1. background-color 背景颜色
+   ============================ */
+.bg-color-hex {
+  width: 150px;
+  height: 80px;
+  background-color: #3498db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+.bg-color-rgb {
+  width: 150px;
+  height: 80px;
+  background-color: rgb(231, 76, 60);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+.bg-color-rgba {
+  width: 150px;
+  height: 80px;
+  background-color: rgba(46, 204, 113, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  font-weight: bold;
+  border-radius: 6px;
+  border: 2px dashed #27ae60;
+}
+
+.bg-color-hsl {
+  width: 150px;
+  height: 80px;
+  background-color: hsl(271, 76%, 53%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+/* ============================
+   2. background-image 背景图片
+   ============================ */
+
+/* 用渐变模拟条纹图案代替真实图片 */
+.bg-image-pattern {
+  width: 200px;
+  height: 120px;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      #3498db,
+      #3498db 10px,
+      #2980b9 10px,
+      #2980b9 20px
+    );
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* 用渐变模拟棋盘格图案 */
+.bg-image-checkerboard {
+  width: 200px;
+  height: 120px;
+  background-image:
+    linear-gradient(45deg, #ccc 25%, transparent 25%),
+    linear-gradient(-45deg, #ccc 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ccc 75%),
+    linear-gradient(-45deg, transparent 75%, #ccc 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-color: #fff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  text-shadow: 0 0 3px white;
+}
+
+/* ============================
+   3. background-repeat 背景重复
+   ============================ */
+
+/* 基础瓦片图案（用小渐变方块模拟） */
+.repeat-base {
+  width: 200px;
+  height: 120px;
+  background-image:
+    radial-gradient(circle 8px, #e74c3c 6px, transparent 6px);
+  background-size: 30px 30px;
+  background-color: #fde8e8;
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #c0392b;
+}
+
+.repeat-default {
+  background-repeat: repeat;
+}
+
+.repeat-x {
+  background-repeat: repeat-x;
+}
+
+.repeat-y {
+  background-repeat: repeat-y;
+}
+
+.repeat-none {
+  background-repeat: no-repeat;
+}
+
+.repeat-space {
+  background-repeat: space;
+}
+
+.repeat-round {
+  background-repeat: round;
+}
+
+/* ============================
+   4. background-position 背景定位
+   ============================ */
+.position-box {
+  width: 200px;
+  height: 120px;
+  background-image:
+    radial-gradient(circle 20px, #9b59b6 18px, transparent 18px);
+  background-repeat: no-repeat;
+  background-color: #f3e5f5;
+  border: 2px solid #9b59b6;
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #7b1fa2;
+}
+
+.pos-center {
+  background-position: center;
+}
+
+.pos-top-left {
+  background-position: top left;
+}
+
+.pos-top-right {
+  background-position: top right;
+}
+
+.pos-bottom-center {
+  background-position: bottom center;
+}
+
+.pos-pixel {
+  background-position: 30px 20px;
+}
+
+.pos-percent {
+  background-position: 75% 25%;
+}
+
+/* ============================
+   5. background-size 背景大小
+   ============================ */
+.size-box {
+  width: 200px;
+  height: 120px;
+  /* 使用渐变模拟一张"风景图"效果 */
+  background-image:
+    linear-gradient(to bottom,
+      #87CEEB 0%,
+      #87CEEB 40%,
+      #228B22 40%,
+      #228B22 65%,
+      #8B4513 65%,
+      #8B4513 100%
+    );
+  background-repeat: no-repeat;
+  background-color: #eee;
+  border: 2px solid #aaa;
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+
+.size-cover {
+  background-size: cover;
+}
+
+.size-contain {
+  background-size: contain;
+}
+
+.size-fixed {
+  background-size: 100px 60px;
+}
+
+.size-percent {
+  background-size: 50% 100%;
+}
+
+/* ============================
+   6. background-attachment
+   ============================ */
+.attachment-scroll {
+  height: 150px;
+  background-image:
+    linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-attachment: scroll;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  overflow: auto;
+  margin-bottom: 15px;
+}
+
+.attachment-fixed {
+  height: 150px;
+  background-image:
+    linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  background-attachment: fixed;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* ============================
+   7. background 简写
+   ============================ */
+.shorthand-demo {
+  height: 120px;
+  /* 简写：颜色 图片 重复方式 位置 / 大小 */
+  background:
+    #2c3e50
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(255,255,255,0.1) 10px,
+      rgba(255,255,255,0.1) 20px
+    )
+    repeat
+    center / cover;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* ============================
+   8. 线性渐变 linear-gradient
+   ============================ */
+.gradient-box {
+  width: 200px;
+  height: 100px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+/* 从上到下 */
+.grad-top-bottom {
+  background: linear-gradient(#3498db, #2ecc71);
+}
+
+/* 从左到右 */
+.grad-left-right {
+  background: linear-gradient(to right, #e74c3c, #f39c12);
+}
+
+/* 对角线 */
+.grad-diagonal {
+  background: linear-gradient(to bottom right, #9b59b6, #3498db);
+}
+
+/* 角度 */
+.grad-angle {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+
+/* 多色 */
+.grad-multi {
+  background: linear-gradient(
+    to right,
+    #e74c3c,
+    #f39c12 25%,
+    #f1c40f 50%,
+    #2ecc71 75%,
+    #3498db
+  );
+}
+
+/* 彩虹 */
+.grad-rainbow {
+  background: linear-gradient(
+    to right,
+    #e74c3c,
+    #e67e22,
+    #f1c40f,
+    #2ecc71,
+    #3498db,
+    #9b59b6
+  );
+}
+
+/* 硬边（色块效果） */
+.grad-hard {
+  background: linear-gradient(
+    to right,
+    #e74c3c 33.33%,
+    #f39c12 33.33% 66.66%,
+    #2ecc71 66.66%
+  );
+}
+
+/* 重复线性渐变 */
+.grad-repeating {
+  background: repeating-linear-gradient(
+    45deg,
+    #3498db,
+    #3498db 10px,
+    #2c3e50 10px,
+    #2c3e50 20px
+  );
+}
+
+/* ============================
+   9. 径向渐变 radial-gradient
+   ============================ */
+
+/* 默认椭圆 */
+.radial-default {
+  background: radial-gradient(#3498db, #2c3e50);
+}
+
+/* 圆形 */
+.radial-circle {
+  background: radial-gradient(circle, #f39c12, #e74c3c);
+}
+
+/* 偏心圆 */
+.radial-offset {
+  background: radial-gradient(circle at 20% 30%, #2ecc71, #2c3e50);
+}
+
+/* 多色同心圆 */
+.radial-multi {
+  background: radial-gradient(
+    circle,
+    #f1c40f,
+    #e67e22 30%,
+    #e74c3c 60%,
+    #8e44ad
+  );
+}
+
+/* 模拟光源效果 */
+.radial-spotlight {
+  background: radial-gradient(
+    ellipse at 30% 20%,
+    rgba(255,255,255,0.4),
+    transparent 50%
+  ),
+  linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* 重复径向渐变 */
+.radial-repeating {
+  background: repeating-radial-gradient(
+    circle,
+    #3498db,
+    #3498db 8px,
+    #2c3e50 8px,
+    #2c3e50 16px
+  );
+}
+
+/* ============================
+   10. 多重背景
+   ============================ */
+.multi-bg-1 {
+  width: 100%;
+  height: 180px;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(231, 76, 60, 0.6) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(52, 152, 219, 0.6) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(46, 204, 113, 0.6) 0%, transparent 50%),
+    #1a1a2e;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.multi-bg-2 {
+  width: 100%;
+  height: 180px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 49px,
+      rgba(255,255,255,0.1) 49px,
+      rgba(255,255,255,0.1) 50px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 49px,
+      rgba(255,255,255,0.1) 49px,
+      rgba(255,255,255,0.1) 50px
+    ),
+    linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.multi-bg-3 {
+  width: 100%;
+  height: 180px;
+  background:
+    linear-gradient(217deg, rgba(255,0,0,0.7), rgba(255,0,0,0) 70%),
+    linear-gradient(127deg, rgba(0,255,0,0.7), rgba(0,255,0,0) 70%),
+    linear-gradient(336deg, rgba(0,0,255,0.7), rgba(0,0,255,0) 70%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* ============================
+   11. box-shadow 盒阴影
+   ============================ */
+.shadow-box {
+  width: 150px;
+  height: 100px;
+  background-color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #555;
+}
+
+/* 基本阴影 */
+.shadow-basic {
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* 柔和阴影 */
+.shadow-soft {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* 带颜色的阴影 */
+.shadow-color {
+  box-shadow: 0 5px 15px rgba(52, 152, 219, 0.5);
+}
+
+/* 内阴影 */
+.shadow-inset {
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/* 多重阴影 */
+.shadow-multi {
+  box-shadow:
+    3px 3px 5px rgba(0, 0, 0, 0.2),
+    -3px -3px 5px rgba(255, 255, 255, 0.8),
+    inset 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+/* 阴影扩展 */
+.shadow-spread {
+  box-shadow: 0 0 0 5px #3498db, 0 0 0 10px #e74c3c;
+}
+
+/* 悬浮效果 */
+.shadow-hover {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+}
+
+.shadow-hover:hover {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+}
+
+/* 底部发光 */
+.shadow-glow {
+  box-shadow: 0 0 20px rgba(46, 204, 113, 0.6);
+  border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+/* ============================
+   12. 高级 border-radius
+   ============================ */
+.radius-box {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 11px;
+  text-align: center;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+/* 椭圆圆角 */
+.radius-ellipse {
+  background-color: #3498db;
+  border-radius: 50px / 20px;
+}
+
+/* 蛋形 */
+.radius-egg {
+  background-color: #f39c12;
+  width: 90px;
+  height: 120px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+/* 叶子形 */
+.radius-leaf {
+  background-color: #27ae60;
+  border-radius: 0 50% 0 50%;
+}
+
+/* 半圆 */
+.radius-semicircle {
+  background-color: #e74c3c;
+  width: 120px;
+  height: 60px;
+  border-radius: 60px 60px 0 0;
+}
+
+/* 四分之一圆 */
+.radius-quarter {
+  background-color: #9b59b6;
+  border-radius: 120px 0 0 0;
+}
+
+/* 胶囊 */
+.radius-capsule {
+  background-color: #1abc9c;
+  width: 180px;
+  height: 60px;
+  border-radius: 30px;
+}
+
+/* 水滴形 */
+.radius-drop {
+  background-color: #2980b9;
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(45deg);
+}
+
+.radius-drop span {
+  transform: rotate(-45deg);
+}
+
+/* 对话气泡风格 */
+.radius-chat {
+  background-color: #e67e22;
+  width: 160px;
+  height: 80px;
+  border-radius: 20px 20px 20px 0;
+}
+
+/* ============================
+   13. outline vs border
+   ============================ */
+.outline-compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 10px;
+  align-items: flex-start;
+}
+
+.compare-item {
+  text-align: center;
+}
+
+.border-demo-box {
+  width: 150px;
+  height: 80px;
+  background-color: #eaf2f8;
+  border: 3px solid #3498db;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.outline-demo-box {
+  width: 150px;
+  height: 80px;
+  background-color: #fdedec;
+  outline: 3px solid #e74c3c;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.outline-offset-box {
+  width: 150px;
+  height: 80px;
+  background-color: #eafaf1;
+  outline: 3px dashed #27ae60;
+  outline-offset: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.outline-both-box {
+  width: 150px;
+  height: 80px;
+  background-color: #f4ecf7;
+  border: 3px solid #8e44ad;
+  outline: 3px dashed #e74c3c;
+  outline-offset: 5px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #2c3e50;
+  font-size: 13px;
+}
+
+/* 聚焦演示 */
+.focus-demo-input {
+  padding: 10px 15px;
+  font-size: 14px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  margin-top: 10px;
+  width: 250px;
+}
+
+.focus-demo-input:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+}

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 06: Flexbox 弹性布局</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Chapter 06: Flexbox 弹性布局</h1>
+
+  <!-- ====== 1. 什么是 Flexbox ====== -->
+  <h2>1. 什么是 Flexbox？</h2>
+  <div class="demo-box">
+    <p class="label">display: flex 前后对比</p>
+
+    <p class="sub-title">普通块级元素（从上到下排列）：</p>
+    <div class="block-container">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+    </div>
+
+    <p class="sub-title">添加 display: flex 后（水平排列）：</p>
+    <div class="flex-container">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+    </div>
+
+    <div class="note">
+      只需在父元素上添加 <code>display: flex</code>，子元素就会自动水平排列。这就是 Flexbox 的核心——用容器控制项目的布局方式。
+    </div>
+  </div>
+
+  <!-- ====== 2. flex-direction ====== -->
+  <h2>2. flex-direction —— 主轴方向</h2>
+  <div class="demo-box">
+    <p class="label">flex-direction 控制项目排列方向（主轴方向）</p>
+
+    <h3>flex-direction: row（默认 → 从左到右）</h3>
+    <div class="flex-container dir-row">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+    </div>
+
+    <h3>flex-direction: row-reverse（← 从右到左）</h3>
+    <div class="flex-container dir-row-reverse">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+    </div>
+
+    <h3>flex-direction: column（↓ 从上到下）</h3>
+    <div class="flex-container dir-column">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+    </div>
+
+    <h3>flex-direction: column-reverse（↑ 从下到上）</h3>
+    <div class="flex-container dir-column-reverse">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+    </div>
+
+    <div class="note">
+      <strong>row</strong> 是默认值。改变 flex-direction 就是改变主轴的方向——column 时主轴变为垂直方向，此时 justify-content 控制的是垂直分布。
+    </div>
+  </div>
+
+  <!-- ====== 3. flex-wrap ====== -->
+  <h2>3. flex-wrap —— 换行控制</h2>
+  <div class="demo-box">
+    <p class="label">flex-wrap 控制项目是否换行</p>
+
+    <h3>flex-wrap: nowrap（默认：不换行，项目会被压缩）</h3>
+    <div class="flex-container wrap-nowrap">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+      <div class="flex-item">6</div>
+      <div class="flex-item">7</div>
+      <div class="flex-item">8</div>
+    </div>
+
+    <h3>flex-wrap: wrap（换行，第一行在上方）</h3>
+    <div class="flex-container wrap-wrap">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+      <div class="flex-item">6</div>
+      <div class="flex-item">7</div>
+      <div class="flex-item">8</div>
+    </div>
+
+    <h3>flex-wrap: wrap-reverse（换行，第一行在下方）</h3>
+    <div class="flex-container wrap-reverse">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+      <div class="flex-item">6</div>
+      <div class="flex-item">7</div>
+      <div class="flex-item">8</div>
+    </div>
+
+    <div class="note">
+      默认 nowrap 时，如果项目总宽度超出容器，项目会被压缩。设置 wrap 后，放不下的项目会自动换到下一行。
+    </div>
+  </div>
+
+  <!-- ====== 4. justify-content ====== -->
+  <h2>4. justify-content —— 主轴对齐方式</h2>
+  <div class="demo-box">
+    <p class="label">justify-content 控制项目在主轴上的分布</p>
+
+    <h3>justify-content: flex-start（默认：靠左对齐）</h3>
+    <div class="flex-container jc-flex-start">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+    </div>
+
+    <h3>justify-content: flex-end（靠右对齐）</h3>
+    <div class="flex-container jc-flex-end">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+    </div>
+
+    <h3>justify-content: center（居中对齐）</h3>
+    <div class="flex-container jc-center">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+    </div>
+
+    <h3>justify-content: space-between（两端对齐，中间等距）</h3>
+    <div class="flex-container jc-space-between">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+    </div>
+
+    <h3>justify-content: space-around（每个项目两侧等距）</h3>
+    <div class="flex-container jc-space-around">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+    </div>
+
+    <h3>justify-content: space-evenly（所有间距完全相等）</h3>
+    <div class="flex-container jc-space-evenly">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+    </div>
+
+    <div class="note">
+      <strong>space-between</strong> 最常用于导航栏（Logo 靠左，菜单靠右）。<br>
+      <strong>space-between vs space-around vs space-evenly</strong> 的区别：between 两端无间距；around 两端间距是中间的一半；evenly 所有间距完全相等。
+    </div>
+  </div>
+
+  <!-- ====== 5. align-items ====== -->
+  <h2>5. align-items —— 交叉轴对齐（单行）</h2>
+  <div class="demo-box">
+    <p class="label">align-items 控制项目在交叉轴上的对齐（注意各项目高度不同）</p>
+
+    <h3>align-items: stretch（默认：拉伸填满容器高度）</h3>
+    <div class="flex-container ai-demo ai-stretch">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+    </div>
+
+    <h3>align-items: flex-start（靠顶部对齐）</h3>
+    <div class="flex-container ai-demo ai-flex-start">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+    </div>
+
+    <h3>align-items: flex-end（靠底部对齐）</h3>
+    <div class="flex-container ai-demo ai-flex-end">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+    </div>
+
+    <h3>align-items: center（交叉轴居中）</h3>
+    <div class="flex-container ai-demo ai-center">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+    </div>
+
+    <h3>align-items: baseline（按文字基线对齐）</h3>
+    <div class="flex-container ai-demo ai-baseline">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+    </div>
+
+    <div class="note">
+      <strong>stretch</strong> 是默认值——如果项目没有设置固定高度，就会被拉伸到和最高的项目一样高。<br>
+      <strong>baseline</strong> 适合不同字号的文字对齐场景。
+    </div>
+  </div>
+
+  <!-- ====== 6. align-content ====== -->
+  <h2>6. align-content —— 多行对齐</h2>
+  <div class="demo-box">
+    <p class="label">align-content 控制多行在交叉轴上的分布（需配合 flex-wrap: wrap）</p>
+
+    <h3>align-content: flex-start（行贴紧顶部）</h3>
+    <div class="flex-container ac-demo ac-flex-start">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+      <div class="flex-item">6</div>
+      <div class="flex-item">7</div>
+      <div class="flex-item">8</div>
+    </div>
+
+    <h3>align-content: flex-end（行贴紧底部）</h3>
+    <div class="flex-container ac-demo ac-flex-end">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+      <div class="flex-item">6</div>
+      <div class="flex-item">7</div>
+      <div class="flex-item">8</div>
+    </div>
+
+    <h3>align-content: center（行居中）</h3>
+    <div class="flex-container ac-demo ac-center">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+      <div class="flex-item">6</div>
+      <div class="flex-item">7</div>
+      <div class="flex-item">8</div>
+    </div>
+
+    <h3>align-content: space-between（行两端对齐）</h3>
+    <div class="flex-container ac-demo ac-space-between">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+      <div class="flex-item">6</div>
+      <div class="flex-item">7</div>
+      <div class="flex-item">8</div>
+    </div>
+
+    <h3>align-content: stretch（默认：行拉伸填满）</h3>
+    <div class="flex-container ac-demo ac-stretch">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+      <div class="flex-item">6</div>
+      <div class="flex-item">7</div>
+      <div class="flex-item">8</div>
+    </div>
+
+    <div class="note">
+      <strong>align-content</strong> 只有在 flex-wrap: wrap 产生多行时才有效果。单行时用 align-items，多行时用 align-content。
+    </div>
+  </div>
+
+  <!-- ====== 7. gap ====== -->
+  <h2>7. gap —— 项目间距</h2>
+  <div class="demo-box">
+    <p class="label">gap 设置项目之间的间距（不影响容器边缘）</p>
+
+    <h3>gap: 0（无间距）</h3>
+    <div class="flex-container gap-none">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+    </div>
+
+    <h3>gap: 15px（统一间距）</h3>
+    <div class="flex-container gap-uniform">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+    </div>
+
+    <h3>gap: 10px 30px（行间距 10px，列间距 30px）</h3>
+    <div class="flex-container gap-different">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+      <div class="flex-item">6</div>
+      <div class="flex-item">7</div>
+      <div class="flex-item">8</div>
+    </div>
+
+    <div class="note">
+      <code>gap</code> 比给每个项目设置 margin 更方便——它只在项目之间产生间距，不会影响容器边缘。可以单独使用 <code>row-gap</code> 和 <code>column-gap</code>。
+    </div>
+  </div>
+
+  <!-- ====== 8. flex-grow ====== -->
+  <h2>8. flex-grow —— 放大比例</h2>
+  <div class="demo-box">
+    <p class="label">flex-grow 控制项目如何分配剩余空间（默认 0：不放大）</p>
+
+    <h3>所有项目 flex-grow: 0（默认：不放大）</h3>
+    <div class="flex-container grow-demo">
+      <div class="flex-item grow-0">1</div>
+      <div class="flex-item grow-0">2</div>
+      <div class="flex-item grow-0">3</div>
+    </div>
+
+    <h3>所有项目 flex-grow: 1（等比分配剩余空间）</h3>
+    <div class="flex-container grow-demo">
+      <div class="flex-item grow-1">1</div>
+      <div class="flex-item grow-1">2</div>
+      <div class="flex-item grow-1">3</div>
+    </div>
+
+    <h3>项目1: grow-1 | 项目2: grow-2 | 项目3: grow-3</h3>
+    <div class="flex-container grow-demo">
+      <div class="flex-item grow-1">1</div>
+      <div class="flex-item grow-2">2</div>
+      <div class="flex-item grow-3">3</div>
+    </div>
+
+    <h3>只有中间的项目 flex-grow: 1（只有它会扩展）</h3>
+    <div class="flex-container grow-demo">
+      <div class="flex-item grow-0">1</div>
+      <div class="flex-item grow-1">2</div>
+      <div class="flex-item grow-0">3</div>
+    </div>
+
+    <div class="note">
+      <strong>flex-grow: 1</strong> 是最常用的值——让项目自动填充剩余空间。多个项目同时设置 grow 时，按比例分配。例如 1:2:3 表示剩余空间按 1/6、2/6、3/6 分配。
+    </div>
+  </div>
+
+  <!-- ====== 9. flex-shrink ====== -->
+  <h2>9. flex-shrink —— 缩小比例</h2>
+  <div class="demo-box">
+    <p class="label">flex-shrink 控制空间不足时项目如何缩小（默认 1：等比缩小）</p>
+
+    <h3>所有项目 flex-shrink: 1（默认：等比缩小）</h3>
+    <div class="flex-container shrink-demo">
+      <div class="flex-item shrink-1">shrink:1</div>
+      <div class="flex-item shrink-1">shrink:1</div>
+      <div class="flex-item shrink-1">shrink:1</div>
+      <div class="flex-item shrink-1">shrink:1</div>
+    </div>
+
+    <h3>第1个 shrink:0（不缩小），其余 shrink:1</h3>
+    <div class="flex-container shrink-demo">
+      <div class="flex-item shrink-0" style="background-color: #e74c3c;">shrink:0</div>
+      <div class="flex-item shrink-1">shrink:1</div>
+      <div class="flex-item shrink-1">shrink:1</div>
+      <div class="flex-item shrink-1">shrink:1</div>
+    </div>
+
+    <h3>第2个 shrink:3（缩得更多），其余 shrink:1</h3>
+    <div class="flex-container shrink-demo">
+      <div class="flex-item shrink-1">shrink:1</div>
+      <div class="flex-item shrink-3" style="background-color: #3498db;">shrink:3</div>
+      <div class="flex-item shrink-1">shrink:1</div>
+      <div class="flex-item shrink-1">shrink:1</div>
+    </div>
+
+    <div class="note">
+      <code>flex-shrink: 0</code> 可以防止项目被压缩——常用于需要保持固定宽度的侧边栏或图标。
+    </div>
+  </div>
+
+  <!-- ====== 10. flex-basis ====== -->
+  <h2>10. flex-basis —— 初始大小</h2>
+  <div class="demo-box">
+    <p class="label">flex-basis 设置项目在分配空间前的初始大小（优先于 width）</p>
+
+    <h3>flex-basis: auto（按内容或 width 决定）</h3>
+    <div class="flex-container basis-demo">
+      <div class="flex-item basis-auto" style="background-color: #e74c3c;">auto</div>
+      <div class="flex-item basis-auto" style="background-color: #3498db;">auto 内容更长</div>
+      <div class="flex-item basis-auto" style="background-color: #27ae60;">auto</div>
+    </div>
+
+    <h3>flex-basis: 100px vs 200px</h3>
+    <div class="flex-container basis-demo">
+      <div class="flex-item basis-100" style="background-color: #e74c3c;">100px</div>
+      <div class="flex-item basis-200" style="background-color: #3498db;">200px</div>
+      <div class="flex-item basis-100" style="background-color: #27ae60;">100px</div>
+    </div>
+
+    <h3>flex-basis: 30%</h3>
+    <div class="flex-container basis-demo">
+      <div class="flex-item basis-30pct" style="background-color: #e74c3c;">30%</div>
+      <div class="flex-item basis-30pct" style="background-color: #3498db;">30%</div>
+      <div class="flex-item basis-30pct" style="background-color: #27ae60;">30%</div>
+    </div>
+
+    <div class="note">
+      <code>flex-basis</code> 设置的是主轴方向上的初始大小。当主轴为水平方向时，它的作用和 width 类似，但优先级更高。
+    </div>
+  </div>
+
+  <!-- ====== 11. flex 简写 ====== -->
+  <h2>11. flex 简写属性</h2>
+  <div class="demo-box">
+    <p class="label">flex 是 flex-grow、flex-shrink、flex-basis 的简写</p>
+
+    <h3>flex: 1（最常用：等分空间）</h3>
+    <div class="flex-container shorthand-demo">
+      <div class="flex-item flex-shorthand-1" style="background-color: #e74c3c;">flex:1</div>
+      <div class="flex-item flex-shorthand-1" style="background-color: #3498db;">flex:1</div>
+      <div class="flex-item flex-shorthand-1" style="background-color: #27ae60;">flex:1</div>
+    </div>
+
+    <h3>flex: 1 和 flex: 2 混用（按比例分配）</h3>
+    <div class="flex-container shorthand-demo">
+      <div class="flex-item flex-shorthand-1" style="background-color: #e74c3c;">flex:1</div>
+      <div class="flex-item flex-shorthand-2" style="background-color: #3498db;">flex:2</div>
+      <div class="flex-item flex-shorthand-1" style="background-color: #27ae60;">flex:1</div>
+    </div>
+
+    <h3>固定 + 自适应：flex: 0 0 150px 和 flex: 1</h3>
+    <div class="flex-container shorthand-demo">
+      <div class="flex-item flex-shorthand-fixed" style="background-color: #8e44ad;">固定150px</div>
+      <div class="flex-item flex-shorthand-1" style="background-color: #3498db;">flex:1 自适应</div>
+    </div>
+
+    <h3>flex: none（不伸不缩，保持原始大小）</h3>
+    <div class="flex-container shorthand-demo">
+      <div class="flex-item flex-shorthand-none" style="background-color: #e74c3c;">flex:none</div>
+      <div class="flex-item flex-shorthand-1" style="background-color: #3498db;">flex:1</div>
+      <div class="flex-item flex-shorthand-none" style="background-color: #27ae60;">flex:none</div>
+    </div>
+
+    <div class="note">
+      推荐使用简写 <code>flex</code> 而不是分开写三个属性。<br>
+      <code>flex: 1</code> = <code>flex: 1 1 0%</code>（等比放大，等比缩小，初始宽度 0）<br>
+      <code>flex: auto</code> = <code>flex: 1 1 auto</code>（按内容初始大小分配）<br>
+      <code>flex: none</code> = <code>flex: 0 0 auto</code>（完全不伸缩）
+    </div>
+  </div>
+
+  <!-- ====== 12. align-self ====== -->
+  <h2>12. align-self —— 单个项目对齐</h2>
+  <div class="demo-box">
+    <p class="label">align-self 覆盖容器的 align-items，让单个项目有不同的对齐方式</p>
+
+    <h3>容器 align-items: flex-start，但每个项目 align-self 不同</h3>
+    <div class="flex-container align-self-demo" style="gap: 10px;">
+      <div class="flex-item as-flex-start" style="height: 50px;">start</div>
+      <div class="flex-item as-center" style="height: 50px;">center</div>
+      <div class="flex-item as-flex-end" style="height: 50px;">end</div>
+      <div class="flex-item as-stretch">stretch</div>
+    </div>
+
+    <div class="note">
+      <code>align-self</code> 可以单独控制某个项目的交叉轴对齐。比如在一行项目中，让某个特殊的按钮垂直居中，而其他项目靠顶部对齐。
+    </div>
+  </div>
+
+  <!-- ====== 13. order ====== -->
+  <h2>13. order —— 排列顺序</h2>
+  <div class="demo-box">
+    <p class="label">order 改变项目的视觉排列顺序（不改变 HTML 结构）</p>
+
+    <h3>默认顺序（order 都为 0，按 HTML 顺序排列）</h3>
+    <div class="flex-container order-demo" style="gap: 10px;">
+      <div class="flex-item">1</div>
+      <div class="flex-item">2</div>
+      <div class="flex-item">3</div>
+      <div class="flex-item">4</div>
+      <div class="flex-item">5</div>
+    </div>
+
+    <h3>修改 order：第5个排最前（-1），第1个排最后（99）</h3>
+    <div class="flex-container order-demo" style="gap: 10px;">
+      <div class="flex-item order-99">1</div>
+      <div class="flex-item order-0">2</div>
+      <div class="flex-item order-0">3</div>
+      <div class="flex-item order-0">4</div>
+      <div class="flex-item order-n1">5</div>
+    </div>
+    <p style="font-size: 13px; color: #666; margin-top: 5px;">
+      排列结果：5（order:-1） → 2,3,4（order:0） → 1（order:99）
+    </p>
+
+    <div class="note">
+      <code>order</code> 默认值为 0，数值越小越靠前。注意：order 只改变视觉顺序，不影响 Tab 键和屏幕阅读器的读取顺序，因此使用时要注意无障碍性。
+    </div>
+  </div>
+
+  <!-- ====== 14. 实用案例：水平垂直居中 ====== -->
+  <h2>14. 实用案例：水平垂直居中</h2>
+  <div class="demo-box">
+    <p class="label">display: flex + justify-content: center + align-items: center</p>
+    <div class="center-demo">
+      <div class="center-box">完美居中</div>
+    </div>
+    <div class="note">
+      Flexbox 之前，垂直居中是 CSS 中最头疼的问题之一。现在只需三行代码：<br>
+      <code>display: flex; justify-content: center; align-items: center;</code>
+    </div>
+  </div>
+
+  <!-- ====== 15. 实用案例：导航栏 ====== -->
+  <h2>15. 实用案例：Flex 导航栏</h2>
+  <div class="demo-box">
+    <p class="label">space-between 实现左中右三段式导航</p>
+    <nav class="navbar-demo">
+      <div class="navbar-logo">MyLogo</div>
+      <ul class="navbar-links">
+        <li><a href="#">首页</a></li>
+        <li><a href="#">产品</a></li>
+        <li><a href="#">文档</a></li>
+        <li><a href="#">关于</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <button class="navbar-btn btn-login">登录</button>
+        <button class="navbar-btn btn-signup">注册</button>
+      </div>
+    </nav>
+    <div class="note">
+      导航栏三段布局的核心：<code>justify-content: space-between</code> 把 Logo、链接、按钮分别推到左、中、右。配合 <code>align-items: center</code> 让所有内容垂直居中。
+    </div>
+  </div>
+
+  <!-- ====== 16. 实用案例：卡片布局 ====== -->
+  <h2>16. 实用案例：响应式卡片布局</h2>
+  <div class="demo-box">
+    <p class="label">flex-wrap: wrap + flex: 1 1 220px 实现自适应卡片</p>
+    <div class="card-container">
+      <div class="card">
+        <div class="card-image">HTML</div>
+        <div class="card-body">
+          <div class="card-title">HTML 基础</div>
+          <div class="card-text">学习 HTML 标签、语义化结构和表单元素。</div>
+        </div>
+        <div class="card-footer">
+          <span>初级</span>
+          <span>12 课时</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-image">CSS</div>
+        <div class="card-body">
+          <div class="card-title">CSS 样式</div>
+          <div class="card-text">掌握选择器、盒模型、Flexbox 和 Grid 布局。</div>
+        </div>
+        <div class="card-footer">
+          <span>初级</span>
+          <span>18 课时</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-image">JS</div>
+        <div class="card-body">
+          <div class="card-title">JavaScript</div>
+          <div class="card-text">变量、函数、DOM 操作和异步编程。</div>
+        </div>
+        <div class="card-footer">
+          <span>中级</span>
+          <span>24 课时</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-image">Vue</div>
+        <div class="card-body">
+          <div class="card-title">Vue.js 框架</div>
+          <div class="card-text">组件化开发、路由、状态管理和项目实战。</div>
+        </div>
+        <div class="card-footer">
+          <span>中级</span>
+          <span>30 课时</span>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      关键技巧：<code>flex: 1 1 220px</code> 表示每张卡片最小 220px，多余空间等分。配合 <code>flex-wrap: wrap</code>，当一行放不下时自动换行——这就是响应式卡片布局的核心原理。
+    </div>
+  </div>
+
+  <!-- ====== 17. 实用案例：圣杯布局 ====== -->
+  <h2>17. 实用案例：圣杯布局（经典三栏）</h2>
+  <div class="demo-box">
+    <p class="label">flex: 0 0 固定宽度（侧边栏） + flex: 1（主内容自适应）</p>
+    <div class="holy-grail-full">
+      <div class="holy-header">Header 页头</div>
+      <div class="holy-body">
+        <aside class="holy-sidebar-left">
+          <strong>左侧栏</strong>
+          <ul>
+            <li>导航链接 1</li>
+            <li>导航链接 2</li>
+            <li>导航链接 3</li>
+            <li>导航链接 4</li>
+          </ul>
+        </aside>
+        <main class="holy-main">
+          <strong>主内容区域（flex: 1 自适应宽度）</strong>
+          <p>这是经典的"圣杯布局"——页头、页脚、左侧栏、右侧栏加上中间的主内容区。</p>
+          <p>左右侧栏使用 <code>flex: 0 0 固定宽度</code> 保持固定宽度，中间主内容使用 <code>flex: 1</code> 自动填充剩余空间。</p>
+          <p>外层容器使用 <code>flex-direction: column</code> 实现上中下结构，中间的 body 部分使用默认的 <code>flex-direction: row</code> 实现左中右结构。</p>
+        </main>
+        <aside class="holy-sidebar-right">
+          <strong>右侧栏</strong>
+          <ul>
+            <li>热门文章</li>
+            <li>推荐阅读</li>
+            <li>标签云</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="holy-footer">Footer 页脚</div>
+    </div>
+    <div class="note">
+      圣杯布局的核心思路：外层 column（上中下），中间层 row（左中右）。两个侧边栏 <code>flex: 0 0 固定值</code> 不参与伸缩，主内容 <code>flex: 1</code> 自适应。
+    </div>
+  </div>
+
+  <!-- ====== 18. 实用案例：Sticky Footer ====== -->
+  <h2>18. 实用案例：Sticky Footer（页脚固定在底部）</h2>
+  <div class="demo-box">
+    <p class="label">flex-direction: column + flex: 1（主内容撑满空间，页脚自然在底部）</p>
+    <div class="sticky-footer-demo">
+      <header class="sf-header">Header 页头</header>
+      <main class="sf-main">
+        <p>这里的内容很少，但页脚仍然在底部。</p>
+        <p>原理：body 设置 <code>display: flex; flex-direction: column; min-height: 100vh;</code>，main 设置 <code>flex: 1;</code> 就能把 footer 推到底部。</p>
+      </main>
+      <footer class="sf-footer">Footer 页脚 —— 即使内容很少，我也在最下面</footer>
+    </div>
+    <div class="note">
+      这是解决"内容少时页脚不在底部"问题的最优雅方案。<code>flex: 1</code> 让 main 区域自动填满剩余空间，把 footer 推到容器的最底部。
+    </div>
+  </div>
+
+  <!-- ====== 19. 属性速查表 ====== -->
+  <h2>19. Flexbox 属性速查表</h2>
+  <div class="demo-box">
+    <h3>容器属性（设置在父元素上）</h3>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>属性</th>
+          <th>作用</th>
+          <th>常用值</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>display</code></td>
+          <td>开启 Flex 布局</td>
+          <td><code>flex</code>、<code>inline-flex</code></td>
+        </tr>
+        <tr>
+          <td><code>flex-direction</code></td>
+          <td>主轴方向</td>
+          <td><code>row</code>、<code>row-reverse</code>、<code>column</code>、<code>column-reverse</code></td>
+        </tr>
+        <tr>
+          <td><code>flex-wrap</code></td>
+          <td>是否换行</td>
+          <td><code>nowrap</code>、<code>wrap</code>、<code>wrap-reverse</code></td>
+        </tr>
+        <tr>
+          <td><code>justify-content</code></td>
+          <td>主轴对齐</td>
+          <td><code>flex-start</code>、<code>center</code>、<code>space-between</code>、<code>space-evenly</code></td>
+        </tr>
+        <tr>
+          <td><code>align-items</code></td>
+          <td>交叉轴对齐（单行）</td>
+          <td><code>stretch</code>、<code>flex-start</code>、<code>center</code>、<code>baseline</code></td>
+        </tr>
+        <tr>
+          <td><code>align-content</code></td>
+          <td>交叉轴对齐（多行）</td>
+          <td><code>flex-start</code>、<code>center</code>、<code>space-between</code>、<code>stretch</code></td>
+        </tr>
+        <tr>
+          <td><code>gap</code></td>
+          <td>项目间距</td>
+          <td><code>10px</code>、<code>10px 20px</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top: 20px;">项目属性（设置在子元素上）</h3>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>属性</th>
+          <th>作用</th>
+          <th>默认值</th>
+          <th>常用值</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>flex-grow</code></td>
+          <td>放大比例</td>
+          <td><code>0</code></td>
+          <td><code>0</code>、<code>1</code>、<code>2</code></td>
+        </tr>
+        <tr>
+          <td><code>flex-shrink</code></td>
+          <td>缩小比例</td>
+          <td><code>1</code></td>
+          <td><code>0</code>、<code>1</code></td>
+        </tr>
+        <tr>
+          <td><code>flex-basis</code></td>
+          <td>初始大小</td>
+          <td><code>auto</code></td>
+          <td><code>auto</code>、<code>0%</code>、<code>200px</code></td>
+        </tr>
+        <tr>
+          <td><code>flex</code></td>
+          <td>简写（推荐）</td>
+          <td><code>0 1 auto</code></td>
+          <td><code>1</code>、<code>auto</code>、<code>none</code></td>
+        </tr>
+        <tr>
+          <td><code>align-self</code></td>
+          <td>单独交叉轴对齐</td>
+          <td><code>auto</code></td>
+          <td><code>center</code>、<code>flex-end</code>、<code>stretch</code></td>
+        </tr>
+        <tr>
+          <td><code>order</code></td>
+          <td>视觉排列顺序</td>
+          <td><code>0</code></td>
+          <td><code>-1</code>、<code>0</code>、<code>1</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

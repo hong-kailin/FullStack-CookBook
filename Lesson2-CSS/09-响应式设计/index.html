@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 09: 响应式设计</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Chapter 09: 响应式设计</h1>
+
+  <!-- ====== 断点指示器 ====== -->
+  <div class="breakpoint-indicator">
+    <span class="bp-mobile">📱 手机端（&lt; 768px） —— 请尝试缩放浏览器窗口！</span>
+    <span class="bp-tablet">📋 平板端（768px ~ 991px） —— 继续缩放看变化！</span>
+    <span class="bp-small-desktop">💻 小桌面（992px ~ 1199px） —— 再宽一点看看！</span>
+    <span class="bp-desktop">🖥️ 大桌面（≥ 1200px） —— 试试缩小窗口！</span>
+  </div>
+
+
+  <!-- ====== 1. 响应式导航栏 ====== -->
+  <h2>1. 响应式导航栏</h2>
+  <div class="demo-box">
+    <p class="label">缩小窗口到 768px 以下，链接会消失，出现汉堡菜单按钮</p>
+
+    <nav class="responsive-nav">
+      <div class="nav-logo">My<span>Site</span></div>
+      <ul class="nav-links">
+        <li><a href="#">首页</a></li>
+        <li><a href="#">产品</a></li>
+        <li><a href="#">文档</a></li>
+        <li><a href="#">博客</a></li>
+        <li><a href="#">关于</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-btn btn-outline">登录</button>
+        <button class="nav-btn btn-primary">注册</button>
+      </div>
+      <button class="hamburger" onclick="toggleMobileNav()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- 移动端展开的导航面板 -->
+    <ul class="nav-mobile-panel" id="mobileNav">
+      <li><a href="#">首页</a></li>
+      <li><a href="#">产品</a></li>
+      <li><a href="#">文档</a></li>
+      <li><a href="#">博客</a></li>
+      <li><a href="#">关于</a></li>
+      <li><a href="#">登录 / 注册</a></li>
+    </ul>
+
+    <div class="note">
+      <strong>原理：</strong>基础样式（手机端）隐藏 <code>.nav-links</code> 和 <code>.nav-actions</code>，显示 <code>.hamburger</code>。
+      在 <code>@media (min-width: 768px)</code> 中恢复显示链接，隐藏汉堡按钮。点击汉堡按钮通过 JS 切换 <code>.active</code> 类来展开移动面板。
+    </div>
+  </div>
+
+
+  <!-- ====== 2. 相对单位演示 ====== -->
+  <h2>2. 相对单位对比</h2>
+  <div class="demo-box">
+    <p class="label">缩放窗口，观察不同单位的变化行为</p>
+
+    <div class="unit-demo-container">
+      <!-- % -->
+      <div class="unit-box">
+        <div class="unit-label">%（百分比）</div>
+        <div class="unit-visual unit-percent"></div>
+        <p>width: 80%<br>相对于<strong>父元素</strong>宽度</p>
+      </div>
+
+      <!-- em -->
+      <div class="unit-box unit-em-context">
+        <div class="unit-label">em</div>
+        <div class="unit-visual unit-em"></div>
+        <p>width: 10em<br>相对于<strong>自身 font-size</strong></p>
+      </div>
+
+      <!-- rem -->
+      <div class="unit-box">
+        <div class="unit-label">rem</div>
+        <div class="unit-visual unit-rem"></div>
+        <p>width: 10rem<br>相对于<strong>根元素 font-size</strong></p>
+      </div>
+
+      <!-- vw -->
+      <div class="unit-box">
+        <div class="unit-label">vw</div>
+        <div class="unit-visual unit-vw"></div>
+        <p>width: 20vw<br>相对于<strong>视口宽度</strong></p>
+      </div>
+
+      <!-- vh -->
+      <div class="unit-box">
+        <div class="unit-label">vh</div>
+        <div class="unit-visual unit-vh">10vh</div>
+        <p>height: 10vh<br>相对于<strong>视口高度</strong></p>
+      </div>
+
+      <!-- vmin -->
+      <div class="unit-box">
+        <div class="unit-label">vmin</div>
+        <div class="unit-visual unit-vmin">15vmin</div>
+        <p>width/height: 15vmin<br>相对于<strong>vw/vh 较小值</strong></p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>关键区别：</strong><code>%</code> 相对于父元素，<code>em</code> 相对于自身字号，
+      <code>rem</code> 相对于根元素字号（推荐），<code>vw/vh</code> 相对于视口。
+      缩放浏览器窗口，<code>vw</code> 和 <code>vh</code> 的色条会明显变化，而 <code>rem</code> 保持不变。
+    </div>
+  </div>
+
+
+  <!-- ====== 3. 响应式卡片网格 ====== -->
+  <h2>3. 响应式卡片网格</h2>
+  <div class="demo-box">
+    <p class="label">4 列 → 3 列 → 2 列 → 1 列（缩放窗口观察变化）</p>
+
+    <div class="responsive-card-grid">
+      <div class="responsive-card">
+        <div class="card-image-placeholder">HTML</div>
+        <div class="card-content">
+          <h4>HTML 基础入门</h4>
+          <p>学习网页的骨架：标签、属性、语义化结构和表单。</p>
+          <span class="card-tag">初级</span>
+        </div>
+      </div>
+
+      <div class="responsive-card">
+        <div class="card-image-placeholder">CSS</div>
+        <div class="card-content">
+          <h4>CSS 样式设计</h4>
+          <p>掌握选择器、盒模型、Flexbox、Grid 和响应式设计。</p>
+          <span class="card-tag">初级</span>
+        </div>
+      </div>
+
+      <div class="responsive-card">
+        <div class="card-image-placeholder">JS</div>
+        <div class="card-content">
+          <h4>JavaScript 编程</h4>
+          <p>变量、函数、DOM 操作、事件处理和异步编程。</p>
+          <span class="card-tag">中级</span>
+        </div>
+      </div>
+
+      <div class="responsive-card">
+        <div class="card-image-placeholder">Vue</div>
+        <div class="card-content">
+          <h4>Vue.js 框架</h4>
+          <p>组件化开发、响应式数据、路由和状态管理。</p>
+          <span class="card-tag">中级</span>
+        </div>
+      </div>
+
+      <div class="responsive-card">
+        <div class="card-image-placeholder">React</div>
+        <div class="card-content">
+          <h4>React 框架</h4>
+          <p>JSX、Hooks、组件通信和 Redux 状态管理。</p>
+          <span class="card-tag">中级</span>
+        </div>
+      </div>
+
+      <div class="responsive-card">
+        <div class="card-image-placeholder">Node</div>
+        <div class="card-content">
+          <h4>Node.js 后端</h4>
+          <p>Express 框架、RESTful API、数据库操作。</p>
+          <span class="card-tag">高级</span>
+        </div>
+      </div>
+
+      <div class="responsive-card">
+        <div class="card-image-placeholder">Git</div>
+        <div class="card-content">
+          <h4>Git 版本控制</h4>
+          <p>分支管理、合并冲突、Pull Request 工作流。</p>
+          <span class="card-tag">初级</span>
+        </div>
+      </div>
+
+      <div class="responsive-card">
+        <div class="card-image-placeholder">TS</div>
+        <div class="card-content">
+          <h4>TypeScript</h4>
+          <p>类型系统、接口、泛型和工程化实践。</p>
+          <span class="card-tag">高级</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-green">
+      <strong>实现方式（Media Query + Grid）：</strong><br>
+      基础样式：<code>grid-template-columns: 1fr</code>（手机 1 列）<br>
+      <code>@media (min-width: 768px)</code>：<code>repeat(2, 1fr)</code>（平板 2 列）<br>
+      <code>@media (min-width: 992px)</code>：<code>repeat(3, 1fr)</code>（小桌面 3 列）<br>
+      <code>@media (min-width: 1200px)</code>：<code>repeat(4, 1fr)</code>（大桌面 4 列）
+    </div>
+  </div>
+
+
+  <!-- ====== 4. 响应式排版 ====== -->
+  <h2>4. 响应式排版（clamp 流体字体）</h2>
+  <div class="demo-box">
+    <p class="label">clamp(最小值, 首选值, 最大值) —— 无需媒体查询，字体自动缩放</p>
+
+    <div class="typography-demo">
+      <div class="fluid-heading">这是 clamp(20px, 5vw, 48px) 标题</div>
+      <div class="fluid-subheading">这是 clamp(14px, 2.5vw, 24px) 副标题</div>
+      <div class="fluid-body">
+        这是 clamp(13px, 1.5vw, 16px) 正文。clamp() 函数接受三个参数：最小值、首选值、最大值。
+        浏览器会根据视口宽度自动计算当前的字体大小，但不会小于最小值，也不会大于最大值。
+        这使得文字在手机到桌面的各种屏幕上都能保持合适的大小，而且过渡非常平滑，不会出现突然跳变。
+        试试缩放你的浏览器窗口，观察文字大小的流畅变化！
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>clamp() 语法：</strong><code>font-size: clamp(最小值, 首选值, 最大值)</code><br>
+      首选值通常使用 <code>vw</code> 单位，这样字体大小就会随视口宽度线性变化。
+      也可以用 <code>calc()</code> 组合：<code>clamp(14px, calc(1vw + 0.5rem), 18px)</code>
+    </div>
+  </div>
+
+
+  <!-- ====== 5. CSS 变量演示 ====== -->
+  <h2>5. CSS 自定义属性（变量）</h2>
+  <div class="demo-box">
+    <p class="label">:root { --变量名: 值; } → var(--变量名) 使用</p>
+
+    <h3>5.1 颜色变量色板</h3>
+    <p class="sub-title">以下颜色全部使用 CSS 变量定义在 :root 中：</p>
+
+    <div class="color-swatches">
+      <div class="swatch" style="background-color: var(--color-primary);">
+        --color-primary<br>#27ae60
+      </div>
+      <div class="swatch" style="background-color: var(--color-secondary);">
+        --color-secondary<br>#2c3e50
+      </div>
+      <div class="swatch" style="background-color: var(--color-accent);">
+        --color-accent<br>#e74c3c
+      </div>
+      <div class="swatch" style="background-color: var(--color-info);">
+        --color-info<br>#3498db
+      </div>
+      <div class="swatch" style="background-color: var(--color-warning);">
+        --color-warning<br>#f39c12
+      </div>
+      <div class="swatch" style="background-color: var(--color-purple);">
+        --color-purple<br>#8e44ad
+      </div>
+    </div>
+
+    <h3>5.2 变量驱动的主题卡片</h3>
+    <p class="sub-title">修改 :root 中的变量值，以下所有卡片颜色会自动更新：</p>
+
+    <div class="theme-card theme-primary">
+      <strong>主色调卡片</strong> — background-color: var(--color-primary)
+    </div>
+    <div class="theme-card theme-secondary">
+      <strong>次色调卡片</strong> — background-color: var(--color-secondary)
+    </div>
+    <div class="theme-card theme-accent">
+      <strong>强调色卡片</strong> — background-color: var(--color-accent)
+    </div>
+    <div class="theme-card theme-info">
+      <strong>信息色卡片</strong> — background-color: var(--color-info)
+    </div>
+
+    <div class="note-green">
+      <strong>CSS 变量的强大之处：</strong>在 <code>:root</code> 中定义一次，全局使用。
+      需要换主题？只需修改 <code>:root</code> 中的变量值！
+      而且 CSS 变量支持在媒体查询中修改——例如本页的间距和字体大小在不同断点下会自动调整。
+    </div>
+  </div>
+
+
+  <!-- ====== 6. CSS 变量 + 媒体查询联动 ====== -->
+  <h2>6. CSS 变量 + 媒体查询联动</h2>
+  <div class="demo-box">
+    <p class="label">在不同断点修改 :root 变量，所有引用自动更新</p>
+
+    <div class="table-wrapper">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>变量名</th>
+            <th>手机端（&lt;768px）</th>
+            <th>平板端（≥768px）</th>
+            <th>小桌面（≥992px）</th>
+            <th>大桌面（≥1200px）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--container-padding</code></td>
+            <td>20px</td>
+            <td>25px</td>
+            <td>30px</td>
+            <td>40px</td>
+          </tr>
+          <tr>
+            <td><code>--grid-gap</code></td>
+            <td>15px</td>
+            <td>20px</td>
+            <td>20px</td>
+            <td>24px</td>
+          </tr>
+          <tr>
+            <td><code>--font-size-h1</code></td>
+            <td colspan="4">clamp(24px, 4vw, 40px) —— 自动流体缩放，无需在断点中修改</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>技巧：</strong>对于间距、容器宽度等"阶梯式"变化的属性，在媒体查询中修改 CSS 变量。
+      对于字体大小等需要"平滑过渡"的属性，使用 <code>clamp()</code>。两者结合效果最佳。
+    </div>
+  </div>
+
+
+  <!-- ====== 7. calc() 函数演示 ====== -->
+  <h2>7. calc() 函数</h2>
+  <div class="demo-box">
+    <p class="label">calc() 支持混合单位运算：+ - * /</p>
+
+    <h3>7.1 侧边栏 + 主内容布局</h3>
+    <p class="sub-title">侧边栏固定 200px，主内容使用 calc(100% - 200px - gap)：</p>
+
+    <div class="calc-container">
+      <div class="calc-sidebar">
+        侧边栏<br>
+        <code>flex: 0 0 200px</code>
+      </div>
+      <div class="calc-main">
+        主内容区域<br>
+        <code>width: calc(100% - 200px - var(--spacing-md))</code><br>
+        <br>
+        calc() 可以混合 px、%、rem、vw 等不同单位进行计算，这是纯 CSS 无法做到的！
+      </div>
+    </div>
+
+    <h3>7.2 calc() 混合单位进度条</h3>
+    <p class="sub-title">不同 calc() 表达式的宽度对比：</p>
+
+    <div class="calc-bars">
+      <div class="calc-bar calc-bar-1">calc(100% - 60px)</div>
+      <div class="calc-bar calc-bar-2">calc(75% - 30px)</div>
+      <div class="calc-bar calc-bar-3">calc(50% + 20px)</div>
+      <div class="calc-bar calc-bar-4">calc(2rem + 20vw)</div>
+    </div>
+
+    <div class="note-blue">
+      <strong>注意：</strong><code>+</code> 和 <code>-</code> 运算符两侧<strong>必须有空格</strong>！
+      <code>calc(100%-20px)</code> 是错误的，必须写成 <code>calc(100% - 20px)</code>。
+      <code>*</code> 和 <code>/</code> 不强制空格，但建议加上。
+    </div>
+  </div>
+
+
+  <!-- ====== 8. 响应式图片 object-fit ====== -->
+  <h2>8. 响应式图片与 object-fit</h2>
+  <div class="demo-box">
+    <p class="label">img { max-width: 100%; height: auto; } —— 响应式图片基础</p>
+
+    <div class="image-fit-demo">
+      <div class="image-fit-box">
+        <div class="fit-preview" style="background: linear-gradient(135deg, #e74c3c, #f39c12);">
+          object-fit: fill
+        </div>
+        <div class="fit-label">拉伸填满（可能变形）</div>
+      </div>
+
+      <div class="image-fit-box">
+        <div class="fit-preview" style="background: linear-gradient(135deg, #3498db, #1abc9c);">
+          object-fit: contain
+        </div>
+        <div class="fit-label">完整显示（可能留白）</div>
+      </div>
+
+      <div class="image-fit-box">
+        <div class="fit-preview" style="background: linear-gradient(135deg, #27ae60, #2ecc71);">
+          object-fit: cover
+        </div>
+        <div class="fit-label">裁剪填满（最常用）</div>
+      </div>
+
+      <div class="image-fit-box">
+        <div class="fit-preview" style="background: linear-gradient(135deg, #8e44ad, #9b59b6);">
+          object-fit: none
+        </div>
+        <div class="fit-label">保持原尺寸</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>响应式图片核心：</strong><code>img { max-width: 100%; height: auto; }</code> 让图片不超出容器。
+      <code>object-fit: cover</code> 让图片在固定高度容器中裁剪填满且不变形——这是卡片图片的最佳选择。
+    </div>
+  </div>
+
+
+  <!-- ====== 9. 常用断点速查 ====== -->
+  <h2>9. 媒体查询与断点速查表</h2>
+  <div class="demo-box">
+    <h3>常用断点</h3>
+    <div class="table-wrapper">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>断点名称</th>
+            <th>宽度范围</th>
+            <th>媒体查询写法</th>
+            <th>典型设备</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>手机</td>
+            <td>0 ~ 576px</td>
+            <td>基础样式（无需 @media）</td>
+            <td>iPhone SE、小屏手机</td>
+          </tr>
+          <tr>
+            <td>大手机</td>
+            <td>≥ 576px</td>
+            <td><code>@media (min-width: 576px)</code></td>
+            <td>iPhone Plus、大屏手机</td>
+          </tr>
+          <tr>
+            <td>平板</td>
+            <td>≥ 768px</td>
+            <td><code>@media (min-width: 768px)</code></td>
+            <td>iPad 竖屏</td>
+          </tr>
+          <tr>
+            <td>小桌面</td>
+            <td>≥ 992px</td>
+            <td><code>@media (min-width: 992px)</code></td>
+            <td>iPad 横屏、小笔记本</td>
+          </tr>
+          <tr>
+            <td>大桌面</td>
+            <td>≥ 1200px</td>
+            <td><code>@media (min-width: 1200px)</code></td>
+            <td>桌面显示器</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top: 20px;">相对单位对比</h3>
+    <div class="table-wrapper">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>单位</th>
+            <th>相对于</th>
+            <th>典型用途</th>
+            <th>示例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>%</code></td>
+            <td>父元素</td>
+            <td>容器宽度</td>
+            <td><code>width: 50%</code></td>
+          </tr>
+          <tr>
+            <td><code>em</code></td>
+            <td>当前元素 font-size</td>
+            <td>组件内间距</td>
+            <td><code>padding: 1.5em</code></td>
+          </tr>
+          <tr>
+            <td><code>rem</code></td>
+            <td>根元素（html）font-size</td>
+            <td>全局字体和间距</td>
+            <td><code>font-size: 1.2rem</code></td>
+          </tr>
+          <tr>
+            <td><code>vw</code></td>
+            <td>视口宽度的 1%</td>
+            <td>全屏宽度、流体字体</td>
+            <td><code>width: 80vw</code></td>
+          </tr>
+          <tr>
+            <td><code>vh</code></td>
+            <td>视口高度的 1%</td>
+            <td>全屏高度、Hero 区域</td>
+            <td><code>height: 100vh</code></td>
+          </tr>
+          <tr>
+            <td><code>vmin</code></td>
+            <td>vw 和 vh 中较小的</td>
+            <td>正方形元素</td>
+            <td><code>width: 50vmin</code></td>
+          </tr>
+          <tr>
+            <td><code>vmax</code></td>
+            <td>vw 和 vh 中较大的</td>
+            <td>较少使用</td>
+            <td><code>width: 50vmax</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top: 20px;">CSS 函数速查</h3>
+    <div class="table-wrapper">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>函数</th>
+            <th>语法</th>
+            <th>用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>calc()</code></td>
+            <td><code>calc(100% - 60px)</code></td>
+            <td>混合单位数学计算</td>
+          </tr>
+          <tr>
+            <td><code>clamp()</code></td>
+            <td><code>clamp(16px, 4vw, 48px)</code></td>
+            <td>限制值在最小和最大之间</td>
+          </tr>
+          <tr>
+            <td><code>var()</code></td>
+            <td><code>var(--name, fallback)</code></td>
+            <td>使用 CSS 自定义属性</td>
+          </tr>
+          <tr>
+            <td><code>min()</code></td>
+            <td><code>min(50vw, 600px)</code></td>
+            <td>取多个值中最小的</td>
+          </tr>
+          <tr>
+            <td><code>max()</code></td>
+            <td><code>max(300px, 30vw)</code></td>
+            <td>取多个值中最大的</td>
+          </tr>
+          <tr>
+            <td><code>minmax()</code></td>
+            <td><code>minmax(200px, 1fr)</code></td>
+            <td>Grid 列宽范围（配合 repeat）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ====== 10. 响应式页脚 ====== -->
+  <footer class="responsive-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>关于我们</h4>
+        <p>FullStack Cookbook 是一套完整的全栈开发学习教程，从零基础到实战项目，帮助你成为全栈工程师。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速链接</h4>
+        <ul>
+          <li><a href="#">HTML 教程</a></li>
+          <li><a href="#">CSS 教程</a></li>
+          <li><a href="#">JavaScript 教程</a></li>
+          <li><a href="#">Vue.js 教程</a></li>
+          <li><a href="#">Node.js 教程</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学习资源</h4>
+        <ul>
+          <li><a href="#">在线文档</a></li>
+          <li><a href="#">视频教程</a></li>
+          <li><a href="#">练习题库</a></li>
+          <li><a href="#">项目实战</a></li>
+          <li><a href="#">社区论坛</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>联系方式</h4>
+        <ul>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">掘金</a></li>
+          <li><a href="#">知乎</a></li>
+          <li><a href="#">微信公众号</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>FullStack Cookbook &copy; 2024 — 响应式页脚演示（4列 → 2列 → 1列）</p>
+    </div>
+  </footer>
+
+
+  <!-- ====== JavaScript：汉堡菜单切换 ====== -->
+  <script>
+    function toggleMobileNav() {
+      var panel = document.getElementById('mobileNav');
+      panel.classList.toggle('active');
+    }
+  </script>
+
+</body>
+</html>

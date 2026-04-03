@@ -1,0 +1,198 @@
+/* ==============================
+   Chapter 02: 颜色与文本样式
+   ============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  padding: 20px;
+  background-color: #f9f9f9;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid #3498db;
+}
+
+h2 {
+  color: #2c3e50;
+  margin: 25px 0 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #eee;
+}
+
+.demo-box {
+  background-color: white;
+  padding: 20px;
+  margin: 15px 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.label {
+  display: inline-block;
+  background-color: #ecf0f1;
+  color: #e74c3c;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+/* --- 1. 颜色表示法演示 --- */
+.color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.color-swatch {
+  width: 120px;
+  height: 80px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* 颜色关键词 */
+.color-keyword { background-color: tomato; }
+.color-hex { background-color: #3498db; }
+.color-rgb { background-color: rgb(46, 204, 113); }
+.color-rgba { background-color: rgba(155, 89, 182, 0.7); }
+.color-hsl { background-color: hsl(48, 100%, 50%); }
+.color-hsla { background-color: hsla(340, 82%, 52%, 0.8); }
+
+/* --- 2. 字体属性演示 --- */
+.font-serif {
+  font-family: "SimSun", "宋体", Georgia, serif;
+  font-size: 18px;
+  margin: 8px 0;
+}
+
+.font-sans {
+  font-family: "Microsoft YaHei", Arial, sans-serif;
+  font-size: 18px;
+  margin: 8px 0;
+}
+
+.font-mono {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 18px;
+  margin: 8px 0;
+}
+
+.font-size-sm { font-size: 12px; }
+.font-size-md { font-size: 16px; }
+.font-size-lg { font-size: 24px; }
+.font-size-xl { font-size: 32px; }
+
+.weight-100 { font-weight: 100; }
+.weight-400 { font-weight: 400; }
+.weight-700 { font-weight: 700; }
+.weight-900 { font-weight: 900; }
+
+/* --- 3. 文本属性演示 --- */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+.text-underline { text-decoration: underline; }
+.text-line-through { text-decoration: line-through; }
+.text-overline { text-decoration: overline; }
+.text-none { text-decoration: none; }
+
+.text-uppercase { text-transform: uppercase; }
+.text-lowercase { text-transform: lowercase; }
+.text-capitalize { text-transform: capitalize; }
+
+.text-indent {
+  text-indent: 2em;
+  background-color: #f8f9fa;
+  padding: 10px;
+  border-left: 3px solid #3498db;
+}
+
+.text-spacing {
+  letter-spacing: 4px;
+}
+
+.word-spacing {
+  word-spacing: 10px;
+}
+
+.line-height-tight { line-height: 1.0; }
+.line-height-normal { line-height: 1.6; }
+.line-height-loose { line-height: 2.5; }
+
+/* --- 4. 文字阴影 --- */
+.shadow-basic {
+  font-size: 36px;
+  font-weight: bold;
+  color: #2c3e50;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.shadow-glow {
+  font-size: 36px;
+  font-weight: bold;
+  color: #3498db;
+  text-shadow: 0 0 10px rgba(52, 152, 219, 0.8), 0 0 20px rgba(52, 152, 219, 0.5);
+}
+
+.shadow-3d {
+  font-size: 36px;
+  font-weight: bold;
+  color: #e74c3c;
+  text-shadow:
+    1px 1px 0 #c0392b,
+    2px 2px 0 #a93226,
+    3px 3px 0 #922b21;
+}
+
+/* --- 5. 文本溢出 --- */
+.ellipsis-single {
+  width: 300px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-color: #f8f9fa;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.ellipsis-multi {
+  width: 300px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+/* --- 实用间距 --- */
+.mb-10 { margin-bottom: 10px; }
+.mt-10 { margin-top: 10px; }

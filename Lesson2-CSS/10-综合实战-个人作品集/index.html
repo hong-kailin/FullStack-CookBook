@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="第十章综合实战 - 个人作品集页面，CSS教程毕业项目">
+    <title>第十章：综合实战 - 个人作品集 | CSS教程</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         课程提示横幅
+         说明这是 CSS 教程第十章的实战项目
+         ============================================================ -->
+    <div class="course-banner">
+        <strong>CSS 教程 · 第十章</strong> — 综合实战：个人作品集 | 本页面综合运用了第 1-9 章的全部 CSS 知识
+    </div>
+
+    <!-- ============================================================
+         导航栏（Navigation）
+         知识点：固定定位 (第五章) + Flexbox (第六章) + 过渡动画 (第八章)
+         ============================================================ -->
+    <nav class="navbar" id="navbar">
+        <a href="#hero" class="nav-logo">陈<span>明远</span></a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero">首页</a></li>
+            <li><a href="#about">关于我</a></li>
+            <li><a href="#skills">技能</a></li>
+            <li><a href="#projects">作品</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+
+        <!-- 汉堡菜单按钮（移动端显示） -->
+        <button class="hamburger" id="hamburger" aria-label="切换导航菜单">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+         英雄区（Hero Section）
+         知识点：渐变背景 (第四章) + Flexbox 居中 (第六章) 
+                + 关键帧动画 (第八章) + 视口单位 (第九章)
+         ============================================================ -->
+    <header class="hero" id="hero">
+        <h1 class="hero-title">你好，我是陈明远</h1>
+        <p class="hero-subtitle">前端开发者 / UI 设计爱好者</p>
+        <p class="hero-tagline">
+            热衷于用代码创造优雅的用户体验。专注 Web 前端开发三年，
+            擅长将设计稿精确还原为高质量的交互页面。
+        </p>
+        <a href="#projects" class="hero-cta">查看我的作品</a>
+
+        <!-- 向下滚动指示器 -->
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </header>
+
+    <!-- ============================================================
+         关于我（About Section）
+         知识点：Grid 双栏布局 (第七章) + 圆角/阴影 (第三章/第四章)
+         ============================================================ -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">关于我</h2>
+            <p class="section-subtitle fade-in">了解我的故事和背景</p>
+
+            <div class="about-content">
+                <!-- 左侧：头像 -->
+                <div class="about-avatar-wrapper slide-in-left">
+                    <div class="about-avatar" aria-label="头像占位符">
+                        MY
+                    </div>
+                </div>
+
+                <!-- 右侧：文字介绍 -->
+                <div class="about-text slide-in-right">
+                    <h3>一个热爱创造的开发者</h3>
+                    <p>
+                        大家好！我是陈明远，一名来自上海的前端开发者。从大学时代第一次写出
+                        "Hello World" 的网页开始，我就深深迷上了 Web 开发的世界。
+                    </p>
+                    <p>
+                        三年来，我参与了数十个项目的前端开发工作，从响应式企业官网到复杂的
+                        单页应用，积累了丰富的实战经验。我相信优秀的前端不仅仅是还原设计稿，
+                        更是在性能、可访问性和用户体验之间找到最佳平衡点。
+                    </p>
+
+                    <!-- 有趣的事实 -->
+                    <div class="fun-facts">
+                        <div class="fun-fact-item">
+                            <span class="fun-fact-icon">&#128187;</span>
+                            <span>3 年开发经验</span>
+                        </div>
+                        <div class="fun-fact-item">
+                            <span class="fun-fact-icon">&#128640;</span>
+                            <span>30+ 完成项目</span>
+                        </div>
+                        <div class="fun-fact-item">
+                            <span class="fun-fact-icon">&#9749;</span>
+                            <span>日均 3 杯咖啡</span>
+                        </div>
+                        <div class="fun-fact-item">
+                            <span class="fun-fact-icon">&#128218;</span>
+                            <span>持续学习中</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         技能展示（Skills Section）
+         知识点：Flexbox 分类 (第六章) + 动画进度条 (第八章) 
+                + CSS 变量 (第九章)
+         ============================================================ -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title fade-in">专业技能</h2>
+            <p class="section-subtitle fade-in">多年积累的技术栈与工具链</p>
+
+            <div class="skills-container">
+                <!-- 前端技术 -->
+                <div class="skill-category scale-in">
+                    <h3>&#128295; 前端技术</h3>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">HTML5</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">CSS3 / Sass</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">JavaScript</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Vue.js</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">React</span>
+                            <span class="skill-percent">65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 设计工具 -->
+                <div class="skill-category scale-in">
+                    <h3>&#127912; 设计工具</h3>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Figma</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Adobe Photoshop</span>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 70%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Adobe Illustrator</span>
+                            <span class="skill-percent">60%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 60%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Sketch</span>
+                            <span class="skill-percent">55%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 55%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 其他技能 -->
+                <div class="skill-category scale-in">
+                    <h3>&#128161; 其他技能</h3>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Git / GitHub</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Webpack / Vite</span>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 70%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Node.js</span>
+                            <span class="skill-percent">60%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 60%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">响应式设计</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="--skill-level: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         项目展示（Projects Section）
+         知识点：Grid 自适应网格 (第七章) + 悬停变换 (第八章) 
+                + 遮罩层 opacity 过渡 (第八章)
+         ============================================================ -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title fade-in">项目作品</h2>
+            <p class="section-subtitle fade-in">精选近期完成的代表性项目</p>
+
+            <div class="projects-grid">
+                <!-- 项目 1 -->
+                <div class="project-card scale-in">
+                    <div class="project-image project-1">
+                        <span class="project-icon">&#128722;</span>
+                        <div class="project-overlay">
+                            <a href="#">查看详情</a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>鲜味优选 · 生鲜电商平台</h3>
+                        <p>
+                            为本地生鲜品牌打造的全栈电商平台，支持商品浏览、购物车、在线支付等核心功能。
+                            移动端优先设计，日活跃用户超过 5000。
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">Vue.js</span>
+                            <span class="project-tag">Sass</span>
+                            <span class="project-tag">Node.js</span>
+                            <span class="project-tag">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 项目 2 -->
+                <div class="project-card scale-in">
+                    <div class="project-image project-2">
+                        <span class="project-icon">&#127911;</span>
+                        <div class="project-overlay">
+                            <a href="#">查看详情</a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>悦听 · 在线音乐播放器</h3>
+                        <p>
+                            一款轻量级 Web 音乐播放器，拥有精美的可视化效果和流畅的播放体验。
+                            支持歌词同步、播放列表管理和夜间模式。
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">Web Audio API</span>
+                            <span class="project-tag">CSS Animation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 项目 3 -->
+                <div class="project-card scale-in">
+                    <div class="project-image project-3">
+                        <span class="project-icon">&#9925;</span>
+                        <div class="project-overlay">
+                            <a href="#">查看详情</a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>晴雨 · 天气预报应用</h3>
+                        <p>
+                            基于高德地图 API 开发的天气预报应用，支持 GPS 定位、
+                            未来七天预报和空气质量指数。界面简洁直观，动画流畅。
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">REST API</span>
+                            <span class="project-tag">CSS Grid</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 项目 4 -->
+                <div class="project-card scale-in">
+                    <div class="project-image project-4">
+                        <span class="project-icon">&#128221;</span>
+                        <div class="project-overlay">
+                            <a href="#">查看详情</a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>妙记 · Markdown 笔记工具</h3>
+                        <p>
+                            实时预览的 Markdown 编辑器，支持语法高亮、文件导出、
+                            云端同步等功能。采用分屏编辑模式，提升写作效率。
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">Vue.js</span>
+                            <span class="project-tag">Electron</span>
+                            <span class="project-tag">IndexedDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 项目 5 -->
+                <div class="project-card scale-in">
+                    <div class="project-image project-5">
+                        <span class="project-icon">&#127758;</span>
+                        <div class="project-overlay">
+                            <a href="#">查看详情</a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>旅图 · 旅行分享社区</h3>
+                        <p>
+                            面向旅行爱好者的图片分享社区，支持瀑布流浏览、地图标记、
+                            行程规划等功能。使用 CSS Grid 实现响应式瀑布流布局。
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">Firebase</span>
+                            <span class="project-tag">Mapbox</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 项目 6 -->
+                <div class="project-card scale-in">
+                    <div class="project-image project-6">
+                        <span class="project-icon">&#128202;</span>
+                        <div class="project-overlay">
+                            <a href="#">查看详情</a>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>数见 · 数据可视化仪表盘</h3>
+                        <p>
+                            企业级数据可视化平台，集成多种图表类型，支持实时数据更新
+                            和自定义仪表盘布局。响应式设计适配大屏到移动端。
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">D3.js</span>
+                            <span class="project-tag">ECharts</span>
+                            <span class="project-tag">Flexbox</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         联系方式（Contact Section）
+         知识点：Flexbox 表单布局 (第六章) + 焦点过渡 (第八章) 
+                + 文字样式 (第二章)
+         ============================================================ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title fade-in">联系我</h2>
+            <p class="section-subtitle fade-in">有项目合作或技术交流的想法？随时给我留言</p>
+
+            <form class="contact-form fade-in" id="contactForm" action="#" method="POST">
+                <!-- 姓名和邮箱并排 -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="name">您的姓名</label>
+                        <input class="form-input" type="text" id="name" name="name"
+                               placeholder="请输入您的姓名" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">电子邮箱</label>
+                        <input class="form-input" type="email" id="email" name="email"
+                               placeholder="example@email.com" required>
+                    </div>
+                </div>
+
+                <!-- 主题 -->
+                <div class="form-group">
+                    <label class="form-label" for="subject">主题</label>
+                    <input class="form-input" type="text" id="subject" name="subject"
+                           placeholder="请简要描述您的来意">
+                </div>
+
+                <!-- 消息内容 -->
+                <div class="form-group">
+                    <label class="form-label" for="message">留言内容</label>
+                    <textarea class="form-input textarea" id="message" name="message"
+                              placeholder="请在这里写下您想说的话..." rows="6" required></textarea>
+                </div>
+
+                <!-- 提交按钮 -->
+                <button type="submit" class="form-submit">发送消息</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         页脚（Footer）
+         知识点：Flexbox 多栏布局 (第六章) + 链接过渡 (第八章)
+         ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- 关于 -->
+                <div class="footer-section">
+                    <h4>陈明远</h4>
+                    <p>
+                        一名热爱前端开发的程序员，<br>
+                        致力于创造优雅的 Web 体验。
+                    </p>
+                </div>
+
+                <!-- 快速链接 -->
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <a href="#about">关于我</a><br>
+                    <a href="#skills">专业技能</a><br>
+                    <a href="#projects">项目作品</a><br>
+                    <a href="#contact">联系方式</a>
+                </div>
+
+                <!-- 社交媒体 -->
+                <div class="footer-section">
+                    <h4>社交媒体</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="GitHub" aria-label="GitHub">GH</a>
+                        <a href="#" class="social-link" title="掘金" aria-label="掘金">JJ</a>
+                        <a href="#" class="social-link" title="知乎" aria-label="知乎">ZH</a>
+                        <a href="#" class="social-link" title="微博" aria-label="微博">WB</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 陈明远 · CSS 教程第十章实战项目</p>
+                <a href="#hero">&#8593; 回到顶部</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         JavaScript
+         - 平滑滚动（兼容处理）
+         - Intersection Observer 滚动动画
+         - 汉堡菜单切换
+         ============================================================ -->
+    <script>
+        // === 1. 平滑滚动处理 ===
+        // 为所有锚点链接添加平滑滚动（兼容不支持 CSS scroll-behavior 的浏览器）
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                var targetId = this.getAttribute('href');
+                var targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    var navHeight = document.querySelector('.navbar').offsetHeight;
+                    var targetPosition = targetEl.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+                // 如果移动端菜单展开，点击后自动收起
+                var navLinks = document.getElementById('navLinks');
+                var hamburger = document.getElementById('hamburger');
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    hamburger.classList.remove('active');
+                }
+            });
+        });
+
+        // === 2. Intersection Observer 滚动动画 ===
+        // 当元素进入视口时添加 .visible 类，触发 CSS 过渡动画
+        var observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        var scrollObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // 对于技能进度条，同时触发子元素动画
+                    var progressBars = entry.target.querySelectorAll('.skill-progress');
+                    progressBars.forEach(function(bar) {
+                        bar.classList.add('visible');
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有带有动画类的元素
+        var animatedElements = document.querySelectorAll(
+            '.fade-in, .slide-in-left, .slide-in-right, .scale-in'
+        );
+        animatedElements.forEach(function(el) {
+            scrollObserver.observe(el);
+        });
+
+        // 同时观察技能分类卡片（让进度条在可见时才开始动画）
+        var skillCategories = document.querySelectorAll('.skill-category');
+        skillCategories.forEach(function(el) {
+            scrollObserver.observe(el);
+        });
+
+        // === 3. 汉堡菜单切换 ===
+        var hamburgerBtn = document.getElementById('hamburger');
+        var navLinksEl = document.getElementById('navLinks');
+
+        hamburgerBtn.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navLinksEl.classList.toggle('active');
+        });
+
+        // === 4. 导航栏滚动效果 ===
+        // 页面滚动时为导航栏添加阴影
+        var navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // === 5. 表单提交处理（演示用） ===
+        var contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('感谢您的留言！这是一个演示页面，消息不会被实际发送。');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

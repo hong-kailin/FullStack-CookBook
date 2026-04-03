@@ -1,0 +1,1111 @@
+/* ==============================
+   Chapter 09: 响应式设计
+   Responsive Web Design
+   ============================== */
+
+/* =========================================
+   0. CSS 自定义属性（全局变量）
+   ========================================= */
+:root {
+  /* --- 颜色体系 --- */
+  --color-primary: #27ae60;
+  --color-primary-dark: #1e8449;
+  --color-primary-light: #a9dfbf;
+  --color-secondary: #2c3e50;
+  --color-accent: #e74c3c;
+  --color-warning: #f39c12;
+  --color-info: #3498db;
+  --color-purple: #8e44ad;
+
+  /* --- 文本颜色 --- */
+  --color-text: #333;
+  --color-text-light: #666;
+  --color-text-muted: #999;
+
+  /* --- 背景颜色 --- */
+  --color-bg: #f9f9f9;
+  --color-bg-white: #ffffff;
+  --color-bg-dark: #2c3e50;
+
+  /* --- 间距 --- */
+  --spacing-xs: 5px;
+  --spacing-sm: 10px;
+  --spacing-md: 20px;
+  --spacing-lg: 30px;
+  --spacing-xl: 40px;
+
+  /* --- 字体 --- */
+  --font-family: "Microsoft YaHei", sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+
+  /* --- 字体大小（使用 clamp 实现流体排版）--- */
+  --font-size-h1: clamp(24px, 4vw, 40px);
+  --font-size-h2: clamp(20px, 3vw, 28px);
+  --font-size-h3: clamp(16px, 2.5vw, 20px);
+  --font-size-body: clamp(14px, 1.5vw, 16px);
+  --font-size-small: clamp(12px, 1.2vw, 14px);
+
+  /* --- 圆角 --- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* --- 阴影 --- */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+  /* --- 布局 --- */
+  --container-padding: 20px;
+  --grid-columns: 4;
+  --grid-gap: 20px;
+  --nav-height: 60px;
+}
+
+
+/* =========================================
+   1. 全局重置
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  line-height: 1.6;
+  color: var(--color-text);
+  padding: var(--container-padding);
+  background-color: var(--color-bg);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* =========================================
+   2. 标题样式
+   ========================================= */
+h1 {
+  text-align: center;
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: 15px;
+  border-bottom: 3px solid var(--color-primary);
+  font-size: var(--font-size-h1);
+}
+
+h2 {
+  color: var(--color-secondary);
+  margin: 25px 0 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #eee;
+  font-size: var(--font-size-h2);
+}
+
+h3 {
+  color: var(--color-secondary);
+  margin: 15px 0 10px;
+  font-size: var(--font-size-h3);
+}
+
+
+/* =========================================
+   3. 白色卡片容器
+   ========================================= */
+.demo-box {
+  background-color: var(--color-bg-white);
+  padding: var(--spacing-md);
+  margin: 15px 0;
+  border: 1px solid #e0e0e0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+
+/* =========================================
+   4. 代码标签
+   ========================================= */
+.label {
+  display: inline-block;
+  background-color: #ecf0f1;
+  color: var(--color-accent);
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+code {
+  background-color: #ecf0f1;
+  color: var(--color-accent);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+
+/* =========================================
+   5. 提示说明
+   ========================================= */
+.note {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 10px 15px;
+  margin: 10px 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--font-size-small);
+}
+
+.note-green {
+  background-color: #d4edda;
+  border-left: 4px solid var(--color-primary);
+  padding: 10px 15px;
+  margin: 10px 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--font-size-small);
+}
+
+.note-blue {
+  background-color: #d1ecf1;
+  border-left: 4px solid var(--color-info);
+  padding: 10px 15px;
+  margin: 10px 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--font-size-small);
+}
+
+
+/* =========================================
+   6. 子标题标签
+   ========================================= */
+.sub-title {
+  font-size: var(--font-size-small);
+  color: var(--color-text-light);
+  margin: 12px 0 6px;
+  font-weight: bold;
+}
+
+
+/* =========================================
+   7. 断点指示器
+   ========================================= */
+.breakpoint-indicator {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  text-align: center;
+  padding: 10px var(--spacing-md);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-md);
+  transition: background-color 0.3s ease;
+}
+
+/* 默认状态：桌面（大于 1200px） */
+.breakpoint-indicator {
+  background-color: var(--color-primary);
+}
+
+/* 所有断点文字默认隐藏 */
+.breakpoint-indicator .bp-mobile,
+.breakpoint-indicator .bp-tablet,
+.breakpoint-indicator .bp-small-desktop,
+.breakpoint-indicator .bp-desktop {
+  display: none;
+}
+
+/* 桌面端默认显示 */
+.breakpoint-indicator .bp-desktop {
+  display: inline;
+}
+
+
+/* =========================================
+   8. 相对单位演示
+   ========================================= */
+.unit-demo-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--grid-gap);
+  margin: var(--spacing-md) 0;
+}
+
+.unit-box {
+  padding: var(--spacing-sm);
+  border: 2px solid #ddd;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 13px;
+  background-color: #fafafa;
+  transition: border-color 0.3s, transform 0.2s;
+}
+
+.unit-box:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.unit-box .unit-label {
+  font-weight: bold;
+  color: var(--color-secondary);
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.unit-box .unit-visual {
+  margin: 8px 0;
+  border-radius: var(--radius-sm);
+  transition: width 0.3s ease;
+}
+
+/* 百分比演示 */
+.unit-percent {
+  width: 80%;
+  height: 30px;
+  background-color: var(--color-accent);
+}
+
+/* em 演示 */
+.unit-em-context {
+  font-size: 16px;
+}
+
+.unit-em {
+  width: 10em;
+  height: 30px;
+  background-color: var(--color-info);
+}
+
+/* rem 演示 */
+.unit-rem {
+  width: 10rem;
+  height: 30px;
+  background-color: var(--color-primary);
+}
+
+/* vw 演示 */
+.unit-vw {
+  width: 20vw;
+  height: 30px;
+  background-color: var(--color-warning);
+}
+
+/* vh 演示 */
+.unit-vh {
+  width: 100%;
+  height: 10vh;
+  background-color: var(--color-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+/* vmin 演示 */
+.unit-vmin {
+  width: 15vmin;
+  height: 15vmin;
+  background-color: #1abc9c;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   9. 响应式卡片网格
+   ========================================= */
+.responsive-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--grid-gap);
+  margin: var(--spacing-md) 0;
+  transition: all 0.3s ease;
+}
+
+.responsive-card {
+  background-color: var(--color-bg-white);
+  border: 1px solid #e0e0e0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.responsive-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-image-placeholder {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.responsive-card:nth-child(1) .card-image-placeholder { background-color: var(--color-accent); }
+.responsive-card:nth-child(2) .card-image-placeholder { background-color: var(--color-info); }
+.responsive-card:nth-child(3) .card-image-placeholder { background-color: var(--color-primary); }
+.responsive-card:nth-child(4) .card-image-placeholder { background-color: var(--color-warning); }
+.responsive-card:nth-child(5) .card-image-placeholder { background-color: var(--color-purple); }
+.responsive-card:nth-child(6) .card-image-placeholder { background-color: #1abc9c; }
+.responsive-card:nth-child(7) .card-image-placeholder { background-color: #e67e22; }
+.responsive-card:nth-child(8) .card-image-placeholder { background-color: #2980b9; }
+
+.card-content {
+  padding: 15px;
+}
+
+.card-content h4 {
+  font-size: 16px;
+  color: var(--color-secondary);
+  margin-bottom: 8px;
+}
+
+.card-content p {
+  font-size: 13px;
+  color: var(--color-text-light);
+  line-height: 1.5;
+}
+
+.card-tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+
+/* =========================================
+   10. 响应式导航栏
+   ========================================= */
+.responsive-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-bg-dark);
+  padding: 0 var(--spacing-md);
+  height: var(--nav-height);
+  border-radius: var(--radius-md);
+  margin: var(--spacing-sm) 0;
+}
+
+.nav-logo {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-logo span {
+  color: var(--color-primary);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 5px;
+}
+
+.nav-links li a {
+  color: #bdc3c7;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-links li a:hover {
+  background-color: #34495e;
+  color: white;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav-btn {
+  padding: 6px 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: var(--font-family);
+  transition: all 0.2s;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #bdc3c7;
+  border: 1px solid #7f8c8d;
+}
+
+.btn-outline:hover {
+  color: white;
+  border-color: white;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* 汉堡菜单按钮 */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* 移动端导航链接面板（默认隐藏） */
+.nav-mobile-panel {
+  display: none;
+  background-color: #34495e;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  margin: -5px 0 var(--spacing-sm) 0;
+  padding: var(--spacing-sm);
+  list-style: none;
+}
+
+.nav-mobile-panel li a {
+  display: block;
+  color: #ecf0f1;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.nav-mobile-panel li a:hover {
+  background-color: #2c3e50;
+}
+
+
+/* =========================================
+   11. 响应式排版演示
+   ========================================= */
+.typography-demo {
+  margin: var(--spacing-md) 0;
+}
+
+.fluid-heading {
+  font-size: clamp(20px, 5vw, 48px);
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.2;
+}
+
+.fluid-subheading {
+  font-size: clamp(14px, 2.5vw, 24px);
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-sm);
+}
+
+.fluid-body {
+  font-size: clamp(13px, 1.5vw, 16px);
+  color: var(--color-text);
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   12. CSS 变量主题演示
+   ========================================= */
+.theme-demo {
+  margin: var(--spacing-md) 0;
+}
+
+.theme-card {
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-sm);
+  transition: all 0.3s ease;
+}
+
+/* 使用 CSS 变量的主题卡片 */
+.theme-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.theme-secondary {
+  background-color: var(--color-secondary);
+  color: white;
+}
+
+.theme-accent {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.theme-info {
+  background-color: var(--color-info);
+  color: white;
+}
+
+/* CSS 变量色板 */
+.color-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--spacing-sm);
+  margin: var(--spacing-md) 0;
+}
+
+.swatch {
+  padding: 15px 10px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s;
+}
+
+.swatch:hover {
+  transform: scale(1.05);
+}
+
+
+/* =========================================
+   13. calc() 演示
+   ========================================= */
+.calc-demo {
+  margin: var(--spacing-md) 0;
+}
+
+.calc-container {
+  display: flex;
+  gap: var(--spacing-md);
+  margin: var(--spacing-sm) 0;
+  border: 2px dashed #ccc;
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-sm);
+  background-color: #fafafa;
+}
+
+.calc-sidebar {
+  flex: 0 0 200px;
+  background-color: var(--color-secondary);
+  color: white;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 14px;
+}
+
+.calc-main {
+  /* calc() 混合单位计算 */
+  flex: 1;
+  width: calc(100% - 200px - var(--spacing-md));
+  background-color: var(--color-primary-light);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.calc-bars {
+  margin: var(--spacing-sm) 0;
+}
+
+.calc-bar {
+  height: 35px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  transition: width 0.5s ease;
+}
+
+.calc-bar-1 {
+  width: calc(100% - 60px);
+  background-color: var(--color-accent);
+}
+
+.calc-bar-2 {
+  width: calc(75% - 30px);
+  background-color: var(--color-info);
+}
+
+.calc-bar-3 {
+  width: calc(50% + 20px);
+  background-color: var(--color-primary);
+}
+
+.calc-bar-4 {
+  width: calc(2rem + 20vw);
+  background-color: var(--color-warning);
+}
+
+
+/* =========================================
+   14. 响应式图片演示
+   ========================================= */
+.image-fit-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--grid-gap);
+  margin: var(--spacing-md) 0;
+}
+
+.image-fit-box {
+  border: 2px solid #ddd;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-align: center;
+}
+
+.image-fit-box .fit-preview {
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(135deg, var(--color-info), var(--color-primary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.image-fit-box .fit-label {
+  padding: 8px;
+  font-size: 13px;
+  color: var(--color-text-light);
+  background-color: #fafafa;
+}
+
+
+/* =========================================
+   15. 响应式页脚
+   ========================================= */
+.responsive-footer {
+  background-color: var(--color-bg-dark);
+  color: #bdc3c7;
+  padding: var(--spacing-xl) var(--spacing-md);
+  border-radius: var(--radius-md);
+  margin-top: var(--spacing-xl);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.footer-col h4 {
+  color: white;
+  font-size: 16px;
+  margin-bottom: var(--spacing-sm);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--color-primary);
+  display: inline-block;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  padding: 4px 0;
+}
+
+.footer-col a {
+  color: #95a5a6;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--color-primary);
+}
+
+.footer-col p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #95a5a6;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid #34495e;
+  font-size: 13px;
+  color: #7f8c8d;
+}
+
+
+/* =========================================
+   16. 速查表格
+   ========================================= */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--spacing-sm) 0;
+  font-size: 14px;
+}
+
+.compare-table th {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: bold;
+}
+
+.compare-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.compare-table tr:nth-child(even) {
+  background-color: #f5f5f5;
+}
+
+.compare-table tr:hover {
+  background-color: #d5f5e3;
+}
+
+/* 表格在小屏幕可以横向滚动 */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* =========================================
+   17. 辅助样式
+   ========================================= */
+.text-center {
+  text-align: center;
+}
+
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inline-code {
+  background-color: #ecf0f1;
+  color: var(--color-accent);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+
+/* =====================================================================
+   ██ 媒体查询 —— 响应式断点
+   =====================================================================
+
+   策略：Mobile-first（移动优先）
+   基础样式 = 手机端样式
+   然后用 min-width 逐步为更大屏幕添加样式
+
+   断点：
+   - 手机：    0 ~ 576px      （基础样式）
+   - 大手机：  576px ~ 768px   (min-width: 576px)
+   - 平板：    768px ~ 992px   (min-width: 768px)
+   - 小桌面：  992px ~ 1200px  (min-width: 992px)
+   - 大桌面：  1200px+         (min-width: 1200px)
+
+   ===================================================================== */
+
+
+/* =========================================
+   断点 1: 手机端基础样式（0 ~ 576px）
+   这里不需要 @media，因为基础样式就是手机端
+   ========================================= */
+
+/* 手机端：卡片网格 1 列 */
+.responsive-card-grid {
+  grid-template-columns: 1fr;
+}
+
+/* 手机端：页脚 1 列 */
+.footer-grid {
+  grid-template-columns: 1fr;
+}
+
+/* 手机端：导航栏 */
+.nav-links {
+  display: none;          /* 隐藏链接 */
+}
+
+.nav-actions {
+  display: none;          /* 隐藏操作按钮 */
+}
+
+.hamburger {
+  display: flex;          /* 显示汉堡菜单 */
+}
+
+.nav-mobile-panel.active {
+  display: block;         /* JS 切换时显示 */
+}
+
+/* 手机端：断点指示器 */
+.breakpoint-indicator {
+  background-color: var(--color-accent);
+}
+
+.breakpoint-indicator .bp-desktop,
+.breakpoint-indicator .bp-small-desktop,
+.breakpoint-indicator .bp-tablet {
+  display: none;
+}
+
+.breakpoint-indicator .bp-mobile {
+  display: inline;
+}
+
+/* 手机端：calc 侧边栏布局改为垂直 */
+.calc-container {
+  flex-direction: column;
+}
+
+.calc-sidebar {
+  flex: none;
+}
+
+
+/* =========================================
+   断点 2: 大手机（≥ 576px）
+   ========================================= */
+@media (min-width: 576px) {
+  :root {
+    --container-padding: 20px;
+    --grid-gap: 15px;
+  }
+
+  /* 单位演示恢复网格 */
+  .unit-demo-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* =========================================
+   断点 3: 平板（≥ 768px）
+   ========================================= */
+@media (min-width: 768px) {
+  :root {
+    --container-padding: 25px;
+    --grid-gap: 20px;
+  }
+
+  /* 卡片网格：2 列 */
+  .responsive-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 页脚：2 列 */
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 导航栏：显示链接，隐藏汉堡菜单 */
+  .nav-links {
+    display: flex;
+  }
+
+  .nav-actions {
+    display: flex;
+  }
+
+  .hamburger {
+    display: none;
+  }
+
+  .nav-mobile-panel {
+    display: none !important;  /* 平板及以上不显示移动面板 */
+  }
+
+  /* 断点指示器 */
+  .breakpoint-indicator {
+    background-color: var(--color-info);
+  }
+
+  .breakpoint-indicator .bp-mobile,
+  .breakpoint-indicator .bp-small-desktop,
+  .breakpoint-indicator .bp-desktop {
+    display: none;
+  }
+
+  .breakpoint-indicator .bp-tablet {
+    display: inline;
+  }
+
+  /* calc 布局恢复水平 */
+  .calc-container {
+    flex-direction: row;
+  }
+
+  .calc-sidebar {
+    flex: 0 0 200px;
+  }
+
+  /* 单位演示 3 列 */
+  .unit-demo-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* =========================================
+   断点 4: 小桌面（≥ 992px）
+   ========================================= */
+@media (min-width: 992px) {
+  :root {
+    --container-padding: 30px;
+    --grid-gap: 20px;
+  }
+
+  /* 卡片网格：3 列 */
+  .responsive-card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* 页脚：4 列 */
+  .footer-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* 断点指示器 */
+  .breakpoint-indicator {
+    background-color: var(--color-purple);
+  }
+
+  .breakpoint-indicator .bp-mobile,
+  .breakpoint-indicator .bp-tablet,
+  .breakpoint-indicator .bp-desktop {
+    display: none;
+  }
+
+  .breakpoint-indicator .bp-small-desktop {
+    display: inline;
+  }
+}
+
+
+/* =========================================
+   断点 5: 大桌面（≥ 1200px）
+   ========================================= */
+@media (min-width: 1200px) {
+  :root {
+    --container-padding: 40px;
+    --grid-gap: 24px;
+  }
+
+  /* 卡片网格：4 列 */
+  .responsive-card-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* 断点指示器 */
+  .breakpoint-indicator {
+    background-color: var(--color-primary);
+  }
+
+  .breakpoint-indicator .bp-mobile,
+  .breakpoint-indicator .bp-tablet,
+  .breakpoint-indicator .bp-small-desktop {
+    display: none;
+  }
+
+  .breakpoint-indicator .bp-desktop {
+    display: inline;
+  }
+
+  /* 限制页面最大宽度 */
+  body {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--container-padding);
+  }
+}
+
+
+/* =========================================
+   18. 打印样式（额外的媒体查询示例）
+   ========================================= */
+@media print {
+  body {
+    background-color: white;
+    color: black;
+    padding: 0;
+  }
+
+  .breakpoint-indicator,
+  .responsive-nav,
+  .hamburger,
+  .nav-mobile-panel {
+    display: none;
+  }
+
+  .demo-box {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    break-inside: avoid;
+  }
+}

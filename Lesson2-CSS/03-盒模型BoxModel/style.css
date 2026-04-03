@@ -1,0 +1,335 @@
+/* ==============================
+   Chapter 03: 盒模型 Box Model
+   ============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+  color: #333;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid #e74c3c;
+}
+
+h2 {
+  color: #2c3e50;
+  margin: 25px 0 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #eee;
+}
+
+.demo-box {
+  background-color: white;
+  padding: 20px;
+  margin: 15px 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.label {
+  display: inline-block;
+  background-color: #ecf0f1;
+  color: #e74c3c;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.note {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 10px 15px;
+  margin: 10px 0;
+  border-radius: 0 4px 4px 0;
+  font-size: 14px;
+}
+
+/* --- 1. 盒模型可视化 --- */
+.box-model-visual {
+  /* 外层：表示 margin */
+  background-color: rgba(243, 156, 18, 0.3);
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 400px;
+  text-align: center;
+  position: relative;
+}
+
+.box-model-visual::before {
+  content: "margin";
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  font-size: 12px;
+  color: #e67e22;
+  font-weight: bold;
+}
+
+.box-border-area {
+  /* 边框区域 */
+  background-color: rgba(241, 196, 15, 0.4);
+  border: 4px solid #f39c12;
+  padding: 25px;
+  position: relative;
+}
+
+.box-border-area::before {
+  content: "border";
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  font-size: 12px;
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.box-padding-area {
+  /* padding 区域 */
+  background-color: rgba(46, 204, 113, 0.3);
+  padding: 25px;
+  position: relative;
+}
+
+.box-padding-area::before {
+  content: "padding";
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  font-size: 12px;
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.box-content-area {
+  /* content 区域 */
+  background-color: rgba(52, 152, 219, 0.3);
+  padding: 20px;
+  color: #2c3e50;
+  font-weight: bold;
+  border: 2px dashed #3498db;
+}
+
+/* --- 2. Padding 演示 --- */
+.padding-demo-1 {
+  background-color: #d5f5e3;
+  padding: 10px;
+  border: 2px solid #27ae60;
+  margin: 10px 0;
+}
+
+.padding-demo-2 {
+  background-color: #d5f5e3;
+  padding: 30px;
+  border: 2px solid #27ae60;
+  margin: 10px 0;
+}
+
+.padding-demo-3 {
+  background-color: #d5f5e3;
+  padding: 10px 40px;
+  border: 2px solid #27ae60;
+  margin: 10px 0;
+}
+
+/* --- 3. Margin 演示 --- */
+.margin-container {
+  background-color: #fdebd0;
+  padding: 5px;
+  border: 2px solid #e67e22;
+}
+
+.margin-demo {
+  background-color: #aed6f1;
+  padding: 15px;
+  border: 2px solid #3498db;
+  margin: 20px;
+}
+
+/* margin 折叠演示 */
+.collapse-box-1 {
+  background-color: #fadbd8;
+  padding: 15px;
+  margin-bottom: 30px;
+  border: 2px solid #e74c3c;
+}
+
+.collapse-box-2 {
+  background-color: #d4efdf;
+  padding: 15px;
+  margin-top: 20px;
+  border: 2px solid #27ae60;
+}
+
+/* margin auto 水平居中 */
+.center-box {
+  width: 300px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #d6eaf8;
+  border: 2px solid #3498db;
+  text-align: center;
+}
+
+/* --- 4. box-sizing 演示 --- */
+.sizing-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.content-box-demo {
+  box-sizing: content-box;
+  width: 200px;
+  height: 100px;
+  padding: 20px;
+  border: 5px solid #e74c3c;
+  background-color: #fadbd8;
+  margin: 10px 0;
+}
+
+.border-box-demo {
+  box-sizing: border-box;
+  width: 200px;
+  height: 100px;
+  padding: 20px;
+  border: 5px solid #3498db;
+  background-color: #d6eaf8;
+  margin: 10px 0;
+}
+
+/* --- 5. Display 演示 --- */
+.display-demo span {
+  background-color: #fadbd8;
+  padding: 5px 10px;
+  border: 2px solid #e74c3c;
+  margin: 5px;
+}
+
+.display-inline { display: inline; }
+.display-block { display: block; }
+.display-inline-block {
+  display: inline-block;
+  width: 150px;
+  height: 60px;
+  vertical-align: top;
+}
+
+/* --- 6. 宽高百分比 --- */
+.parent-box {
+  width: 100%;
+  max-width: 500px;
+  background-color: #f0f0f0;
+  padding: 10px;
+  border: 2px solid #999;
+}
+
+.child-50 {
+  width: 50%;
+  background-color: #aed6f1;
+  padding: 10px;
+  border: 2px solid #3498db;
+  box-sizing: border-box;
+  margin: 5px 0;
+}
+
+.child-100 {
+  width: 100%;
+  background-color: #d5f5e3;
+  padding: 10px;
+  border: 2px solid #27ae60;
+  box-sizing: border-box;
+  margin: 5px 0;
+}
+
+/* --- 7. 边框样式对比 --- */
+.border-styles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.border-styles div {
+  padding: 15px 20px;
+  background-color: white;
+  min-width: 120px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.border-solid { border: 3px solid #e74c3c; }
+.border-dashed { border: 3px dashed #3498db; }
+.border-dotted { border: 3px dotted #27ae60; }
+.border-double { border: 4px double #8e44ad; }
+.border-groove { border: 4px groove #e67e22; }
+.border-ridge { border: 4px ridge #16a085; }
+
+/* 圆角边框 */
+.border-radius-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+}
+
+.radius-small {
+  width: 100px;
+  height: 100px;
+  background-color: #3498db;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 13px;
+}
+
+.radius-large {
+  width: 100px;
+  height: 100px;
+  background-color: #e74c3c;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 13px;
+}
+
+.radius-circle {
+  width: 100px;
+  height: 100px;
+  background-color: #27ae60;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 13px;
+}
+
+.radius-pill {
+  width: 180px;
+  height: 50px;
+  background-color: #8e44ad;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 13px;
+}

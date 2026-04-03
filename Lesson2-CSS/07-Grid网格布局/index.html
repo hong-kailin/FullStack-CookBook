@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 07: Grid 网格布局</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Chapter 07: Grid 网格布局</h1>
+
+  <!-- ====== 1. 什么是 CSS Grid ====== -->
+  <h2>1. 什么是 CSS Grid？</h2>
+  <div class="demo-box">
+    <p class="desc">
+      CSS Grid 是一种<strong>二维布局系统</strong>，可以同时控制行和列。
+      与 Flexbox（一维布局）不同，Grid 天生适合做复杂的页面整体布局。
+    </p>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>对比项</th>
+          <th>Flexbox（弹性盒）</th>
+          <th>Grid（网格）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>维度</td>
+          <td><strong>一维</strong>（行或列）</td>
+          <td><strong>二维</strong>（行 + 列同时控制）</td>
+        </tr>
+        <tr>
+          <td>适用场景</td>
+          <td>导航栏、按钮组、单行/单列</td>
+          <td>整页布局、复杂网格、仪表盘</td>
+        </tr>
+        <tr>
+          <td>核心思路</td>
+          <td>沿主轴方向排列</td>
+          <td>先定义行列结构，再放置项目</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">
+      简单记忆：一维用 Flexbox，二维用 Grid。实际开发中两者经常配合使用。
+    </div>
+  </div>
+
+  <!-- ====== 2. 核心术语图示 ====== -->
+  <h2>2. 核心术语与网格线</h2>
+  <div class="demo-box">
+    <p class="label">display: grid — 3列 x 2行的网格，观察网格线编号</p>
+    <p class="desc">网格线从 <code>1</code> 开始编号。3列有4条列线（1-4），2行有3条行线（1-3）。</p>
+    <div class="grid-container grid-lines-visual">
+      <!-- 列线标注 -->
+      <span class="line-label line-label-col" style="left: 22px;">线1</span>
+      <span class="line-label line-label-col" style="left: calc(33.33% + 12px);">线2</span>
+      <span class="line-label line-label-col" style="left: calc(66.66% + 2px);">线3</span>
+      <span class="line-label line-label-col" style="right: 4px;">线4</span>
+      <!-- 行线标注 -->
+      <span class="line-label line-label-row" style="top: 23px;">线1</span>
+      <span class="line-label line-label-row" style="top: calc(50% + 5px);">线2</span>
+      <span class="line-label line-label-row" style="bottom: 3px;">线3</span>
+      <!-- 网格项目 -->
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item">4</div>
+      <div class="grid-item">5</div>
+      <div class="grid-item">6</div>
+    </div>
+    <div class="note">
+      术语：<strong>Grid Container</strong>（容器）= 设置 display:grid 的元素；
+      <strong>Grid Item</strong>（项目）= 容器的直接子元素；
+      <strong>Grid Line</strong>（网格线）= 编号从1开始的分隔线；
+      <strong>Grid Track</strong>（轨道）= 相邻两条线之间的行或列。
+    </div>
+  </div>
+
+  <!-- ====== 3. fr 单位 ====== -->
+  <h2>3. fr 单位（弹性分数）</h2>
+
+  <h3 class="sub-heading">3.1 等分列：1fr 1fr 1fr</h3>
+  <div class="demo-box">
+    <p class="label">grid-template-columns: 1fr 1fr 1fr</p>
+    <div class="grid-container grid-basic-equal">
+      <div class="grid-item">1fr</div>
+      <div class="grid-item">1fr</div>
+      <div class="grid-item">1fr</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">3.2 比例分配：1fr 2fr 1fr</h3>
+  <div class="demo-box">
+    <p class="label">grid-template-columns: 1fr 2fr 1fr</p>
+    <p class="desc">中间列的宽度是两侧的2倍。</p>
+    <div class="grid-container grid-basic-ratio">
+      <div class="grid-item">1fr</div>
+      <div class="grid-item">2fr</div>
+      <div class="grid-item">1fr</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">3.3 固定 + 弹性混合：150px 1fr 1fr</h3>
+  <div class="demo-box">
+    <p class="label">grid-template-columns: 150px 1fr 1fr</p>
+    <p class="desc">第1列固定150px，剩余空间由后2列平分。</p>
+    <div class="grid-container grid-basic-mixed">
+      <div class="grid-item">150px</div>
+      <div class="grid-item">1fr</div>
+      <div class="grid-item">1fr</div>
+    </div>
+  </div>
+
+  <!-- ====== 4. repeat() 函数 ====== -->
+  <h2>4. repeat() 函数</h2>
+
+  <h3 class="sub-heading">4.1 repeat(4, 1fr) — 4列等分</h3>
+  <div class="demo-box">
+    <p class="label">grid-template-columns: repeat(4, 1fr)</p>
+    <div class="grid-container grid-repeat-4">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item">4</div>
+      <div class="grid-item">5</div>
+      <div class="grid-item">6</div>
+      <div class="grid-item">7</div>
+      <div class="grid-item">8</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">4.2 repeat(6, 1fr) — 6列等分</h3>
+  <div class="demo-box">
+    <p class="label">grid-template-columns: repeat(6, 1fr)</p>
+    <div class="grid-container grid-repeat-6">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item">4</div>
+      <div class="grid-item">5</div>
+      <div class="grid-item">6</div>
+      <div class="grid-item">7</div>
+      <div class="grid-item">8</div>
+      <div class="grid-item">9</div>
+      <div class="grid-item">10</div>
+      <div class="grid-item">11</div>
+      <div class="grid-item">12</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">4.3 repeat(2, 100px 1fr) — 重复模式</h3>
+  <div class="demo-box">
+    <p class="label">grid-template-columns: repeat(2, 100px 1fr)</p>
+    <p class="desc">重复"100px + 1fr"的模式2次，产生4列交替宽度。</p>
+    <div class="grid-container grid-repeat-pattern">
+      <div class="grid-item">100px</div>
+      <div class="grid-item">1fr</div>
+      <div class="grid-item">100px</div>
+      <div class="grid-item">1fr</div>
+    </div>
+  </div>
+
+  <!-- ====== 5. minmax() 函数 ====== -->
+  <h2>5. minmax() 函数</h2>
+  <div class="demo-box">
+    <p class="label">grid-template-columns: repeat(3, minmax(150px, 1fr))</p>
+    <p class="desc">每列最小150px，最大自动平分。缩小浏览器窗口可以观察效果。</p>
+    <div class="grid-container grid-minmax">
+      <div class="grid-item">min:150px</div>
+      <div class="grid-item">min:150px</div>
+      <div class="grid-item">min:150px</div>
+    </div>
+  </div>
+
+  <div class="demo-box">
+    <p class="label">grid-template-columns: minmax(200px, 300px) 1fr 1fr</p>
+    <p class="desc">第1列宽度限制在200-300px之间，其余列弹性分配。适合侧边栏场景。</p>
+    <div class="grid-container grid-minmax-sidebar">
+      <div class="grid-item">侧边栏</div>
+      <div class="grid-item">主内容</div>
+      <div class="grid-item">辅助栏</div>
+    </div>
+  </div>
+
+  <!-- ====== 6. gap 间距 ====== -->
+  <h2>6. gap 间距</h2>
+
+  <h3 class="sub-heading">6.1 gap: 0（无间距）</h3>
+  <div class="demo-box">
+    <p class="label">gap: 0</p>
+    <div class="grid-container grid-gap-none">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item">4</div>
+      <div class="grid-item">5</div>
+      <div class="grid-item">6</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">6.2 gap: 15px（均匀间距）</h3>
+  <div class="demo-box">
+    <p class="label">gap: 15px</p>
+    <div class="grid-container grid-gap-uniform">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item">4</div>
+      <div class="grid-item">5</div>
+      <div class="grid-item">6</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">6.3 gap: 30px 10px（行距大、列距小）</h3>
+  <div class="demo-box">
+    <p class="label">gap: 30px 10px — row-gap: 30px, column-gap: 10px</p>
+    <div class="grid-container grid-gap-different">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item">4</div>
+      <div class="grid-item">5</div>
+      <div class="grid-item">6</div>
+    </div>
+  </div>
+
+  <!-- ====== 7. 跨列定位 ====== -->
+  <h2>7. 网格线定位 — 跨列（grid-column）</h2>
+  <div class="demo-box">
+    <p class="label">grid-template-columns: repeat(4, 1fr) — 4列网格</p>
+    <div class="grid-container grid-span-demo">
+      <div class="grid-item span-col-2">grid-column: 1/3（跨2列）</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item">4</div>
+      <div class="grid-item span-col-3">grid-column: 1/4（跨3列）</div>
+      <div class="grid-item">6</div>
+      <div class="grid-item span-col-full">grid-column: 1/-1（占满整行）</div>
+    </div>
+    <div class="note">
+      <code>grid-column: start / end</code> 指定项目从哪条列线到哪条列线。
+      <code>1 / -1</code> 表示从第一条线到最后一条线，即占满整行。
+    </div>
+  </div>
+
+  <!-- ====== 8. 跨行定位 ====== -->
+  <h2>8. 网格线定位 — 跨行（grid-row）</h2>
+  <div class="demo-box">
+    <p class="label">grid-template-columns: repeat(4, 1fr), rows: repeat(3, 80px)</p>
+    <div class="grid-container grid-rowspan-demo">
+      <div class="grid-item span-row-2">grid-row: 1/3<br>（跨2行）</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item span-row-3">grid-row: 1/4<br>（跨3行）</div>
+      <div class="grid-item">5</div>
+      <div class="grid-item">6</div>
+      <div class="grid-item">7</div>
+      <div class="grid-item">8</div>
+    </div>
+    <div class="note">
+      <code>grid-row: 1 / 3</code> 表示从第1条行线到第3条行线（跨2行）。
+      也可以使用 <code>span</code> 关键字：<code>grid-row: span 2</code>。
+    </div>
+  </div>
+
+  <!-- ====== 9. 同时跨行跨列 ====== -->
+  <h2>9. 跨行跨列组合（grid-area）</h2>
+  <div class="demo-box">
+    <p class="label">grid-template-columns: repeat(4, 1fr), rows: repeat(4, 70px)</p>
+    <p class="desc">同时指定 grid-column 和 grid-row，或使用 grid-area 简写。</p>
+    <div class="grid-container grid-area-demo">
+      <div class="grid-item area-big">大区块<br>2列x2行</div>
+      <div class="grid-item">3</div>
+      <div class="grid-item area-sidebar">侧边栏<br>1列x4行</div>
+      <div class="grid-item">5</div>
+      <div class="grid-item">6</div>
+      <div class="grid-item">7</div>
+      <div class="grid-item area-banner">底部横幅（3列x1行）</div>
+    </div>
+    <div class="note">
+      <code>grid-area: row-start / col-start / row-end / col-end</code> 是四条线的简写。
+      例如 <code>grid-area: 1 / 1 / 3 / 3</code> 表示从第1行线到第3行线、第1列线到第3列线。
+    </div>
+  </div>
+
+  <!-- ====== 10. grid-template-areas 命名区域 ====== -->
+  <h2>10. grid-template-areas（命名区域布局）</h2>
+  <div class="demo-box">
+    <p class="label">用名称定义布局 — 最直观的 Grid 写法</p>
+    <p class="desc">
+      用字符串"画"出布局结构，每个项目通过 <code>grid-area: 名称</code> 放入指定区域。
+    </p>
+    <pre style="background:#f0f0f0; padding:12px; border-radius:4px; font-size:13px; margin:10px 0; overflow-x:auto; font-family:Consolas,monospace;">grid-template-areas:
+  "header  header  header"
+  "sidebar main    main"
+  "sidebar content content"
+  "footer  footer  footer";</pre>
+    <div class="grid-container grid-named-areas">
+      <div class="grid-item area-header">Header</div>
+      <div class="grid-item area-sidebar">Sidebar</div>
+      <div class="grid-item area-main">Main</div>
+      <div class="grid-item area-content">Content</div>
+      <div class="grid-item area-footer">Footer</div>
+    </div>
+    <div class="note">
+      命名区域的优势：代码可读性极高，像"画布"一样直观描述页面布局。
+      修改布局只需调整字符串，不需要更改 HTML 结构。
+    </div>
+  </div>
+
+  <!-- ====== 11. justify-items ====== -->
+  <h2>11. justify-items（项目水平对齐）</h2>
+
+  <h3 class="sub-heading">justify-items: start</h3>
+  <div class="demo-box">
+    <p class="label">justify-items: start — 项目靠左</p>
+    <div class="grid-container grid-justify-items grid-ji-start">
+      <div class="grid-item">靠左</div>
+      <div class="grid-item">靠左</div>
+      <div class="grid-item">靠左</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">justify-items: center</h3>
+  <div class="demo-box">
+    <p class="label">justify-items: center — 项目水平居中</p>
+    <div class="grid-container grid-justify-items grid-ji-center">
+      <div class="grid-item">居中</div>
+      <div class="grid-item">居中</div>
+      <div class="grid-item">居中</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">justify-items: end</h3>
+  <div class="demo-box">
+    <p class="label">justify-items: end — 项目靠右</p>
+    <div class="grid-container grid-justify-items grid-ji-end">
+      <div class="grid-item">靠右</div>
+      <div class="grid-item">靠右</div>
+      <div class="grid-item">靠右</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">justify-items: stretch（默认值）</h3>
+  <div class="demo-box">
+    <p class="label">justify-items: stretch — 拉伸填满单元格</p>
+    <div class="grid-container grid-justify-items grid-ji-stretch">
+      <div class="grid-item">拉伸</div>
+      <div class="grid-item">拉伸</div>
+      <div class="grid-item">拉伸</div>
+    </div>
+  </div>
+
+  <!-- ====== 12. align-items ====== -->
+  <h2>12. align-items（项目垂直对齐）</h2>
+
+  <h3 class="sub-heading">align-items: start / center / end / stretch</h3>
+  <div class="demo-box">
+    <p class="label">align-items: start</p>
+    <div class="grid-container grid-align-items grid-ai-start">
+      <div class="grid-item">顶部</div>
+      <div class="grid-item">顶部</div>
+      <div class="grid-item">顶部</div>
+    </div>
+
+    <p class="label" style="margin-top:15px;">align-items: center</p>
+    <div class="grid-container grid-align-items grid-ai-center">
+      <div class="grid-item">居中</div>
+      <div class="grid-item">居中</div>
+      <div class="grid-item">居中</div>
+    </div>
+
+    <p class="label" style="margin-top:15px;">align-items: end</p>
+    <div class="grid-container grid-align-items grid-ai-end">
+      <div class="grid-item">底部</div>
+      <div class="grid-item">底部</div>
+      <div class="grid-item">底部</div>
+    </div>
+
+    <p class="label" style="margin-top:15px;">align-items: stretch（默认）</p>
+    <div class="grid-container grid-align-items grid-ai-stretch">
+      <div class="grid-item">拉伸</div>
+      <div class="grid-item">拉伸</div>
+      <div class="grid-item">拉伸</div>
+    </div>
+  </div>
+
+  <!-- ====== 13. place-items ====== -->
+  <h2>13. place-items（水平+垂直同时居中）</h2>
+  <div class="demo-box">
+    <p class="label">place-items: center — 等同于 justify-items: center + align-items: center</p>
+    <div class="grid-container grid-place-items grid-pi-center">
+      <div class="grid-item">居中</div>
+      <div class="grid-item">居中</div>
+      <div class="grid-item">居中</div>
+    </div>
+    <div class="note">
+      <code>place-items</code> 是 <code>align-items</code> 和 <code>justify-items</code> 的简写。
+      单个值同时设置两个方向；两个值分别设置垂直和水平。
+    </div>
+  </div>
+
+  <!-- ====== 14. justify-content ====== -->
+  <h2>14. justify-content（网格整体水平对齐）</h2>
+  <div class="demo-box">
+    <p class="desc">当网格总宽度 < 容器宽度时，justify-content 控制整个网格在容器中的水平位置。</p>
+
+    <p class="label">justify-content: start</p>
+    <div class="grid-container grid-justify-content grid-jc-start">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+    </div>
+
+    <p class="label" style="margin-top:10px;">justify-content: center</p>
+    <div class="grid-container grid-justify-content grid-jc-center">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+    </div>
+
+    <p class="label" style="margin-top:10px;">justify-content: end</p>
+    <div class="grid-container grid-justify-content grid-jc-end">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+    </div>
+
+    <p class="label" style="margin-top:10px;">justify-content: space-between</p>
+    <div class="grid-container grid-justify-content grid-jc-between">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+    </div>
+
+    <p class="label" style="margin-top:10px;">justify-content: space-around</p>
+    <div class="grid-container grid-justify-content grid-jc-around">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+    </div>
+
+    <p class="label" style="margin-top:10px;">justify-content: space-evenly</p>
+    <div class="grid-container grid-justify-content grid-jc-evenly">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+    </div>
+  </div>
+
+  <!-- ====== 15. align-content ====== -->
+  <h2>15. align-content（网格整体垂直对齐）</h2>
+  <div class="demo-box">
+    <p class="desc">当网格总高度 < 容器高度时，align-content 控制整个网格在容器中的垂直位置。</p>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+      <div>
+        <p class="label">start</p>
+        <div class="grid-container grid-align-content grid-ac-start">
+          <div class="grid-item">1</div>
+          <div class="grid-item">2</div>
+          <div class="grid-item">3</div>
+          <div class="grid-item">4</div>
+          <div class="grid-item">5</div>
+          <div class="grid-item">6</div>
+        </div>
+      </div>
+      <div>
+        <p class="label">center</p>
+        <div class="grid-container grid-align-content grid-ac-center">
+          <div class="grid-item">1</div>
+          <div class="grid-item">2</div>
+          <div class="grid-item">3</div>
+          <div class="grid-item">4</div>
+          <div class="grid-item">5</div>
+          <div class="grid-item">6</div>
+        </div>
+      </div>
+      <div>
+        <p class="label">end</p>
+        <div class="grid-container grid-align-content grid-ac-end">
+          <div class="grid-item">1</div>
+          <div class="grid-item">2</div>
+          <div class="grid-item">3</div>
+          <div class="grid-item">4</div>
+          <div class="grid-item">5</div>
+          <div class="grid-item">6</div>
+        </div>
+      </div>
+      <div>
+        <p class="label">space-between</p>
+        <div class="grid-container grid-align-content grid-ac-between">
+          <div class="grid-item">1</div>
+          <div class="grid-item">2</div>
+          <div class="grid-item">3</div>
+          <div class="grid-item">4</div>
+          <div class="grid-item">5</div>
+          <div class="grid-item">6</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 16. auto-fill vs auto-fit ====== -->
+  <h2>16. auto-fill vs auto-fit（响应式网格）</h2>
+
+  <h3 class="sub-heading">16.1 auto-fill — 尽可能多列，保留空轨道</h3>
+  <div class="demo-box">
+    <p class="label">grid-template-columns: repeat(auto-fill, minmax(120px, 1fr))</p>
+    <p class="desc">自动填充尽可能多的列。项目少时，多余空间保留为空白列。</p>
+    <div class="grid-container grid-auto-fill">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">16.2 auto-fit — 尽可能多列，折叠空轨道</h3>
+  <div class="demo-box">
+    <p class="label">grid-template-columns: repeat(auto-fit, minmax(120px, 1fr))</p>
+    <p class="desc">自动填充尽可能多的列。项目少时，空轨道被折叠，现有列自动扩展。</p>
+    <div class="grid-container grid-auto-fit">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+      <div class="grid-item">3</div>
+    </div>
+  </div>
+
+  <h3 class="sub-heading">16.3 对比（相同项目数量，观察差异）</h3>
+  <div class="demo-box">
+    <p class="label">auto-fill（上）vs auto-fit（下）— 缩放浏览器窗口观察</p>
+    <p class="desc" style="margin-bottom: 5px;"><strong>auto-fill：</strong></p>
+    <div class="grid-container grid-compare-fill">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+    </div>
+    <p class="desc" style="margin: 10px 0 5px;"><strong>auto-fit：</strong></p>
+    <div class="grid-container grid-compare-fit">
+      <div class="grid-item">1</div>
+      <div class="grid-item">2</div>
+    </div>
+    <div class="note">
+      关键区别：当项目数量较少时，<code>auto-fill</code> 保留空列（不可见但占空间），
+      <code>auto-fit</code> 折叠空列让现有项目自动扩展。大多数情况下 <code>auto-fit</code> 更实用。
+    </div>
+  </div>
+
+  <!-- ====== 17. 实用案例：经典页面布局 ====== -->
+  <h2>17. 实用案例：经典页面布局</h2>
+  <div class="demo-box">
+    <p class="label">grid-template-areas 实现左侧导航+头部+内容+底部</p>
+    <div class="grid-container page-layout">
+      <div class="page-nav">
+        <div class="nav-title">导航菜单</div>
+        <div class="nav-item active">首页</div>
+        <div class="nav-item">用户管理</div>
+        <div class="nav-item">数据统计</div>
+        <div class="nav-item">系统设置</div>
+        <div class="nav-item">帮助中心</div>
+      </div>
+      <div class="page-header">Grid 后台管理系统</div>
+      <div class="page-main">
+        <p><strong>主内容区域</strong></p>
+        <p>这是使用 CSS Grid 的 grid-template-areas 实现的经典后台管理布局。</p>
+        <p>左侧导航栏固定宽度（180px），头部和底部横跨右侧，主内容区域自适应。</p>
+        <p>这种布局在实际项目中非常常见，用 Grid 实现代码简洁、结构清晰。</p>
+      </div>
+      <div class="page-footer">&copy; 2024 Grid Layout Demo</div>
+    </div>
+    <div class="note">
+      只需定义 grid-template-areas 字符串，就能"画"出整个页面结构。修改布局时只需调整字符串即可。
+    </div>
+  </div>
+
+  <!-- ====== 18. 实用案例：图片画廊 ====== -->
+  <h2>18. 实用案例：响应式图片画廊</h2>
+  <div class="demo-box">
+    <p class="label">repeat(auto-fit, minmax(140px, 1fr)) — 缩放窗口查看自适应效果</p>
+    <div class="grid-container gallery-grid">
+      <div class="gallery-item featured">精选图片 1</div>
+      <div class="gallery-item">图片 2</div>
+      <div class="gallery-item">图片 3</div>
+      <div class="gallery-item">图片 4</div>
+      <div class="gallery-item">图片 5</div>
+      <div class="gallery-item featured">精选图片 6</div>
+      <div class="gallery-item">图片 7</div>
+      <div class="gallery-item">图片 8</div>
+      <div class="gallery-item">图片 9</div>
+      <div class="gallery-item">图片 10</div>
+    </div>
+    <div class="note">
+      使用 <code>auto-fit + minmax()</code> 无需媒体查询即可实现响应式。
+      精选图片使用 <code>grid-column: span 2</code> 跨两列展示。
+    </div>
+  </div>
+
+  <!-- ====== 19. 实用案例：仪表盘 ====== -->
+  <h2>19. 实用案例：仪表盘（Dashboard）</h2>
+  <div class="demo-box">
+    <p class="label">4列网格 + span 跨列跨行 — 仪表盘卡片布局</p>
+    <div class="grid-container dashboard-grid" style="background-color: #ecf0f1;">
+      <!-- 大卡片：跨2列2行 -->
+      <div class="dashboard-widget widget-large">
+        <div class="widget-title">总收入</div>
+        <div class="widget-value">¥128,450</div>
+        <div class="widget-change">较上月 +12.5%</div>
+      </div>
+      <!-- 普通卡片 -->
+      <div class="dashboard-widget">
+        <div class="widget-title">今日访客</div>
+        <div class="widget-value">3,842</div>
+        <div class="widget-change up">+8.2%</div>
+      </div>
+      <div class="dashboard-widget">
+        <div class="widget-title">转化率</div>
+        <div class="widget-value">5.6%</div>
+        <div class="widget-change down">-1.2%</div>
+      </div>
+      <!-- 宽卡片：跨2列 -->
+      <div class="dashboard-widget widget-wide">
+        <div class="widget-title">周销售趋势</div>
+        <div class="widget-chart">
+          <div class="chart-bar" style="height: 30px;"></div>
+          <div class="chart-bar" style="height: 50px;"></div>
+          <div class="chart-bar" style="height: 40px;"></div>
+          <div class="chart-bar" style="height: 65px;"></div>
+          <div class="chart-bar" style="height: 55px;"></div>
+          <div class="chart-bar" style="height: 70px;"></div>
+          <div class="chart-bar" style="height: 60px;"></div>
+        </div>
+      </div>
+      <div class="dashboard-widget">
+        <div class="widget-title">新增用户</div>
+        <div class="widget-value">256</div>
+        <div class="widget-change up">+15.3%</div>
+      </div>
+      <div class="dashboard-widget">
+        <div class="widget-title">退款订单</div>
+        <div class="widget-value">18</div>
+        <div class="widget-change down">-3.1%</div>
+      </div>
+    </div>
+    <div class="note">
+      仪表盘布局的核心：4列基础网格 + <code>grid-column: span 2</code>（宽卡片）
+      + <code>grid-row: span 2</code>（大卡片）。Grid 让这种复杂布局变得简单直观。
+    </div>
+  </div>
+
+  <!-- ====== 20. 属性速查表 ====== -->
+  <h2>20. Grid 属性速查总结</h2>
+  <div class="demo-box">
+    <h3 style="margin-top:0;">容器属性（设置在 Grid Container 上）</h3>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>属性</th>
+          <th>说明</th>
+          <th>常用值</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>display</code></td>
+          <td>定义网格容器</td>
+          <td><code>grid</code> / <code>inline-grid</code></td>
+        </tr>
+        <tr>
+          <td><code>grid-template-columns</code></td>
+          <td>定义列结构</td>
+          <td><code>1fr 1fr 1fr</code> / <code>repeat(3, 1fr)</code></td>
+        </tr>
+        <tr>
+          <td><code>grid-template-rows</code></td>
+          <td>定义行结构</td>
+          <td><code>100px auto 100px</code></td>
+        </tr>
+        <tr>
+          <td><code>grid-template-areas</code></td>
+          <td>命名区域布局</td>
+          <td><code>"header header" "sidebar main"</code></td>
+        </tr>
+        <tr>
+          <td><code>gap</code></td>
+          <td>行列间距</td>
+          <td><code>20px</code> / <code>20px 10px</code></td>
+        </tr>
+        <tr>
+          <td><code>justify-items</code></td>
+          <td>所有项目水平对齐</td>
+          <td><code>start/center/end/stretch</code></td>
+        </tr>
+        <tr>
+          <td><code>align-items</code></td>
+          <td>所有项目垂直对齐</td>
+          <td><code>start/center/end/stretch</code></td>
+        </tr>
+        <tr>
+          <td><code>justify-content</code></td>
+          <td>网格整体水平对齐</td>
+          <td><code>start/center/space-between</code></td>
+        </tr>
+        <tr>
+          <td><code>align-content</code></td>
+          <td>网格整体垂直对齐</td>
+          <td><code>start/center/space-between</code></td>
+        </tr>
+        <tr>
+          <td><code>grid-auto-rows</code></td>
+          <td>隐式行高</td>
+          <td><code>100px</code> / <code>minmax(100px, auto)</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>项目属性（设置在 Grid Item 上）</h3>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>属性</th>
+          <th>说明</th>
+          <th>常用值</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>grid-column</code></td>
+          <td>列位置（起始线/结束线）</td>
+          <td><code>1 / 3</code> / <code>span 2</code></td>
+        </tr>
+        <tr>
+          <td><code>grid-row</code></td>
+          <td>行位置（起始线/结束线）</td>
+          <td><code>1 / 3</code> / <code>span 2</code></td>
+        </tr>
+        <tr>
+          <td><code>grid-area</code></td>
+          <td>区域名或四线简写</td>
+          <td><code>header</code> / <code>1/1/3/4</code></td>
+        </tr>
+        <tr>
+          <td><code>justify-self</code></td>
+          <td>单个项目水平对齐</td>
+          <td><code>start/center/end/stretch</code></td>
+        </tr>
+        <tr>
+          <td><code>align-self</code></td>
+          <td>单个项目垂直对齐</td>
+          <td><code>start/center/end/stretch</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

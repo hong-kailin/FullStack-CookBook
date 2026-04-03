@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 03: 盒模型 Box Model</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Chapter 03: 盒模型 Box Model</h1>
+
+  <!-- ====== 1. 盒模型可视化 ====== -->
+  <h2>1. 盒模型结构可视化</h2>
+  <div class="demo-box">
+    <div class="box-model-visual">
+      <div class="box-border-area">
+        <div class="box-padding-area">
+          <div class="box-content-area">
+            Content 内容区
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      提示：按 F12 打开浏览器开发者工具，选中任意元素，在右侧可以看到盒模型的可视化图表。
+    </div>
+  </div>
+
+  <!-- ====== 2. Padding 内边距 ====== -->
+  <h2>2. Padding（内边距）</h2>
+  <div class="demo-box">
+    <p class="label">padding: 10px</p>
+    <div class="padding-demo-1">内边距 10px - 内容离边框近</div>
+
+    <p class="label">padding: 30px</p>
+    <div class="padding-demo-2">内边距 30px - 内容离边框远</div>
+
+    <p class="label">padding: 10px 40px</p>
+    <div class="padding-demo-3">上下 10px, 左右 40px</div>
+  </div>
+
+  <!-- ====== 3. Margin 外边距 ====== -->
+  <h2>3. Margin（外边距）</h2>
+  <div class="demo-box">
+    <p class="label">margin: 20px（橙色为父容器，蓝色为子元素）</p>
+    <div class="margin-container">
+      <div class="margin-demo">我有 20px 的外边距，与父容器保持距离</div>
+    </div>
+  </div>
+
+  <!-- Margin 折叠 -->
+  <h2>3.1 Margin 折叠现象</h2>
+  <div class="demo-box">
+    <div class="collapse-box-1">
+      <p class="label">margin-bottom: 30px</p>
+      我的下外边距是 30px
+    </div>
+    <div class="collapse-box-2">
+      <p class="label">margin-top: 20px</p>
+      我的上外边距是 20px
+    </div>
+    <div class="note">
+      注意：两个盒子之间的实际间距是 30px（取较大值），而不是 50px。这就是 margin 折叠！
+    </div>
+  </div>
+
+  <!-- Margin auto 居中 -->
+  <h2>3.2 margin: auto 水平居中</h2>
+  <div class="demo-box">
+    <div class="center-box">
+      <p class="label">margin: 20px auto</p>
+      我被水平居中了！<br>
+      （需要设置固定 width）
+    </div>
+  </div>
+
+  <!-- ====== 4. box-sizing ====== -->
+  <h2>4. box-sizing 对比</h2>
+  <div class="demo-box">
+    <div class="sizing-container">
+      <div>
+        <p class="label">content-box（默认）</p>
+        <div class="content-box-demo">
+          width: 200px<br>
+          +padding: 20px*2<br>
+          +border: 5px*2<br>
+          = 实际 250px
+        </div>
+      </div>
+      <div>
+        <p class="label">border-box（推荐）</p>
+        <div class="border-box-demo">
+          width: 200px<br>
+          (已包含 padding 和 border)<br>
+          = 实际 200px
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      最佳实践：在 CSS 顶部添加 * { box-sizing: border-box; }，这样 width 就是元素的真实宽度。
+    </div>
+  </div>
+
+  <!-- ====== 5. Display 类型 ====== -->
+  <h2>5. Display 属性</h2>
+  <div class="demo-box">
+    <p class="label">inline（行内元素）- 不能设置宽高</p>
+    <div class="display-demo">
+      <span class="display-inline">inline-1</span>
+      <span class="display-inline">inline-2</span>
+      <span class="display-inline">inline-3</span>
+    </div>
+
+    <p class="label" style="margin-top: 20px;">block（块级元素）- 独占一行</p>
+    <div class="display-demo">
+      <span class="display-block">block-1</span>
+      <span class="display-block">block-2</span>
+    </div>
+
+    <p class="label" style="margin-top: 20px;">inline-block（行内块）- 可设宽高 + 不独占一行</p>
+    <div class="display-demo">
+      <span class="display-inline-block">inline-block-1</span>
+      <span class="display-inline-block">inline-block-2</span>
+      <span class="display-inline-block">inline-block-3</span>
+    </div>
+  </div>
+
+  <!-- ====== 6. 宽度百分比 ====== -->
+  <h2>6. 宽度百分比</h2>
+  <div class="demo-box">
+    <div class="parent-box">
+      <p class="label">父容器 max-width: 500px</p>
+      <div class="child-50">width: 50%（父容器的一半）</div>
+      <div class="child-100">width: 100%（父容器的全部）</div>
+    </div>
+  </div>
+
+  <!-- ====== 7. 边框样式 ====== -->
+  <h2>7. 边框样式</h2>
+  <div class="demo-box">
+    <p class="label">border-style 对比</p>
+    <div class="border-styles">
+      <div class="border-solid">solid 实线</div>
+      <div class="border-dashed">dashed 虚线</div>
+      <div class="border-dotted">dotted 点线</div>
+      <div class="border-double">double 双线</div>
+      <div class="border-groove">groove 凹槽</div>
+      <div class="border-ridge">ridge 凸脊</div>
+    </div>
+  </div>
+
+  <!-- ====== 8. 圆角 ====== -->
+  <h2>8. 圆角 border-radius</h2>
+  <div class="demo-box">
+    <div class="border-radius-demo">
+      <div class="radius-small">8px</div>
+      <div class="radius-large">20px</div>
+      <div class="radius-circle">50%(圆)</div>
+      <div class="radius-pill">胶囊形</div>
+    </div>
+  </div>
+
+</body>
+</html>

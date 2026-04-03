@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 04: 背景与边框</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Chapter 04: 背景与边框（Backgrounds & Borders）</h1>
+
+  <!-- ====== 1. background-color ====== -->
+  <h2>1. background-color 背景颜色</h2>
+  <div class="demo-box">
+    <div class="examples-row">
+      <div class="example-item">
+        <div class="bg-color-hex">十六进制</div>
+        <p class="label">#3498db</p>
+      </div>
+      <div class="example-item">
+        <div class="bg-color-rgb">RGB</div>
+        <p class="label">rgb(231, 76, 60)</p>
+      </div>
+      <div class="example-item">
+        <div class="bg-color-rgba">RGBA 半透明</div>
+        <p class="label">rgba(46, 204, 113, 0.5)</p>
+      </div>
+      <div class="example-item">
+        <div class="bg-color-hsl">HSL</div>
+        <p class="label">hsl(271, 76%, 53%)</p>
+      </div>
+    </div>
+    <div class="note">背景颜色填充 content + padding 区域。RGBA 和 HSLA 可设置透明度。</div>
+  </div>
+
+  <!-- ====== 2. background-image ====== -->
+  <h2>2. background-image 背景图片</h2>
+  <div class="demo-box">
+    <div class="examples-row">
+      <div class="example-item">
+        <div class="bg-image-pattern">条纹图案</div>
+        <p class="label">repeating-linear-gradient</p>
+      </div>
+      <div class="example-item">
+        <div class="bg-image-checkerboard">棋盘格图案</div>
+        <p class="label">多渐变叠加模拟</p>
+      </div>
+    </div>
+    <div class="note">
+      background-image 可以使用 url("图片路径") 加载图片，也可以使用渐变函数直接创建图案。
+      这里用渐变代替了实际图片作为演示。
+    </div>
+  </div>
+
+  <!-- ====== 3. background-repeat ====== -->
+  <h2>3. background-repeat 背景重复</h2>
+  <div class="demo-box">
+    <div class="examples-row">
+      <div class="example-item">
+        <div class="repeat-base repeat-default">repeat</div>
+        <p class="label">repeat（默认）</p>
+      </div>
+      <div class="example-item">
+        <div class="repeat-base repeat-x">repeat-x</div>
+        <p class="label">repeat-x</p>
+      </div>
+      <div class="example-item">
+        <div class="repeat-base repeat-y">repeat-y</div>
+        <p class="label">repeat-y</p>
+      </div>
+      <div class="example-item">
+        <div class="repeat-base repeat-none">no-repeat</div>
+        <p class="label">no-repeat</p>
+      </div>
+      <div class="example-item">
+        <div class="repeat-base repeat-space">space</div>
+        <p class="label">space</p>
+      </div>
+      <div class="example-item">
+        <div class="repeat-base repeat-round">round</div>
+        <p class="label">round</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 4. background-position ====== -->
+  <h2>4. background-position 背景定位</h2>
+  <div class="demo-box">
+    <div class="examples-row">
+      <div class="example-item">
+        <div class="position-box pos-center">center</div>
+        <p class="label">center</p>
+      </div>
+      <div class="example-item">
+        <div class="position-box pos-top-left">top left</div>
+        <p class="label">top left</p>
+      </div>
+      <div class="example-item">
+        <div class="position-box pos-top-right">top right</div>
+        <p class="label">top right</p>
+      </div>
+      <div class="example-item">
+        <div class="position-box pos-bottom-center">bottom</div>
+        <p class="label">bottom center</p>
+      </div>
+      <div class="example-item">
+        <div class="position-box pos-pixel">30px 20px</div>
+        <p class="label">30px 20px</p>
+      </div>
+      <div class="example-item">
+        <div class="position-box pos-percent">75% 25%</div>
+        <p class="label">75% 25%</p>
+      </div>
+    </div>
+    <div class="note">紫色圆点的位置由 background-position 控制。可以用关键字、像素值或百分比。</div>
+  </div>
+
+  <!-- ====== 5. background-size ====== -->
+  <h2>5. background-size 背景大小</h2>
+  <div class="demo-box">
+    <div class="examples-row">
+      <div class="example-item">
+        <div class="size-box size-cover">cover</div>
+        <p class="label">cover（覆盖，可能裁切）</p>
+      </div>
+      <div class="example-item">
+        <div class="size-box size-contain">contain</div>
+        <p class="label">contain（完整显示）</p>
+      </div>
+      <div class="example-item">
+        <div class="size-box size-fixed">100px 60px</div>
+        <p class="label">100px 60px</p>
+      </div>
+      <div class="example-item">
+        <div class="size-box size-percent">50% 100%</div>
+        <p class="label">50% 100%</p>
+      </div>
+    </div>
+    <div class="note">
+      cover：图片填满整个容器，保持比例，可能被裁切。<br>
+      contain：图片完整显示在容器内，保持比例，可能有空白。
+    </div>
+  </div>
+
+  <!-- ====== 6. background-attachment ====== -->
+  <h2>6. background-attachment 背景固定</h2>
+  <div class="demo-box">
+    <p class="label">background-attachment: scroll（默认，背景随元素滚动）</p>
+    <div class="attachment-scroll">scroll - 随元素滚动</div>
+
+    <p class="label">background-attachment: fixed（背景固定在视口，产生视差效果）</p>
+    <div class="attachment-fixed">fixed - 固定在视口</div>
+
+    <div class="note">向下滚动页面，观察两个区域背景的不同行为。fixed 模式下背景不会跟随滚动。</div>
+  </div>
+
+  <!-- ====== 7. background 简写 ====== -->
+  <h2>7. background 简写属性</h2>
+  <div class="demo-box">
+    <p class="label">background: #2c3e50 repeating-linear-gradient(...) repeat center / cover</p>
+    <div class="shorthand-demo">简写属性将多个背景设置合并为一行</div>
+    <div class="note">
+      简写语法：background: [color] [image] [repeat] [position] / [size] [attachment];<br>
+      注意：position 和 size 之间用 / 分隔。
+    </div>
+  </div>
+
+  <!-- ====== 8. 线性渐变 ====== -->
+  <h2>8. 线性渐变 linear-gradient</h2>
+  <div class="demo-box">
+    <div class="examples-row">
+      <div class="example-item">
+        <div class="gradient-box grad-top-bottom">从上到下</div>
+        <p class="label">linear-gradient(#3498db, #2ecc71)</p>
+      </div>
+      <div class="example-item">
+        <div class="gradient-box grad-left-right">从左到右</div>
+        <p class="label">to right</p>
+      </div>
+      <div class="example-item">
+        <div class="gradient-box grad-diagonal">对角线</div>
+        <p class="label">to bottom right</p>
+      </div>
+      <div class="example-item">
+        <div class="gradient-box grad-angle">135度角</div>
+        <p class="label">135deg</p>
+      </div>
+    </div>
+
+    <div class="examples-row" style="margin-top: 15px;">
+      <div class="example-item">
+        <div class="gradient-box grad-multi" style="width: 250px;">多色渐变</div>
+        <p class="label">5色 + 色标百分比</p>
+      </div>
+      <div class="example-item">
+        <div class="gradient-box grad-rainbow" style="width: 250px;">彩虹渐变</div>
+        <p class="label">6色彩虹</p>
+      </div>
+    </div>
+
+    <div class="examples-row" style="margin-top: 15px;">
+      <div class="example-item">
+        <div class="gradient-box grad-hard" style="width: 250px;">硬边色块</div>
+        <p class="label">色标相同位置 = 无渐变</p>
+      </div>
+      <div class="example-item">
+        <div class="gradient-box grad-repeating" style="width: 250px;">重复渐变</div>
+        <p class="label">repeating-linear-gradient</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 9. 径向渐变 ====== -->
+  <h2>9. 径向渐变 radial-gradient</h2>
+  <div class="demo-box">
+    <div class="examples-row">
+      <div class="example-item">
+        <div class="gradient-box radial-default">默认椭圆</div>
+        <p class="label">radial-gradient</p>
+      </div>
+      <div class="example-item">
+        <div class="gradient-box radial-circle">圆形</div>
+        <p class="label">circle</p>
+      </div>
+      <div class="example-item">
+        <div class="gradient-box radial-offset">偏心圆</div>
+        <p class="label">circle at 20% 30%</p>
+      </div>
+    </div>
+
+    <div class="examples-row" style="margin-top: 15px;">
+      <div class="example-item">
+        <div class="gradient-box radial-multi">多色同心圆</div>
+        <p class="label">4色 + 色标</p>
+      </div>
+      <div class="example-item">
+        <div class="gradient-box radial-spotlight">光源效果</div>
+        <p class="label">渐变叠加模拟高光</p>
+      </div>
+      <div class="example-item">
+        <div class="gradient-box radial-repeating">重复径向</div>
+        <p class="label">repeating-radial-gradient</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 10. 多重背景 ====== -->
+  <h2>10. 多重背景</h2>
+  <div class="demo-box">
+    <p class="label">三个径向渐变叠加（彩色光斑效果）</p>
+    <div class="multi-bg-1">多个 radial-gradient 叠加</div>
+
+    <p class="label" style="margin-top: 15px;">网格线 + 渐变底色</p>
+    <div class="multi-bg-2">线性渐变网格 + 底层渐变</div>
+
+    <p class="label" style="margin-top: 15px;">三方向线性渐变叠加（RGB 混色效果）</p>
+    <div class="multi-bg-3">三个方向的半透明渐变混合</div>
+
+    <div class="note">
+      多重背景用逗号分隔，第一个在最上层，最后一个在最下层。<br>
+      背景颜色只能出现在最后一层（最底层）。
+    </div>
+  </div>
+
+  <!-- ====== 11. box-shadow ====== -->
+  <h2>11. box-shadow 盒阴影</h2>
+  <div class="demo-box">
+    <div class="examples-row">
+      <div class="example-item">
+        <div class="shadow-box shadow-basic">基本阴影</div>
+        <p class="label">5px 5px 10px</p>
+      </div>
+      <div class="example-item">
+        <div class="shadow-box shadow-soft">柔和阴影</div>
+        <p class="label">0 10px 30px</p>
+      </div>
+      <div class="example-item">
+        <div class="shadow-box shadow-color">彩色阴影</div>
+        <p class="label">rgba(52,152,219,0.5)</p>
+      </div>
+      <div class="example-item">
+        <div class="shadow-box shadow-inset">内阴影</div>
+        <p class="label">inset</p>
+      </div>
+    </div>
+
+    <div class="examples-row" style="margin-top: 20px;">
+      <div class="example-item">
+        <div class="shadow-box shadow-multi">多重阴影</div>
+        <p class="label">3层阴影叠加</p>
+      </div>
+      <div class="example-item">
+        <div class="shadow-box shadow-spread">阴影扩展</div>
+        <p class="label">spread 双色边框</p>
+      </div>
+      <div class="example-item">
+        <div class="shadow-box shadow-hover">悬浮效果</div>
+        <p class="label">hover 试试！</p>
+      </div>
+      <div class="example-item">
+        <div class="shadow-box shadow-glow">发光效果</div>
+        <p class="label">绿色发光</p>
+      </div>
+    </div>
+
+    <div class="note">
+      语法：box-shadow: [inset] h-offset v-offset blur spread color;<br>
+      可以用逗号分隔设置多重阴影。鼠标悬浮到"悬浮效果"卡片上试试！
+    </div>
+  </div>
+
+  <!-- ====== 12. 高级 border-radius ====== -->
+  <h2>12. 高级 border-radius（椭圆圆角与创意形状）</h2>
+  <div class="demo-box">
+    <div class="examples-row">
+      <div class="example-item">
+        <div class="radius-box radius-ellipse">椭圆圆角<br>50px / 20px</div>
+      </div>
+      <div class="example-item">
+        <div class="radius-box radius-egg">蛋形</div>
+      </div>
+      <div class="example-item">
+        <div class="radius-box radius-leaf">叶子形<br>0 50% 0 50%</div>
+      </div>
+      <div class="example-item">
+        <div class="radius-box radius-semicircle">半圆</div>
+      </div>
+    </div>
+
+    <div class="examples-row" style="margin-top: 15px;">
+      <div class="example-item">
+        <div class="radius-box radius-quarter">四分之一圆</div>
+      </div>
+      <div class="example-item">
+        <div class="radius-box radius-capsule">胶囊形 border-radius: 30px</div>
+      </div>
+      <div class="example-item">
+        <div class="radius-box radius-drop"><span>水滴形</span></div>
+      </div>
+      <div class="example-item">
+        <div class="radius-box radius-chat">对话气泡</div>
+      </div>
+    </div>
+
+    <div class="note">
+      border-radius 的完整语法：border-radius: 左上 右上 右下 左下 / 左上 右上 右下 左下;<br>
+      斜杠前为水平半径，斜杠后为垂直半径，不同值组合可创造各种有趣形状。
+    </div>
+  </div>
+
+  <!-- ====== 13. outline vs border ====== -->
+  <h2>13. outline vs border 对比</h2>
+  <div class="demo-box">
+    <div class="outline-compare">
+      <div class="compare-item">
+        <div class="border-demo-box">border</div>
+        <p class="label">border: 3px solid #3498db</p>
+        <p style="font-size: 12px; color: #888; margin-top: 4px;">占据空间，影响布局</p>
+      </div>
+      <div class="compare-item">
+        <div class="outline-demo-box">outline</div>
+        <p class="label">outline: 3px solid #e74c3c</p>
+        <p style="font-size: 12px; color: #888; margin-top: 4px;">不占空间，不影响布局</p>
+      </div>
+      <div class="compare-item">
+        <div class="outline-offset-box">outline-offset</div>
+        <p class="label">outline-offset: 8px</p>
+        <p style="font-size: 12px; color: #888; margin-top: 4px;">轮廓可以设置偏移</p>
+      </div>
+      <div class="compare-item">
+        <div class="outline-both-box">border + outline</div>
+        <p class="label">两者可以同时使用</p>
+        <p style="font-size: 12px; color: #888; margin-top: 4px;">紫色边框 + 红色轮廓</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <p class="label">聚焦样式的最佳实践（点击输入框试试）</p>
+      <input class="focus-demo-input" type="text" placeholder="点击这里查看聚焦效果...">
+    </div>
+
+    <div class="note">
+      outline 常用于 :focus 聚焦状态。不建议直接用 outline: none 移除聚焦轮廓，<br>
+      应该用 box-shadow 或自定义 border 提供替代的聚焦样式，以确保无障碍访问（Accessibility）。
+    </div>
+  </div>
+
+</body>
+</html>

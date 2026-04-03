@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 08: 过渡与动画</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Chapter 08: 过渡与动画</h1>
+
+  <!-- ====== 1. Transition 基础过渡 ====== -->
+  <h2>1. Transition 基础过渡</h2>
+  <div class="demo-box">
+    <p class="desc">
+      CSS 过渡（Transition）让属性的变化<strong>平滑过渡</strong>而非瞬间跳变。
+      将鼠标悬停到下方方块上观察不同过渡效果：
+    </p>
+    <div class="demo-row">
+      <div class="demo-item">
+        <div class="trans-color">颜色</div>
+        <span class="item-label">background-color</span>
+      </div>
+      <div class="demo-item">
+        <div class="trans-size">尺寸</div>
+        <span class="item-label">width + height</span>
+      </div>
+      <div class="demo-item">
+        <div class="trans-shadow">阴影</div>
+        <span class="item-label">box-shadow</span>
+      </div>
+      <div class="demo-item">
+        <div class="trans-radius">圆角</div>
+        <span class="item-label">border-radius</span>
+      </div>
+      <div class="demo-item">
+        <div class="trans-opacity">透明度</div>
+        <span class="item-label">opacity</span>
+      </div>
+      <div class="demo-item">
+        <div class="trans-transform">上浮</div>
+        <span class="item-label">transform + shadow</span>
+      </div>
+    </div>
+    <div class="note">
+      <code>transition: 属性 时长 时间函数 延迟;</code> 例如：
+      <code>transition: background-color 0.4s ease;</code>
+    </div>
+  </div>
+
+  <!-- ====== 2. 时间函数对比 ====== -->
+  <h2>2. timing-function 时间函数对比</h2>
+  <div class="demo-box">
+    <p class="desc">
+      时间函数决定过渡的<strong>速度变化曲线</strong>。
+      将鼠标悬停到任一轨道上，所有小球同时出发，观察它们到达终点的节奏差异：
+    </p>
+
+    <div class="timing-track timing-ease">
+      <span class="timing-label">ease（默认）</span>
+      <div class="timing-ball">ease</div>
+    </div>
+
+    <div class="timing-track timing-linear">
+      <span class="timing-label" style="position:absolute;left:10px;top:14px;z-index:1;">linear</span>
+      <div class="timing-ball">lin</div>
+    </div>
+
+    <div class="timing-track timing-ease-in">
+      <span class="timing-label" style="position:absolute;left:10px;top:14px;z-index:1;">ease-in</span>
+      <div class="timing-ball">in</div>
+    </div>
+
+    <div class="timing-track timing-ease-out">
+      <span class="timing-label" style="position:absolute;left:10px;top:14px;z-index:1;">ease-out</span>
+      <div class="timing-ball">out</div>
+    </div>
+
+    <div class="timing-track timing-ease-in-out">
+      <span class="timing-label" style="position:absolute;left:10px;top:14px;z-index:1;">ease-in-out</span>
+      <div class="timing-ball">i-o</div>
+    </div>
+
+    <div class="timing-track timing-bounce">
+      <span class="timing-label" style="position:absolute;left:10px;top:14px;z-index:1;">cubic-bezier</span>
+      <div class="timing-ball">弹</div>
+    </div>
+
+    <div class="note">
+      <code>cubic-bezier(0.68, -0.55, 0.27, 1.55)</code> 可以创造"超出再回弹"的弹性效果。
+      可在 <strong>cubic-bezier.com</strong> 可视化调试自定义曲线。
+    </div>
+  </div>
+
+  <!-- ====== 3. Transform 2D 变换 ====== -->
+  <h2>3. Transform 2D 变换</h2>
+  <div class="demo-box">
+    <p class="desc">
+      Transform 对元素进行<strong>几何变换</strong>（位移、旋转、缩放、倾斜），不影响文档流。
+      悬停下方方块查看各种变换效果（虚线框 = 原始位置）：
+    </p>
+    <div class="demo-row-center">
+      <div class="demo-item">
+        <div class="transform-wrapper">
+          <div class="transform-ghost"></div>
+          <div class="transform-box tf-translate">位移<br>translate</div>
+        </div>
+        <span class="item-label">translate(30px, -20px)</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="transform-wrapper">
+          <div class="transform-ghost"></div>
+          <div class="transform-box tf-rotate">旋转<br>rotate</div>
+        </div>
+        <span class="item-label">rotate(45deg)</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="transform-wrapper">
+          <div class="transform-ghost"></div>
+          <div class="transform-box tf-scale">放大<br>scale</div>
+        </div>
+        <span class="item-label">scale(1.4)</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="transform-wrapper">
+          <div class="transform-ghost"></div>
+          <div class="transform-box tf-scale-down">缩小<br>scale</div>
+        </div>
+        <span class="item-label">scale(0.6)</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="transform-wrapper">
+          <div class="transform-ghost"></div>
+          <div class="transform-box tf-skew">倾斜<br>skew</div>
+        </div>
+        <span class="item-label">skewX(20deg)</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="transform-wrapper">
+          <div class="transform-ghost"></div>
+          <div class="transform-box tf-multi">多重<br>变换</div>
+        </div>
+        <span class="item-label">translate + rotate + scale</span>
+      </div>
+    </div>
+    <div class="note">
+      多重变换写在同一个 <code>transform</code> 属性中，用空格分隔。
+      <strong>顺序很重要</strong>：后续变换基于前一步变换后的坐标系。
+    </div>
+  </div>
+
+  <!-- ====== 4. transform-origin 变换原点 ====== -->
+  <h2>4. transform-origin 变换原点</h2>
+  <div class="demo-box">
+    <p class="desc">
+      默认变换原点在元素中心（50% 50%）。改变原点位置，旋转效果完全不同。
+      <strong>红色小圆点</strong>标记了原点位置，悬停查看效果：
+    </p>
+    <div class="demo-row-center">
+      <div class="demo-item">
+        <div class="origin-wrapper">
+          <div class="origin-dot origin-dot-center"></div>
+          <div class="origin-box origin-center">center<br>center</div>
+        </div>
+        <span class="item-label">center center（默认）</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="origin-wrapper">
+          <div class="origin-dot origin-dot-top-left"></div>
+          <div class="origin-box origin-top-left">top<br>left</div>
+        </div>
+        <span class="item-label">top left（左上角）</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="origin-wrapper">
+          <div class="origin-dot origin-dot-bottom-right"></div>
+          <div class="origin-box origin-bottom-right">bottom<br>right</div>
+        </div>
+        <span class="item-label">bottom right（右下角）</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="origin-wrapper">
+          <div class="origin-dot origin-dot-top-center"></div>
+          <div class="origin-box origin-top-center">top<br>center</div>
+        </div>
+        <span class="item-label">top center（顶部中央）</span>
+      </div>
+    </div>
+    <div class="note">
+      <code>transform-origin</code> 对所有变换都有效（旋转、缩放、倾斜等）。
+      常见用途：从左上角展开的菜单、以底部为轴的翻转效果。
+    </div>
+  </div>
+
+  <!-- ====== 5. 3D 变换 ====== -->
+  <h2>5. 3D Transform 变换</h2>
+  <div class="demo-box">
+    <p class="desc">
+      3D 变换需要设置 <code>perspective</code>（透视距离）。
+      数值越小透视效果越强烈。悬停查看 3D 旋转效果：
+    </p>
+    <div class="demo-row-center">
+      <div class="demo-item">
+        <div class="perspective-container">
+          <div class="tf3d-box tf3d-rotateX">绕 X 轴<br>rotateX</div>
+        </div>
+        <span class="item-label">rotateX(45deg)</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="perspective-container">
+          <div class="tf3d-box tf3d-rotateY">绕 Y 轴<br>rotateY</div>
+        </div>
+        <span class="item-label">rotateY(45deg)</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="perspective-container">
+          <div class="tf3d-box tf3d-rotateZ">绕 Z 轴<br>rotateZ</div>
+        </div>
+        <span class="item-label">rotateZ(45deg)</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="perspective-container">
+          <div class="tf3d-box tf3d-combo">X + Y<br>组合</div>
+        </div>
+        <span class="item-label">rotateX + rotateY</span>
+      </div>
+    </div>
+    <div class="note">
+      <code>rotateX</code> = 绕水平轴旋转（上下翻）；
+      <code>rotateY</code> = 绕垂直轴旋转（左右翻）；
+      <code>rotateZ</code> = 绕 Z 轴旋转（等同于 2D 的 rotate）。
+    </div>
+  </div>
+
+  <!-- ====== 6. @keyframes 基础动画 ====== -->
+  <h2>6. @keyframes 基础动画</h2>
+  <div class="demo-box">
+    <p class="desc">
+      <code>@keyframes</code> 定义动画的关键帧，配合 <code>animation</code> 属性使用。
+      以下动画全部<strong>自动播放</strong>，无需悬停：
+    </p>
+    <div class="demo-row-center">
+      <div class="demo-item">
+        <div class="anim-box anim-spin pause-on-hover">旋转</div>
+        <span class="item-label">spin（线性旋转）</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="anim-box anim-bounce pause-on-hover">弹跳</div>
+        <span class="item-label">bounce</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="anim-box anim-pulse pause-on-hover">脉冲</div>
+        <span class="item-label">pulse</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="anim-box anim-shake pause-on-hover">摇晃</div>
+        <span class="item-label">shake</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="anim-box anim-breathe pause-on-hover">呼吸</div>
+        <span class="item-label">breathe（颜色渐变）</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="anim-box anim-float pause-on-hover">浮动</div>
+        <span class="item-label">float</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="anim-box anim-slide-x pause-on-hover">滑动</div>
+        <span class="item-label">slideX</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="anim-box anim-spin-scale pause-on-hover">旋缩</div>
+        <span class="item-label">spinScale</span>
+      </div>
+    </div>
+    <div class="note">
+      悬停任意动画方块可<strong>暂停</strong>动画（<code>animation-play-state: paused</code>）。
+    </div>
+  </div>
+
+  <!-- ====== 7. animation-direction 播放方向 ====== -->
+  <h2>7. animation-direction 播放方向</h2>
+  <div class="demo-box">
+    <p class="desc">控制动画的播放方向。四种取值对比：</p>
+
+    <div class="demo-row">
+      <div class="demo-item">
+        <span class="item-label" style="margin-bottom:4px;"><code>normal</code>（正向播放）</span>
+        <div class="direction-track">
+          <div class="direction-ball dir-normal">N</div>
+        </div>
+      </div>
+      <div class="demo-item">
+        <span class="item-label" style="margin-bottom:4px;"><code>reverse</code>（反向播放）</span>
+        <div class="direction-track">
+          <div class="direction-ball dir-reverse">R</div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-row" style="margin-top: 10px;">
+      <div class="demo-item">
+        <span class="item-label" style="margin-bottom:4px;"><code>alternate</code>（来回播放）</span>
+        <div class="direction-track">
+          <div class="direction-ball dir-alternate">A</div>
+        </div>
+      </div>
+      <div class="demo-item">
+        <span class="item-label" style="margin-bottom:4px;"><code>alternate-reverse</code></span>
+        <div class="direction-track">
+          <div class="direction-ball dir-alt-reverse">AR</div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <code>alternate</code> 最常用——动画来回播放，看起来最自然流畅。
+    </div>
+  </div>
+
+  <!-- ====== 8. animation-fill-mode 填充模式 ====== -->
+  <h2>8. animation-fill-mode 填充模式</h2>
+  <div class="demo-box">
+    <p class="desc">
+      <code>fill-mode</code> 控制动画<strong>播放前（delay期间）和播放后</strong>元素的状态。
+      下方4个小球的动画都带有 <strong>1秒延迟</strong>，只播放<strong>1次</strong>。
+      刷新页面重新观察效果：
+    </p>
+
+    <table class="compare-table" style="margin-bottom:15px;">
+      <thead>
+        <tr>
+          <th>值</th>
+          <th>延迟期间（播放前）</th>
+          <th>播放后</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>none</code></td>
+          <td>使用元素原始样式（灰色）</td>
+          <td>回到元素原始样式（灰色）</td>
+        </tr>
+        <tr>
+          <td><code>forwards</code></td>
+          <td>使用元素原始样式（灰色）</td>
+          <td><strong>保持最后一帧</strong>（红色 + 右移）</td>
+        </tr>
+        <tr>
+          <td><code>backwards</code></td>
+          <td><strong>提前应用第一帧</strong>（蓝色）</td>
+          <td>回到元素原始样式（灰色）</td>
+        </tr>
+        <tr>
+          <td><code>both</code></td>
+          <td><strong>提前应用第一帧</strong>（蓝色）</td>
+          <td><strong>保持最后一帧</strong>（红色 + 右移）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="display: flex; gap: 15px; flex-direction: column;">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <span class="timing-label">none</span>
+        <div class="fill-track">
+          <div class="fill-ball fill-none">none</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <span class="timing-label">forwards</span>
+        <div class="fill-track">
+          <div class="fill-ball fill-forwards">fwd</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <span class="timing-label">backwards</span>
+        <div class="fill-track">
+          <div class="fill-ball fill-backwards">bwd</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <span class="timing-label">both</span>
+        <div class="fill-track">
+          <div class="fill-ball fill-both">both</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      最常用的是 <code>forwards</code>（动画结束后保持最终状态）和 <code>both</code>（两头都保持）。
+    </div>
+  </div>
+
+  <!-- ====== 9. 实用组件：加载旋转器 ====== -->
+  <h2>9. 实用案例：加载旋转器（Loading Spinner）</h2>
+  <div class="demo-box">
+    <p class="desc">多种纯 CSS 实现的加载动画，无需 JavaScript 或图片：</p>
+    <div class="demo-row-center" style="gap: 40px;">
+      <div class="demo-item">
+        <div class="spinner"></div>
+        <span class="item-label">基础旋转</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="spinner-dual"></div>
+        <span class="item-label">双色旋转</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="spinner-dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+        <span class="item-label">圆点旋转</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="spinner-pulse">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+        </div>
+        <span class="item-label">脉冲波纹</span>
+      </div>
+
+      <div class="demo-item">
+        <div class="spinner-bars">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+        <span class="item-label">条形加载</span>
+      </div>
+    </div>
+    <div class="note">
+      加载旋转器的核心：<code>@keyframes spin { to { transform: rotate(360deg); } }</code>
+      配合 <code>animation: spin 0.8s linear infinite;</code>
+    </div>
+  </div>
+
+  <!-- ====== 10. 实用组件：动画按钮 ====== -->
+  <h2>10. 实用案例：动画按钮</h2>
+  <div class="demo-box">
+    <p class="desc">悬停下方按钮查看不同的交互动画效果：</p>
+    <div class="demo-row-center" style="gap: 15px;">
+      <button class="btn-animated btn-lift">浮起效果</button>
+      <button class="btn-animated btn-grow">放大效果</button>
+      <button class="btn-animated btn-shake">摇晃效果</button>
+      <button class="btn-animated btn-pulse">脉冲效果</button>
+      <button class="btn-animated btn-ripple">波纹效果</button>
+      <button class="btn-animated btn-gradient">渐变流动</button>
+    </div>
+    <div class="note">
+      <strong>推荐</strong>：按钮悬停优先使用 <code>transition</code>（如浮起、放大），
+      复杂的连续效果用 <code>animation</code>（如脉冲、渐变流动）。
+    </div>
+  </div>
+
+  <!-- ====== 11. 实用组件：卡片翻转 ====== -->
+  <h2>11. 实用案例：3D 卡片翻转</h2>
+  <div class="demo-box">
+    <p class="desc">
+      悬停卡片查看 <strong>3D 翻转效果</strong>。核心技术：
+      <code>perspective</code> + <code>transform-style: preserve-3d</code> + <code>backface-visibility: hidden</code>
+    </p>
+    <div class="demo-row-center" style="gap: 30px;">
+      <div class="card-container">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="card-icon">&#127912;</div>
+            <div class="card-title">CSS 动画</div>
+            <div class="card-subtitle">悬停翻转查看详情</div>
+          </div>
+          <div class="card-back">
+            <div class="card-info-title">背面内容</div>
+            <div class="card-info-text">
+              CSS 过渡与动画可以创造<br>
+              丰富的交互体验。<br><br>
+              核心属性：<br>
+              transition<br>
+              transform<br>
+              animation
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-container">
+        <div class="card-inner">
+          <div class="card-front" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+            <div class="card-icon">&#128640;</div>
+            <div class="card-title">高性能</div>
+            <div class="card-subtitle">GPU 加速动画</div>
+          </div>
+          <div class="card-back" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+            <div class="card-info-title">性能提示</div>
+            <div class="card-info-text">
+              优先使用 transform<br>
+              和 opacity 做动画<br><br>
+              它们由 GPU 加速<br>
+              不会触发重排重绘<br>
+              性能最佳！
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-container">
+        <div class="card-inner">
+          <div class="card-front" style="background: linear-gradient(135deg, #fccb90, #d57eeb);">
+            <div class="card-icon">&#127775;</div>
+            <div class="card-title">创意无限</div>
+            <div class="card-subtitle">纯 CSS 实现</div>
+          </div>
+          <div class="card-back" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+            <div class="card-info-title">应用场景</div>
+            <div class="card-info-text">
+              产品展示卡片<br>
+              团队成员介绍<br>
+              作品集展示<br>
+              记忆翻牌游戏<br><br>
+              全部纯 CSS 实现！
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== 12. 弹跳球 ====== -->
+  <h2>12. 实用案例：弹跳球</h2>
+  <div class="demo-box">
+    <p class="desc">
+      使用多关键帧模拟<strong>真实物理弹跳</strong>——包含重力加速、挤压变形和影子缩放：
+    </p>
+    <div class="demo-row-center" style="gap: 50px; padding-top: 10px;">
+      <div class="bounce-scene">
+        <div class="bounce-ball"></div>
+        <div class="bounce-shadow"></div>
+        <div class="bounce-ground"></div>
+      </div>
+
+      <div class="bounce-scene">
+        <div class="bounce-ball" style="background: radial-gradient(circle at 35% 35%, #74b9ff, #3498db, #2980b9);"></div>
+        <div class="bounce-shadow"></div>
+        <div class="bounce-ground"></div>
+      </div>
+
+      <div class="bounce-scene">
+        <div class="bounce-ball" style="background: radial-gradient(circle at 35% 35%, #55efc4, #2ecc71, #27ae60);"></div>
+        <div class="bounce-shadow"></div>
+        <div class="bounce-ground"></div>
+      </div>
+    </div>
+    <div class="note">
+      关键技巧：弹跳高度逐次递减模拟能量损失；落地瞬间使用
+      <code>scaleX(1.2) scaleY(0.8)</code> 模拟挤压变形；
+      影子大小随球的高度变化。
+    </div>
+  </div>
+
+  <!-- ====== 13. 打字机效果 ====== -->
+  <h2>13. 实用案例：打字机效果</h2>
+  <div class="demo-box">
+    <p class="desc">
+      使用 <code>steps()</code> 时间函数实现逐字出现的打字机效果（刷新页面重新观看）：
+    </p>
+    <div class="typing-container">
+      <div style="display: flex; margin-bottom: 8px;">
+        <span class="typing-prompt">$</span>
+        <div class="typing-line">console.log("Hello!");</div>
+      </div>
+      <div style="display: flex;">
+        <span class="typing-prompt">$</span>
+        <div class="typing-line-2">Welcome to CSS!</div>
+      </div>
+    </div>
+    <div class="note">
+      核心：<code>overflow: hidden</code> + <code>white-space: nowrap</code> +
+      <code>animation: typing 3s steps(N, end) forwards</code>。
+      光标用 <code>border-right</code> + <code>blink-caret</code> 动画实现。
+    </div>
+  </div>
+
+  <!-- ====== 14. 进度条动画 ====== -->
+  <h2>14. 实用案例：进度条动画</h2>
+  <div class="demo-box">
+    <p class="desc">页面加载时自动填充的进度条（刷新页面重新观看）：</p>
+
+    <p class="label">普通进度条</p>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill">85%</div>
+    </div>
+
+    <p class="label" style="margin-top: 15px;">条纹进度条（动画斜纹）</p>
+    <div class="progress-bar-track progress-bar-striped">
+      <div class="progress-bar-fill">85%</div>
+    </div>
+
+    <div class="note">
+      条纹效果用 <code>linear-gradient(45deg, ...)</code> 的重复条纹 +
+      <code>background-position</code> 位移动画实现。
+    </div>
+  </div>
+
+  <!-- ====== 15. 交错动画 ====== -->
+  <h2>15. 交错动画（Staggered Animation）</h2>
+  <div class="demo-box">
+    <p class="desc">
+      通过 <code>animation-delay</code> 为每个元素设置递增的延迟，
+      实现<strong>依次出现</strong>的交错效果（刷新页面重新观看）：
+    </p>
+    <div class="stagger-row">
+      <div class="stagger-item">1</div>
+      <div class="stagger-item">2</div>
+      <div class="stagger-item">3</div>
+      <div class="stagger-item">4</div>
+      <div class="stagger-item">5</div>
+      <div class="stagger-item">6</div>
+      <div class="stagger-item">7</div>
+      <div class="stagger-item">8</div>
+    </div>
+    <div class="note">
+      <code>animation-delay</code> 每个元素递增 0.1s：第1个 0s、第2个 0.1s、第3个 0.2s ... 
+      配合 <code>animation-fill-mode: both</code> 确保延迟期间隐藏。
+    </div>
+  </div>
+
+  <!-- ====== 16. 通知滑入 ====== -->
+  <h2>16. 通知消息滑入动画</h2>
+  <div class="demo-box">
+    <p class="desc">模拟通知消息从顶部依次滑入的效果（刷新页面重新观看）：</p>
+    <div style="max-width: 400px;">
+      <div class="notification notification-success">&#10004; 操作成功！数据已保存。</div>
+      <div class="notification notification-warning">&#9888; 警告：磁盘空间不足。</div>
+      <div class="notification notification-error">&#10008; 错误：网络连接超时。</div>
+      <div class="notification notification-info">&#8505; 提示：新版本已发布。</div>
+    </div>
+  </div>
+
+  <!-- ====== 17. Transition vs Animation ====== -->
+  <h2>17. Transition vs Animation 对比总结</h2>
+  <div class="demo-box">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>对比项</th>
+          <th>Transition（过渡）</th>
+          <th>Animation（动画）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>触发方式</strong></td>
+          <td>需要状态变化（:hover、class 切换）</td>
+          <td>可自动播放，不需要触发</td>
+        </tr>
+        <tr>
+          <td><strong>关键帧</strong></td>
+          <td>只有起始和结束两个状态</td>
+          <td>可定义多个关键帧（0%~100%）</td>
+        </tr>
+        <tr>
+          <td><strong>循环播放</strong></td>
+          <td>不支持</td>
+          <td>支持（infinite）</td>
+        </tr>
+        <tr>
+          <td><strong>暂停控制</strong></td>
+          <td>不支持</td>
+          <td>支持（animation-play-state）</td>
+        </tr>
+        <tr>
+          <td><strong>适用场景</strong></td>
+          <td>悬停效果、简单状态切换</td>
+          <td>加载动画、复杂动效、自动播放</td>
+        </tr>
+        <tr>
+          <td><strong>复杂度</strong></td>
+          <td>简单，1-2行即可</td>
+          <td>需要定义 @keyframes</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <strong>选择原则</strong>：简单的交互反馈用 Transition，复杂的自主动画用 Animation。
+      实际开发中两者经常配合使用。
+    </div>
+  </div>
+
+  <!-- ====== 18. 属性速查表 ====== -->
+  <h2>18. 属性速查表</h2>
+  <div class="demo-box">
+    <h3 style="margin-top:0;">Transition 属性</h3>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>属性</th>
+          <th>说明</th>
+          <th>示例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>transition-property</code></td>
+          <td>要过渡的属性</td>
+          <td><code>all</code>, <code>transform</code></td>
+        </tr>
+        <tr>
+          <td><code>transition-duration</code></td>
+          <td>持续时间</td>
+          <td><code>0.3s</code>, <code>500ms</code></td>
+        </tr>
+        <tr>
+          <td><code>transition-timing-function</code></td>
+          <td>速度曲线</td>
+          <td><code>ease</code>, <code>linear</code></td>
+        </tr>
+        <tr>
+          <td><code>transition-delay</code></td>
+          <td>延迟时间</td>
+          <td><code>0s</code>, <code>0.2s</code></td>
+        </tr>
+        <tr>
+          <td><code>transition</code></td>
+          <td>简写</td>
+          <td><code>all 0.3s ease 0s</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Transform 函数</h3>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>函数</th>
+          <th>说明</th>
+          <th>示例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>translate(x, y)</code></td>
+          <td>位移</td>
+          <td><code>translate(50px, 20px)</code></td>
+        </tr>
+        <tr>
+          <td><code>rotate(angle)</code></td>
+          <td>旋转</td>
+          <td><code>rotate(45deg)</code></td>
+        </tr>
+        <tr>
+          <td><code>scale(x, y)</code></td>
+          <td>缩放</td>
+          <td><code>scale(1.5)</code></td>
+        </tr>
+        <tr>
+          <td><code>skew(x, y)</code></td>
+          <td>倾斜</td>
+          <td><code>skew(15deg, 5deg)</code></td>
+        </tr>
+        <tr>
+          <td><code>rotateX/Y/Z</code></td>
+          <td>3D 旋转</td>
+          <td><code>rotateY(180deg)</code></td>
+        </tr>
+        <tr>
+          <td><code>perspective()</code></td>
+          <td>透视距离</td>
+          <td><code>perspective(800px)</code></td>
+        </tr>
+        <tr>
+          <td><code>transform-origin</code></td>
+          <td>变换原点</td>
+          <td><code>center</code>, <code>top left</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Animation 属性</h3>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>属性</th>
+          <th>说明</th>
+          <th>示例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>animation-name</code></td>
+          <td>动画名称</td>
+          <td><code>fadeIn</code>, <code>bounce</code></td>
+        </tr>
+        <tr>
+          <td><code>animation-duration</code></td>
+          <td>持续时间</td>
+          <td><code>1s</code>, <code>500ms</code></td>
+        </tr>
+        <tr>
+          <td><code>animation-timing-function</code></td>
+          <td>速度曲线</td>
+          <td><code>ease</code>, <code>steps(5, end)</code></td>
+        </tr>
+        <tr>
+          <td><code>animation-delay</code></td>
+          <td>延迟时间</td>
+          <td><code>0s</code>, <code>0.5s</code></td>
+        </tr>
+        <tr>
+          <td><code>animation-iteration-count</code></td>
+          <td>播放次数</td>
+          <td><code>1</code>, <code>infinite</code></td>
+        </tr>
+        <tr>
+          <td><code>animation-direction</code></td>
+          <td>播放方向</td>
+          <td><code>normal</code>, <code>alternate</code></td>
+        </tr>
+        <tr>
+          <td><code>animation-fill-mode</code></td>
+          <td>填充模式</td>
+          <td><code>none</code>, <code>forwards</code>, <code>both</code></td>
+        </tr>
+        <tr>
+          <td><code>animation-play-state</code></td>
+          <td>播放/暂停</td>
+          <td><code>running</code>, <code>paused</code></td>
+        </tr>
+        <tr>
+          <td><code>animation</code></td>
+          <td>简写</td>
+          <td><code>fadeIn 1s ease forwards</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>
