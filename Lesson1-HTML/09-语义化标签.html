@@ -1,194 +1,766 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>语义化标签</title>
-    <style>
-        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.8; }
-        h1 { color: #333; border-bottom: 2px solid #673AB7; padding-bottom: 10px; }
-        h2 { color: #673AB7; margin-top: 30px; }
-        .theory { background: #f5f5f5; padding: 15px; border-left: 4px solid #673AB7; margin: 15px 0; }
-        .code-block { background: #272822; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; }
-        .tag { color: #f92672; }
-        .attr { color: #a6e22e; }
-        .value { color: #e6db74; }
-        .comment { color: #75715e; }
-        .demo { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 5px; }
-        .demo-title { background: #673AB7; color: white; padding: 5px 15px; display: inline-block; border-radius: 3px; margin-bottom: 10px; }
-        pre { margin: 0; }
-        header, nav, main, article, section, aside, footer { border: 1px dashed #673AB7; padding: 10px; margin: 5px 0; }
-        header { background: #EDE7F6; }
-        nav { background: #E8EAF6; }
-        main { background: #fff; }
-        article { background: #E3F2FD; }
-        section { background: #E8F5E9; }
-        aside { background: #FFF3E0; }
-        footer { background: #FCE4EC; }
-    </style>
+    <title>09 - 语义化标签</title>
 </head>
+
 <body>
 
-<h1>09 - 语义化标签</h1>
+    <h1>09 - 语义化标签</h1>
 
-<h2>一、理论知识</h2>
+    <h2>一、本章简介</h2>
 
-<div class="theory">
-    <p><strong>语义化标签</strong>是HTML5新增的标签，用于更清晰地描述页面结构，使代码更易读、易维护，且对搜索引擎和辅助技术更友好。</p>
+    <p>语义化标签是HTML5新增的标签，用于更清晰地描述页面结构和内容含义。与div、span等无语义标签不同，语义化标签让代码更具可读性，对搜索引擎优化（SEO）和屏幕阅读器等辅助技术更加友好。</p>
 
-    <p><strong>主要语义化标签：</strong></p>
+    <p>本章将学习HTML5中的主要语义化标签，包括页面结构标签（header、nav、main、article、section、aside、footer）和内容标签（figure、figcaption、time、mark等）。
+    </p>
+
+    <hr>
+
+    <h2>二、header标签 - 头部区域</h2>
+
+    <h3>2.1 标签含义</h3>
+
+    <p><strong>header</strong>用于定义页面或区块的头部区域。</p>
+
+    <p><strong>header</strong>源自英语单词"header"，意为"头部"、"页眉"。</p>
+
     <ul>
-        <li><strong>&lt;header&gt;</strong> - 页面或区块的头部，通常包含logo、导航、标题等</li>
-        <li><strong>&lt;nav&gt;</strong> - 导航区域，链接到其他页面或当前页面的不同部分</li>
-        <li><strong>&lt;main&gt;</strong> - 页面主要内容，一个页面只能有一个main</li>
-        <li><strong>&lt;article&gt;</strong> - 独立的文章内容，如博客文章、新闻、帖子</li>
-        <li><strong>&lt;section&gt;</strong> - 文档中的章节，通常包含标题</li>
-        <li><strong>&lt;aside&gt;</strong> - 与主内容相关的侧边栏内容</li>
-        <li><strong>&lt;footer&gt;</strong> - 页面或区块的底部</li>
-        <li><strong>&lt;figure&gt;</strong> - 独立的流内容（图片、图表、代码等）</li>
-        <li><strong>&lt;figcaption&gt;</strong> - figure的标题/说明</li>
-        <li><strong>&lt;time&gt;</strong> - 时间或日期</li>
-        <li><strong>&lt;mark&gt;</strong> - 标记/高亮文本</li>
-        <li><strong>&lt;details&gt;</strong> - 可展开/收起的详情</li>
-        <li><strong>&lt;summary&gt;</strong> - details的可见标题</li>
+        <li>header由"head"（头）+ "er"（名词后缀）组成</li>
+        <li>head源自古英语"heafod"，意为"头部"、"顶端"</li>
+        <li>在文档中，header通常包含logo、导航、标题等介绍性内容</li>
+        <li>一个页面可以有多个header（如文章的头部、整个页面的头部）</li>
     </ul>
 
-    <p><strong>语义化优点：</strong></p>
-    <ul>
-        <li>提升SEO - 搜索引擎能更好理解页面结构</li>
-        <li>提升可访问性 - 屏幕阅读器能准确识别内容</li>
-        <li>代码可读性 - 开发者更容易理解和维护</li>
-        <li>利于团队协作 - 统一标准，结构清晰</li>
-    </ul>
-</div>
+    <h3>2.2 基本语法</h3>
 
-<h2>二、页面结构示例</h2>
-
-<div class="code-block">
-<pre>
-<span class="tag">&lt;body&gt;</span>
-    <span class="tag">&lt;header&gt;</span>
-        <span class="tag">&lt;nav&gt;</span>
-            导航菜单
-        <span class="tag">&lt;/nav&gt;</span>
-    <span class="tag">&lt;/header&gt;</span>
-    
-    <span class="tag">&lt;main&gt;</span>
-        <span class="tag">&lt;article&gt;</span>
-            <span class="tag">&lt;header&gt;</span>文章标题<span class="tag">&lt;/header&gt;</span>
-            <span class="tag">&lt;section&gt;</span>章节内容<span class="tag">&lt;/section&gt;</span>
-            <span class="tag">&lt;footer&gt;</span>文章信息<span class="tag">&lt;/footer&gt;</span>
-        <span class="tag">&lt;/article&gt;</span>
-        
-        <span class="tag">&lt;aside&gt;</span>
-            侧边栏内容
-        <span class="tag">&lt;/aside&gt;</span>
-    <span class="tag">&lt;/main&gt;</span>
-    
-    <span class="tag">&lt;footer&gt;</span>
-        页脚信息
-    <span class="tag">&lt;/footer&gt;</span>
-<span class="tag">&lt;/body&gt;</span>
+    <pre>
+&lt;header&gt;
+    &lt;h1&gt;网站标题&lt;/h1&gt;
+    &lt;nav&gt;导航菜单&lt;/nav&gt;
+&lt;/header&gt;
 </pre>
-</div>
 
-<h2>三、案例演示</h2>
+    <h3>2.3 浏览器显示效果</h3>
 
-<div class="demo">
-    <div class="demo-title">完整页面布局示例</div>
     <header>
-        <h3>Header - 网站头部</h3>
-        <p>通常包含：Logo、站点名称、主导航</p>
+        <h1>网站标题</h1>
+        <nav>导航菜单</nav>
     </header>
+
+    <hr>
+
+    <h2>三、nav标签 - 导航区域</h2>
+
+    <h3>3.1 标签含义</h3>
+
+    <p><strong>nav</strong>用于定义页面的导航链接区域。</p>
+
+    <p><strong>nav</strong>是"navigation"的缩写，意为"导航"。</p>
+
+    <ul>
+        <li>navigation源自拉丁语"navigatio"，由"navis"（船）+ "agere"（驾驶）组成</li>
+        <li>原意是"航海"、"航行"，引申为"在信息中引导方向"</li>
+        <li>nav标签应该包含主要的导航链接，而不是所有的链接</li>
+    </ul>
+
+    <h3>3.2 基本语法</h3>
+
+    <pre>
+&lt;nav&gt;
+    &lt;a href="/"&gt;首页&lt;/a&gt; |
+    &lt;a href="/about"&gt;关于&lt;/a&gt; |
+    &lt;a href="/contact"&gt;联系&lt;/a&gt;
+&lt;/nav&gt;
+</pre>
+
+    <h3>3.3 浏览器显示效果</h3>
+
     <nav>
-        <h3>Nav - 导航区域</h3>
-        <p>首页 | 文章 | 关于 | 联系</p>
+        <a href="#">首页</a> |
+        <a href="#">关于</a> |
+        <a href="#">联系</a>
     </nav>
+
+    <hr>
+
+    <h2>四、main标签 - 主要内容</h2>
+
+    <h3>4.1 标签含义</h3>
+
+    <p><strong>main</strong>用于定义文档的主要内容区域。</p>
+
+    <p><strong>main</strong>源自英语单词"main"，意为"主要的"、"最重要的"。</p>
+
+    <ul>
+        <li>main源自古英语"mægen"，意为"力量"、"权力"，引申为"主要部分"</li>
+        <li>在HTML文档中，main应该包含页面的核心内容</li>
+        <li>一个页面只能有一个main标签</li>
+        <li>main不能是header、footer、article、aside、nav的后代元素</li>
+    </ul>
+
+    <h3>4.2 基本语法</h3>
+
+    <pre>
+&lt;main&gt;
+    &lt;h2&gt;文章标题&lt;/h2&gt;
+    &lt;p&gt;这是文章的主要内容...&lt;/p&gt;
+&lt;/main&gt;
+</pre>
+
+    <h3>4.3 浏览器显示效果</h3>
+
     <main>
-        <h3>Main - 主要内容区</h3>
-        <article>
-            <h4>Article - 文章内容</h4>
-            <section>
-                <h5>Section - 章节一</h5>
-                <p>文章的第一部分内容...</p>
-            </section>
-            <section>
-                <h5>Section - 章节二</h5>
-                <p>文章的第二部分内容...</p>
-            </section>
-        </article>
-        <aside>
-            <h4>Aside - 侧边栏</h4>
-            <p>相关链接、广告、分类等</p>
-        </aside>
+        <h3>文章标题</h3>
+        <p>这是文章的主要内容区域。</p>
     </main>
+
+    <hr>
+
+    <h2>五、article标签 - 独立文章</h2>
+
+    <h3>5.1 标签含义</h3>
+
+    <p><strong>article</strong>用于定义独立的、完整的内容块。</p>
+
+    <p><strong>article</strong>源自英语单词"article"，意为"文章"、"条款"。</p>
+
+    <ul>
+        <li>article源自拉丁语"articulus"，意为"小关节"、"小部分"</li>
+        <li>在语法中，article指"冠词"（a/an/the）</li>
+        <li>在HTML中，article表示一个独立完整的内容单元，如博客文章、新闻报道、论坛帖子</li>
+        <li>article可以嵌套，内部的article应该与外部的article相关</li>
+    </ul>
+
+    <h3>5.2 基本语法</h3>
+
+    <pre>
+&lt;article&gt;
+    &lt;header&gt;
+        &lt;h2&gt;文章标题&lt;/h2&gt;
+        &lt;p&gt;作者：张三&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;p&gt;文章内容...&lt;/p&gt;
+    &lt;footer&gt;
+        &lt;p&gt;发布时间：2024-01-01&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/article&gt;
+</pre>
+
+    <h3>5.3 浏览器显示效果</h3>
+
+    <article>
+        <header>
+            <h4>文章标题</h4>
+            <p>作者：张三</p>
+        </header>
+        <p>这是文章的详细内容...</p>
+        <footer>
+            <p>发布时间：2024-01-01</p>
+        </footer>
+    </article>
+
+    <hr>
+
+    <h2>六、section标签 - 章节区域</h2>
+
+    <h3>6.1 标签含义</h3>
+
+    <p><strong>section</strong>用于定义文档中的章节或区块。</p>
+
+    <p><strong>section</strong>源自英语单词"section"，意为"章节"、"部分"。</p>
+
+    <ul>
+        <li>section源自拉丁语"sectio"，意为"切割"、"分割"</li>
+        <li>section表示文档中的一个主题性分组，通常包含一个标题</li>
+        <li>与article不同，section通常不是独立完整的内容</li>
+        <li>section可以嵌套使用，表示层级结构</li>
+    </ul>
+
+    <h3>6.2 基本语法</h3>
+
+    <pre>
+&lt;section&gt;
+    &lt;h2&gt;第一章&lt;/h2&gt;
+    &lt;p&gt;这是第一章的内容...&lt;/p&gt;
+&lt;/section&gt;
+&lt;section&gt;
+    &lt;h2&gt;第二章&lt;/h2&gt;
+    &lt;p&gt;这是第二章的内容...&lt;/p&gt;
+&lt;/section&gt;
+</pre>
+
+    <h3>6.3 浏览器显示效果</h3>
+
+    <section>
+        <h4>第一章</h4>
+        <p>这是第一章的内容...</p>
+    </section>
+    <section>
+        <h4>第二章</h4>
+        <p>这是第二章的内容...</p>
+    </section>
+
+    <hr>
+
+    <h2>七、aside标签 - 侧边栏</h2>
+
+    <h3>7.1 标签含义</h3>
+
+    <p><strong>aside</strong>用于定义与主内容相关的辅助信息。</p>
+
+    <p><strong>aside</strong>源自英语短语"aside"，意为"在旁边"、"在旁边说"。</p>
+
+    <ul>
+        <li>aside由"a-"（在）+ "side"（旁边）组成</li>
+        <li>在戏剧中，aside指"旁白"，即角色对观众的私下话语</li>
+        <li>在HTML中，aside通常用于侧边栏、广告、相关链接等辅助内容</li>
+        <li>aside的内容应该与周围的main或article内容有关联</li>
+    </ul>
+
+    <h3>7.2 基本语法</h3>
+
+    <pre>
+&lt;aside&gt;
+    &lt;h3&gt;相关文章&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#"&gt;相关文章1&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;相关文章2&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/aside&gt;
+</pre>
+
+    <h3>7.3 浏览器显示效果</h3>
+
+    <aside>
+        <h4>相关文章</h4>
+        <ul>
+            <li><a href="#">HTML基础教程</a></li>
+            <li><a href="#">CSS入门指南</a></li>
+        </ul>
+    </aside>
+
+    <hr>
+
+    <h2>八、footer标签 - 页脚区域</h2>
+
+    <h3>8.1 标签含义</h3>
+
+    <p><strong>footer</strong>用于定义页面或区块的底部区域。</p>
+
+    <p><strong>footer</strong>源自英语单词"footer"，意为"页脚"、"底部"。</p>
+
+    <ul>
+        <li>footer由"foot"（脚）+ "er"（名词后缀）组成</li>
+        <li>foot源自古英语"fot"，意为"脚"、"底部"</li>
+        <li>footer通常包含版权信息、联系方式、相关链接、作者信息等</li>
+        <li>一个页面可以有多个footer（如文章的底部、整个页面的底部）</li>
+    </ul>
+
+    <h3>8.2 基本语法</h3>
+
+    <pre>
+&lt;footer&gt;
+    &lt;p&gt;版权所有 2024&lt;/p&gt;
+    &lt;p&gt;联系方式：email@example.com&lt;/p&gt;
+&lt;/footer&gt;
+</pre>
+
+    <h3>8.3 浏览器显示效果</h3>
+
     <footer>
-        <h3>Footer - 页脚</h3>
-        <p>版权信息、联系方式、备案号</p>
+        <p>版权所有 2024</p>
+        <p>联系方式：email@example.com</p>
     </footer>
-</div>
 
-<div class="demo">
-    <div class="demo-title">figure 和 figcaption</div>
+    <hr>
+
+    <h2>九、figure和figcaption标签</h2>
+
+    <h3>9.1 标签含义</h3>
+
+    <p><strong>figure</strong>用于定义独立的流内容（如图片、图表、代码等），<strong>figcaption</strong>为其提供标题。</p>
+
+    <p><strong>figure</strong>源自英语单词"figure"，意为"图形"、"数字"、"人物"。</p>
+
+    <ul>
+        <li>figure源自拉丁语"figura"，意为"形状"、"外形"</li>
+        <li>figure用于包裹独立的内容单元，这些内容可以独立于主文档流理解</li>
+        <li>figcaption由"figure"+"caption"（标题）组成，为figure提供说明</li>
+    </ul>
+
+    <h3>9.2 基本语法</h3>
+
+    <pre>
+&lt;figure&gt;
+    &lt;img src="image.jpg" alt="示例图片"&gt;
+    &lt;figcaption&gt;图1：这是图片的说明文字&lt;/figcaption&gt;
+&lt;/figure&gt;
+</pre>
+
+    <h3>9.3 浏览器显示效果</h3>
+
     <figure>
-        <img src="https://picsum.photos/300/200?random=fig" alt="示例图片" width="300">
-        <figcaption>图1: 这是一张示例图片的说明文字</figcaption>
+        <img src="./img/city.jpg" alt="示例图片" width="300" height="200">
+        <figcaption>图1：这是图片的说明文字</figcaption>
     </figure>
-    <p>figure用于包裹独立的图片、图表、代码等，figcaption提供说明</p>
-</div>
 
-<div class="demo">
-    <div class="demo-title">time 标签</div>
+    <hr>
+
+    <h2>十、time标签 - 时间标记</h2>
+
+    <h3>10.1 标签含义</h3>
+
+    <p><strong>time</strong>用于定义日期或时间。</p>
+
+    <p><strong>time</strong>源自英语单词"time"，意为"时间"。</p>
+
+    <ul>
+        <li>time源自古英语"tima"，意为"时间"、"时刻"</li>
+        <li>time标签让时间信息对机器可读（通过datetime属性）</li>
+        <li>搜索引擎和屏幕阅读器可以更好地理解时间信息</li>
+    </ul>
+
+    <h3>10.2 基本语法</h3>
+
+    <pre>
+&lt;p&gt;发表时间：&lt;time datetime="2024-01-15"&gt;2024年1月15日&lt;/time&gt;&lt;/p&gt;
+&lt;p&gt;发布时间：&lt;time datetime="2024-01-15T09:30:00"&gt;上午9:30&lt;/time&gt;&lt;/p&gt;
+</pre>
+
+    <h3>10.3 浏览器显示效果</h3>
+
     <p>发表时间：<time datetime="2024-01-15">2024年1月15日</time></p>
     <p>发布时间：<time datetime="2024-01-15T09:30:00">上午9:30</time></p>
-    <p>datetime属性提供机器可读的时间格式</p>
-</div>
 
-<div class="demo">
-    <div class="demo-title">details 和 summary</div>
+    <hr>
+
+    <h2>十一、mark标签 - 高亮标记</h2>
+
+    <h3>11.1 标签含义</h3>
+
+    <p><strong>mark</strong>用于高亮显示文本。</p>
+
+    <p><strong>mark</strong>源自英语单词"mark"，意为"标记"、"记号"。</p>
+
+    <ul>
+        <li>mark源自古英语"mearc"，意为"边界"、"标记"</li>
+        <li>mark用于标记当前与用户相关的文本（如搜索结果中的关键词）</li>
+        <li>默认显示为黄色背景，但不应该仅为了样式使用</li>
+    </ul>
+
+    <h3>11.2 基本语法</h3>
+
+    <pre>
+&lt;p&gt;这是一段文字，其中&lt;mark&gt;这部分被高亮&lt;/mark&gt;显示。&lt;/p&gt;
+</pre>
+
+    <h3>11.3 浏览器显示效果</h3>
+
+    <p>这是一段文字，其中<mark>这部分被高亮</mark>显示。</p>
+
+    <hr>
+
+    <h2>十二、details和summary标签</h2>
+
+    <h3>12.1 标签含义</h3>
+
+    <p><strong>details</strong>用于创建可展开/收起的内容区域，<strong>summary</strong>定义可见的标题。</p>
+
+    <p><strong>details</strong>源自英语单词"details"，意为"详情"、"细节"。</p>
+
+    <ul>
+        <li>details源自法语"détail"，意为"小细节"、"详情"</li>
+        <li>details创建了一个可交互的控件，用户可以展开或收起内容</li>
+        <li>summary源自英语"summary"，意为"摘要"、"总结"，定义了details的标题</li>
+    </ul>
+
+    <h3>12.2 基本语法</h3>
+
+    <pre>
+&lt;details&gt;
+    &lt;summary&gt;点击展开查看更多&lt;/summary&gt;
+    &lt;p&gt;这是隐藏的内容，点击summary才会显示。&lt;/p&gt;
+    &lt;ul&gt;
+        &lt;li&gt;列表项1&lt;/li&gt;
+        &lt;li&gt;列表项2&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/details&gt;
+</pre>
+
+    <h3>12.3 浏览器显示效果</h3>
+
     <details>
-        <summary>点击展开查看更多选项</summary>
-        <p>这里是隐藏的内容，只有点击summary才会显示。</p>
-        <p>可以包含任意HTML内容：</p>
+        <summary>点击展开查看更多</summary>
+        <p>这是隐藏的内容，点击summary才会显示。</p>
         <ul>
             <li>列表项1</li>
             <li>列表项2</li>
         </ul>
     </details>
-</div>
 
-<div class="demo">
-    <div class="demo-title">语义化 vs 非语义化对比</div>
-    <p><strong>非语义化写法：</strong></p>
-    <div class="code-block">
-<pre>
-<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="value">"header"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
-<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="value">"nav"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
-<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="value">"content"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
-<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="value">"footer"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/div&gt;</span>
+    <hr>
+
+    <h2>十三、语义化标签 vs 非语义化标签</h2>
+
+    <h3>13.1 对比示例</h3>
+
+    <p><strong>非语义化写法（使用div）：</strong></p>
+
+    <pre>
+&lt;div class="header"&gt;
+    &lt;div class="logo"&gt;Logo&lt;/div&gt;
+    &lt;div class="nav"&gt;导航&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="content"&gt;主要内容&lt;/div&gt;
+&lt;div class="footer"&gt;页脚&lt;/div&gt;
 </pre>
-    </div>
+
     <p><strong>语义化写法：</strong></p>
-    <div class="code-block">
-<pre>
-<span class="tag">&lt;header&gt;</span>...<span class="tag">&lt;/header&gt;</span>
-<span class="tag">&lt;nav&gt;</span>...<span class="tag">&lt;/nav&gt;</span>
-<span class="tag">&lt;main&gt;</span>...<span class="tag">&lt;/main&gt;</span>
-<span class="tag">&lt;footer&gt;</span>...<span class="tag">&lt;/footer&gt;</span>
-</pre>
-    </div>
-</div>
 
-<div class="theory">
-    <h3>最佳实践</h3>
-    <ul>
-        <li>根据内容含义选择标签，而不是根据样式外观</li>
-        <li>header/footer通常用于文档整体，也可用于article/section</li>
-        <li>article是独立完整的内容，section是相关内容的分组</li>
-        <li>一个页面最好只有一个main（HTML5验证会检查）</li>
-        <li>语义化标签对SEO和可访问性至关重要</li>
-    </ul>
-</div>
+    <pre>
+&lt;header&gt;
+    &lt;div class="logo"&gt;Logo&lt;/div&gt;
+    &lt;nav&gt;导航&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;主要内容&lt;/main&gt;
+&lt;footer&gt;页脚&lt;/footer&gt;
+</pre>
+
+    <h3>13.2 语义化的优势</h3>
+
+    <table border="1">
+        <tr>
+            <th>优势</th>
+            <th>说明</th>
+        </tr>
+        <tr>
+            <td>SEO优化</td>
+            <td>搜索引擎能更好地理解页面结构，提高搜索排名</td>
+        </tr>
+        <tr>
+            <td>可访问性</td>
+            <td>屏幕阅读器能为视障用户提供更好的导航体验</td>
+        </tr>
+        <tr>
+            <td>代码可读性</td>
+            <td>开发者更容易理解和维护代码</td>
+        </tr>
+        <tr>
+            <td>团队协作</td>
+            <td>统一的语义标准，便于团队协作开发</td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <h2>十四、综合示例：完整页面结构</h2>
+
+    <pre>
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;我的博客&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href="#"&gt;首页&lt;/a&gt;
+            &lt;a href="#"&gt;文章&lt;/a&gt;
+            &lt;a href="#"&gt;关于&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;header&gt;
+                &lt;h2&gt;文章标题&lt;/h2&gt;
+                &lt;p&gt;作者：张三 | 时间：&lt;time datetime="2024-01-15"&gt;2024-01-15&lt;/time&gt;&lt;/p&gt;
+            &lt;/header&gt;
+            
+            &lt;section&gt;
+                &lt;h3&gt;第一节&lt;/h3&gt;
+                &lt;p&gt;第一节的内容...&lt;/p&gt;
+            &lt;/section&gt;
+            
+            &lt;section&gt;
+                &lt;h3&gt;第二节&lt;/h3&gt;
+                &lt;p&gt;第二节的内容...&lt;/p&gt;
+                &lt;figure&gt;
+                    &lt;img src="image.jpg" alt="示例"&gt;
+                    &lt;figcaption&gt;图1：示例图片&lt;/figcaption&gt;
+                &lt;/figure&gt;
+            &lt;/section&gt;
+            
+            &lt;footer&gt;
+                &lt;p&gt;标签：HTML, 语义化&lt;/p&gt;
+            &lt;/footer&gt;
+        &lt;/article&gt;
+        
+        &lt;aside&gt;
+            &lt;h3&gt;相关文章&lt;/h3&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#"&gt;相关文章1&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;相关文章2&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/aside&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;版权所有 2024&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+</pre>
+
+    <h3>14.2 浏览器显示效果（纯HTML默认样式）</h3>
+
+    <header>
+        <h2>我的博客</h2>
+        <nav>
+            <a href="#">首页</a> |
+            <a href="#">文章</a> |
+            <a href="#">关于</a>
+        </nav>
+    </header>
+    
+    <main>
+        <article>
+            <header>
+                <h3>文章标题</h3>
+                <p>作者：张三 | 时间：<time datetime="2024-01-15">2024-01-15</time></p>
+            </header>
+            
+            <section>
+                <h4>第一节</h4>
+                <p>第一节的内容...</p>
+            </section>
+            
+            <section>
+                <h4>第二节</h4>
+                <p>第二节的内容...</p>
+                <figure>
+                    <img src="./img/city.jpg" alt="示例图片" width="300" height="200">
+                    <figcaption>图1：示例图片</figcaption>
+                </figure>
+            </section>
+            
+            <footer>
+                <p>标签：HTML, 语义化</p>
+            </footer>
+        </article>
+        
+        <aside>
+            <h4>相关文章</h4>
+            <ul>
+                <li><a href="#">相关文章1</a></li>
+                <li><a href="#">相关文章2</a></li>
+            </ul>
+        </aside>
+    </main>
+    
+    <footer>
+        <p>版权所有 2024</p>
+    </footer>
+
+    <h3>14.3 浏览器显示效果（添加CSS样式后）</h3>
+
+    <header style="background-color: #f0f0f0; padding: 20px; margin-bottom: 20px;">
+        <h2 style="margin-top: 0;">我的博客</h2>
+        <nav>
+            <a href="#" style="margin-right: 10px;">首页</a>
+            <a href="#" style="margin-right: 10px;">文章</a>
+            <a href="#">关于</a>
+        </nav>
+    </header>
+    
+    <main style="display: flex; gap: 20px; margin-bottom: 20px;">
+        <article style="flex: 2; background-color: #fff; padding: 20px; border: 1px solid #ddd;">
+            <header style="border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px;">
+                <h3 style="margin-top: 0;">文章标题</h3>
+                <p>作者：张三 | 时间：<time datetime="2024-01-15">2024-01-15</time></p>
+            </header>
+            
+            <section style="margin-bottom: 20px;">
+                <h4>第一节</h4>
+                <p>第一节的内容...</p>
+            </section>
+            
+            <section style="margin-bottom: 20px;">
+                <h4>第二节</h4>
+                <p>第二节的内容...</p>
+                <figure style="margin: 20px 0;">
+                    <img src="./img/city.jpg" alt="示例图片" width="300" height="200">
+                    <figcaption>图1：示例图片</figcaption>
+                </figure>
+            </section>
+            
+            <footer style="border-top: 1px solid #eee; padding-top: 10px; margin-top: 20px;">
+                <p>标签：HTML, 语义化</p>
+            </footer>
+        </article>
+        
+        <aside style="flex: 1; background-color: #f9f9f9; padding: 20px;">
+            <h4 style="margin-top: 0;">相关文章</h4>
+            <ul>
+                <li><a href="#">相关文章1</a></li>
+                <li><a href="#">相关文章2</a></li>
+            </ul>
+        </aside>
+    </main>
+    
+    <footer style="background-color: #333; color: #fff; padding: 20px; text-align: center;">
+        <p>版权所有 2024</p>
+    </footer>
+
+    <hr>
+
+    <h2>十五、标签汇总表</h2>
+
+    <table border="1">
+        <tr>
+            <th>标签</th>
+            <th>英文全称</th>
+            <th>中文含义</th>
+            <th>说明</th>
+        </tr>
+        <tr>
+            <td>&lt;header&gt;</td>
+            <td>header</td>
+            <td>头部</td>
+            <td>页面或区块的头部区域</td>
+        </tr>
+        <tr>
+            <td>&lt;nav&gt;</td>
+            <td>navigation</td>
+            <td>导航</td>
+            <td>导航链接区域</td>
+        </tr>
+        <tr>
+            <td>&lt;main&gt;</td>
+            <td>main</td>
+            <td>主要的</td>
+            <td>页面主要内容（每页只有一个）</td>
+        </tr>
+        <tr>
+            <td>&lt;article&gt;</td>
+            <td>article</td>
+            <td>文章</td>
+            <td>独立完整的内容块</td>
+        </tr>
+        <tr>
+            <td>&lt;section&gt;</td>
+            <td>section</td>
+            <td>章节</td>
+            <td>文档中的主题性分组</td>
+        </tr>
+        <tr>
+            <td>&lt;aside&gt;</td>
+            <td>aside</td>
+            <td>旁边</td>
+            <td>辅助信息、侧边栏</td>
+        </tr>
+        <tr>
+            <td>&lt;footer&gt;</td>
+            <td>footer</td>
+            <td>页脚</td>
+            <td>页面或区块的底部</td>
+        </tr>
+        <tr>
+            <td>&lt;figure&gt;</td>
+            <td>figure</td>
+            <td>图形</td>
+            <td>独立的流内容（图片、图表等）</td>
+        </tr>
+        <tr>
+            <td>&lt;figcaption&gt;</td>
+            <td>figure caption</td>
+            <td>图形标题</td>
+            <td>figure的标题说明</td>
+        </tr>
+        <tr>
+            <td>&lt;time&gt;</td>
+            <td>time</td>
+            <td>时间</td>
+            <td>日期或时间标记</td>
+        </tr>
+        <tr>
+            <td>&lt;mark&gt;</td>
+            <td>mark</td>
+            <td>标记</td>
+            <td>高亮显示文本</td>
+        </tr>
+        <tr>
+            <td>&lt;details&gt;</td>
+            <td>details</td>
+            <td>详情</td>
+            <td>可展开/收起的内容</td>
+        </tr>
+        <tr>
+            <td>&lt;summary&gt;</td>
+            <td>summary</td>
+            <td>摘要</td>
+            <td>details的可见标题</td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <h2>十六、注意事项</h2>
+
+    <h3>16.1 常见错误</h3>
+
+    <p><strong>错误1：一个页面使用多个main标签</strong></p>
+
+    <pre>
+&lt;!-- 错误：main应该只有一个 --&gt;
+&lt;main&gt;主要内容1&lt;/main&gt;
+&lt;main&gt;主要内容2&lt;/main&gt;
+</pre>
+
+    <p><strong>错误2：main嵌套在article或其他语义标签内</strong></p>
+
+    <pre>
+&lt;!-- 错误：main不能嵌套在其他语义标签内 --&gt;
+&lt;article&gt;
+    &lt;main&gt;文章内容&lt;/main&gt;
+&lt;/article&gt;
+</pre>
+
+    <p><strong>错误3：所有内容都使用div</strong></p>
+
+    <pre>
+&lt;!-- 不推荐：应该使用语义化标签 --&gt;
+&lt;div class="header"&gt;...&lt;/div&gt;
+&lt;div class="content"&gt;...&lt;/div&gt;
+&lt;div class="footer"&gt;...&lt;/div&gt;
+</pre>
+
+    <h3>16.2 最佳实践</h3>
+
+    <ol>
+        <li><strong>根据内容含义选择标签</strong>：不要根据样式外观选择标签，而是根据内容的语义</li>
+        <li><strong>header/footer可多次使用</strong>：既可用于整个页面，也可用于article或section</li>
+        <li><strong>article vs section</strong>：article是独立完整的内容，section是相关内容的分组</li>
+        <li><strong>一个页面只有一个main</strong>：main表示主要内容，不应该有多个</li>
+        <li><strong>nav只用于主要导航</strong>：不是所有链接都需要放在nav中</li>
+        <li><strong>渐进增强</strong>：在不支持语义化标签的老旧浏览器中，可以使用CSS让它们显示为块级元素</li>
+    </ol>
+
+    <h3>16.3 IE浏览器兼容性</h3>
+
+    <p>IE浏览器（包括IE11）不支持HTML5语义化标签，需要使用JavaScript让IE识别这些标签：</p>
+
+    <pre>
+&lt;!-- 在head中添加以下代码 --&gt;
+&lt;script&gt;
+    document.createElement('header');
+    document.createElement('nav');
+    document.createElement('main');
+    document.createElement('article');
+    document.createElement('section');
+    document.createElement('aside');
+    document.createElement('footer');
+&lt;/script&gt;
+</pre>
 
 </body>
+
 </html>

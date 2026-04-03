@@ -1,212 +1,788 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>表单元素</title>
-    <style>
-        body { font-family: 'Microsoft YaHei', sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.8; }
-        h1 { color: #333; border-bottom: 2px solid #4CAF50; padding-bottom: 10px; }
-        h2 { color: #4CAF50; margin-top: 30px; }
-        .theory { background: #f5f5f5; padding: 15px; border-left: 4px solid #4CAF50; margin: 15px 0; }
-        .code-block { background: #272822; color: #fff; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; }
-        .tag { color: #f92672; }
-        .attr { color: #a6e22e; }
-        .value { color: #e6db74; }
-        .comment { color: #75715e; }
-        .demo { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 5px; }
-        .demo-title { background: #4CAF50; color: white; padding: 5px 15px; display: inline-block; border-radius: 3px; margin-bottom: 10px; }
-        pre { margin: 0; }
-        label { display: inline-block; margin: 5px 0; }
-        input, select, textarea, button { margin: 5px 0; }
-        .form-row { margin: 10px 0; }
-    </style>
+    <title>07 - 表单元素</title>
 </head>
+
 <body>
 
-<h1>07 - 表单元素</h1>
+    <h1>07 - 表单元素</h1>
 
-<h2>一、理论知识</h2>
+    <h2>一、本章简介</h2>
 
-<div class="theory">
-    <p><strong>表单 (form)</strong>用于收集用户输入的数据，并将数据提交到服务器。</p>
-    
-    <p><strong>form标签主要属性：</strong></p>
+    <p>表单是网页与用户交互的核心元素，用于收集用户输入的数据并提交到服务器。本章将学习表单的基本结构和常用表单控件，包括文本输入框、密码框、单选框、复选框、下拉菜单、文本域等。</p>
+
+    <p>通过学习本章内容，你将掌握如何创建用户注册表单、登录表单、搜索框等常见的交互式界面。</p>
+
+    <hr>
+
+    <h2>二、form标签 - 表单容器</h2>
+
+    <h3>2.1 标签含义</h3>
+
+    <p><strong>form</strong>是HTML中用于创建表单的容器标签。</p>
+
+    <p><strong>form</strong>是英语单词"form"的原始形式，意为"表单"、"表格"、"形式"。</p>
+
     <ul>
-        <li><strong>action</strong> - 提交地址（URL）</li>
-        <li><strong>method</strong> - 提交方式（GET/POST）
-            <ul>
-                <li>GET：参数暴露在URL中，有长度限制，用于获取数据</li>
-                <li>POST：参数在请求体中，更安全，用于提交数据</li>
-            </ul>
-        </li>
-        <li><strong>target</strong> - 提交后响应的打开方式</li>
-        <li><strong>enctype</strong> - 编码类型（application/x-www-form-urlencoded、multipart/form-data）</li>
+        <li>form源自拉丁语"forma"，意为"形状"、"外形"</li>
+        <li>在现代英语中，form表示用于填写信息的表格或文档</li>
+        <li>在网页中，form标签定义了一个可以提交数据到服务器的表单区域</li>
     </ul>
 
-    <p><strong>input标签类型：</strong></p>
-    <ul>
-        <li>text - 单行文本</li>
-        <li>password - 密码（显示为星号或圆点）</li>
-        <li>checkbox - 复选框</li>
-        <li>radio - 单选框</li>
-        <li>button - 普通按钮</li>
-        <li>submit - 提交按钮</li>
-        <li>reset - 重置按钮</li>
-        <li>hidden - 隐藏字段</li>
-        <li>file - 文件上传</li>
-        <li>image - 图片提交按钮</li>
-    </ul>
+    <h3>2.2 基本语法</h3>
 
-    <p><strong>label标签</strong>用于关联文字和表单控件，提高可访问性。点击label会聚焦对应的input。</p>
-</div>
-
-<h2>二、基础表单代码</h2>
-
-<div class="code-block">
-<pre>
-<span class="tag">&lt;form</span> <span class="attr">action</span>=<span class="value">"/submit"</span> <span class="attr">method</span>=<span class="value">"POST"</span><span class="tag">&gt;</span>
-    <span class="comment">&lt;!-- 文本输入 --&gt;</span>
-    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="value">"username"</span><span class="tag">&gt;</span>用户名：<span class="tag">&lt;/label&gt;</span>
-    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="value">"text"</span> <span class="attr">id</span>=<span class="value">"username"</span> <span class="attr">name</span>=<span class="value">"username"</span> <span class="attr">placeholder</span>=<span class="value">"请输入用户名"</span><span class="tag">&gt;</span>
-    
-    <span class="comment">&lt;!-- 密码 --&gt;</span>
-    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="value">"password"</span><span class="tag">&gt;</span>密码：<span class="tag">&lt;/label&gt;</span>
-    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="value">"password"</span> <span class="attr">id</span>=<span class="value">"password"</span> <span class="attr">name</span>=<span class="value">"password"</span><span class="tag">&gt;</span>
-    
-    <span class="comment">&lt;!-- 单选 --&gt;</span>
-    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="value">"radio"</span> <span class="attr">name</span>=<span class="value">"gender"</span> <span class="attr">value</span>=<span class="value">"male"</span> <span class="attr">id</span>=<span class="value">"male"</span><span class="tag">&gt;</span>
-    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="value">"male"</span><span class="tag">&gt;</span>男<span class="tag">&lt;/label&gt;</span>
-    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="value">"radio"</span> <span class="attr">name</span>=<span class="value">"gender"</span> <span class="attr">value</span>=<span class="value">"female"</span> <span class="attr">id</span>=<span class="value">"female"</span><span class="tag">&gt;</span>
-    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="value">"female"</span><span class="tag">&gt;</span>女<span class="tag">&lt;/label&gt;</span>
-    
-    <span class="comment">&lt;!-- 复选 --&gt;</span>
-    <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="value">"checkbox"</span> <span class="attr">name</span>=<span class="value">"hobby"</span> <span class="attr">value</span>=<span class="value">"reading"</span> <span class="attr">id</span>=<span class="value">"reading"</span><span class="tag">&gt;</span>
-    <span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="value">"reading"</span><span class="tag">&gt;</span>阅读<span class="tag">&lt;/label&gt;</span>
-    
-    <span class="comment">&lt;!-- 提交和重置 --&gt;</span>
-    <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="value">"submit"</span><span class="tag">&gt;</span>提交<span class="tag">&lt;/button&gt;</span>
-    <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="value">"reset"</span><span class="tag">&gt;</span>重置<span class="tag">&lt;/button&gt;</span>
-<span class="tag">&lt;/form&gt;</span>
+    <pre>
+&lt;form action="提交地址" method="提交方式"&gt;
+    &lt;!-- 表单控件放在这里 --&gt;
+    &lt;input type="text" name="username"&gt;
+    &lt;input type="submit" value="提交"&gt;
+&lt;/form&gt;
 </pre>
-</div>
 
-<h2>三、案例演示</h2>
+    <h3>2.3 浏览器显示效果</h3>
 
-<div class="demo">
-    <div class="demo-title">登录表单</div>
-    <form action="#" method="POST">
-        <div class="form-row">
-            <label for="login-username">用户名：</label><br>
-            <input type="text" id="login-username" name="username" placeholder="请输入用户名" required>
-        </div>
-        <div class="form-row">
-            <label for="login-password">密码：</label><br>
-            <input type="password" id="login-password" name="password" placeholder="请输入密码" required>
-        </div>
-        <div class="form-row">
-            <input type="checkbox" id="remember" name="remember">
-            <label for="remember">记住我</label>
-        </div>
-        <div class="form-row">
-            <button type="submit">登录</button>
-            <button type="reset">重置</button>
-        </div>
+    <form>
+        <input type="text" name="demo-username" placeholder="用户名">
+        <input type="submit" value="提交">
     </form>
-</div>
 
-<div class="demo">
-    <div class="demo-title">注册表单</div>
-    <form action="#" method="POST">
-        <div class="form-row">
-            <label for="reg-name">姓名：</label><br>
-            <input type="text" id="reg-name" name="name" required>
-        </div>
-        <div class="form-row">
-            <label for="reg-email">邮箱：</label><br>
-            <input type="email" id="reg-email" name="email" placeholder="example@mail.com" required>
-        </div>
-        <div class="form-row">
-            <label for="reg-phone">手机号：</label><br>
-            <input type="tel" id="reg-phone" name="phone" pattern="[0-9]{11}">
-        </div>
-        <div class="form-row">
-            <label>性别：</label><br>
-            <input type="radio" name="gender" value="male" id="reg-male" checked>
+    <h3>2.4 form标签的主要属性</h3>
+
+    <table border="1">
+        <tr>
+            <th>属性</th>
+            <th>说明</th>
+            <th>常用值</th>
+        </tr>
+        <tr>
+            <td>action</td>
+            <td>表单数据提交的URL地址</td>
+            <td>服务器端程序路径</td>
+        </tr>
+        <tr>
+            <td>method</td>
+            <td>数据提交方式</td>
+            <td>GET、POST</td>
+        </tr>
+        <tr>
+            <td>target</td>
+            <td>提交后响应页面的打开方式</td>
+            <td>_self、_blank</td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <h2>三、input标签 - 输入控件</h2>
+
+    <h3>3.1 标签含义</h3>
+
+    <p><strong>input</strong>是用于创建各种输入控件的标签。</p>
+
+    <p><strong>input</strong>由"in"（进入）+ "put"（放置）组成，意为"输入"。</p>
+
+    <ul>
+        <li>input源自古英语，指将数据、信息放入系统中</li>
+        <li>在计算机术语中，input表示用户向系统提供的数据</li>
+        <li>这是表单中最常用、最灵活的控件标签</li>
+    </ul>
+
+    <h3>3.2 文本输入框（type="text"）</h3>
+
+    <pre>
+&lt;input type="text" name="username" placeholder="请输入用户名"&gt;
+</pre>
+
+    <p>浏览器显示效果：</p>
+    <input type="text" placeholder="请输入用户名">
+
+    <h3>3.3 密码输入框（type="password"）</h3>
+
+    <pre>
+&lt;input type="password" name="pwd" placeholder="请输入密码"&gt;
+</pre>
+
+    <p>浏览器显示效果：</p>
+    <input type="password" placeholder="请输入密码">
+
+    <h3>3.4 单选框（type="radio"）</h3>
+
+    <pre>
+&lt;input type="radio" name="gender" value="male"&gt; 男
+&lt;input type="radio" name="gender" value="female"&gt; 女
+</pre>
+
+    <p>浏览器显示效果：</p>
+    <input type="radio" name="demo-gender" value="male"> 男
+    <input type="radio" name="demo-gender" value="female"> 女
+
+    <h3>3.5 复选框（type="checkbox"）</h3>
+
+    <pre>
+&lt;input type="checkbox" name="hobby" value="reading"&gt; 阅读
+&lt;input type="checkbox" name="hobby" value="sports"&gt; 运动
+&lt;input type="checkbox" name="hobby" value="music"&gt; 音乐
+</pre>
+
+    <p>浏览器显示效果：</p>
+    <input type="checkbox" name="demo-hobby" value="reading"> 阅读
+    <input type="checkbox" name="demo-hobby" value="sports"> 运动
+    <input type="checkbox" name="demo-hobby" value="music"> 音乐
+
+    <h3>3.6 提交按钮（type="submit"）</h3>
+
+    <pre>
+&lt;input type="submit" value="提交表单"&gt;
+</pre>
+
+    <p>浏览器显示效果：</p>
+    <input type="submit" value="提交表单">
+
+    <h3>3.7 重置按钮（type="reset"）</h3>
+
+    <pre>
+&lt;input type="reset" value="重置"&gt;
+</pre>
+
+    <p>浏览器显示效果（需要放在form内才有效）：</p>
+    <form>
+        <input type="text" value="示例文字">
+        <input type="reset" value="重置">
+    </form>
+
+    <h3>3.8 隐藏字段（type="hidden"）</h3>
+
+    <pre>
+&lt;input type="hidden" name="user_id" value="12345"&gt;
+</pre>
+
+    <p>说明：隐藏字段在页面中不可见，用于传递不需要用户看到的数据（如会话ID、token等）。</p>
+
+    <h3>3.9 input的type属性一览表</h3>
+
+    <table border="1">
+        <tr>
+            <th>type值</th>
+            <th>说明</th>
+            <th>示例</th>
+        </tr>
+        <tr>
+            <td>text</td>
+            <td>单行文本输入（默认）</td>
+            <td>&lt;input type="text"&gt;</td>
+        </tr>
+        <tr>
+            <td>password</td>
+            <td>密码输入（显示为圆点）</td>
+            <td>&lt;input type="password"&gt;</td>
+        </tr>
+        <tr>
+            <td>email</td>
+            <td>电子邮箱地址</td>
+            <td>&lt;input type="email"&gt;</td>
+        </tr>
+        <tr>
+            <td>url</td>
+            <td>URL网址</td>
+            <td>&lt;input type="url"&gt;</td>
+        </tr>
+        <tr>
+            <td>tel</td>
+            <td>电话号码</td>
+            <td>&lt;input type="tel"&gt;</td>
+        </tr>
+        <tr>
+            <td>number</td>
+            <td>数字输入</td>
+            <td>&lt;input type="number"&gt;</td>
+        </tr>
+        <tr>
+            <td>range</td>
+            <td>滑块范围选择器</td>
+            <td>&lt;input type="range"&gt;</td>
+        </tr>
+        <tr>
+            <td>date</td>
+            <td>日期选择器</td>
+            <td>&lt;input type="date"&gt;</td>
+        </tr>
+        <tr>
+            <td>datetime-local</td>
+            <td>日期和时间选择器</td>
+            <td>&lt;input type="datetime-local"&gt;</td>
+        </tr>
+        <tr>
+            <td>month</td>
+            <td>月份选择器</td>
+            <td>&lt;input type="month"&gt;</td>
+        </tr>
+        <tr>
+            <td>week</td>
+            <td>周选择器</td>
+            <td>&lt;input type="week"&gt;</td>
+        </tr>
+        <tr>
+            <td>time</td>
+            <td>时间选择器</td>
+            <td>&lt;input type="time"&gt;</td>
+        </tr>
+        <tr>
+            <td>color</td>
+            <td>颜色选择器</td>
+            <td>&lt;input type="color"&gt;</td>
+        </tr>
+        <tr>
+            <td>search</td>
+            <td>搜索框</td>
+            <td>&lt;input type="search"&gt;</td>
+        </tr>
+        <tr>
+            <td>file</td>
+            <td>文件上传</td>
+            <td>&lt;input type="file"&gt;</td>
+        </tr>
+        <tr>
+            <td>radio</td>
+            <td>单选按钮</td>
+            <td>&lt;input type="radio"&gt;</td>
+        </tr>
+        <tr>
+            <td>checkbox</td>
+            <td>复选框</td>
+            <td>&lt;input type="checkbox"&gt;</td>
+        </tr>
+        <tr>
+            <td>submit</td>
+            <td>提交表单按钮</td>
+            <td>&lt;input type="submit"&gt;</td>
+        </tr>
+        <tr>
+            <td>reset</td>
+            <td>重置表单按钮</td>
+            <td>&lt;input type="reset"&gt;</td>
+        </tr>
+        <tr>
+            <td>button</td>
+            <td>普通按钮</td>
+            <td>&lt;input type="button"&gt;</td>
+        </tr>
+        <tr>
+            <td>image</td>
+            <td>图像按钮（作为提交按钮）</td>
+            <td>&lt;input type="image" src="btn.gif"&gt;</td>
+        </tr>
+        <tr>
+            <td>hidden</td>
+            <td>隐藏字段</td>
+            <td>&lt;input type="hidden"&gt;</td>
+        </tr>
+    </table>
+
+    <h3>3.10 input的常用属性</h3>
+    <p>当属性key和value相同时直接写key就行</p>  
+    <table border="1">
+        <tr>
+            <th>属性</th>
+            <th>说明</th>
+            <th>适用类型</th>
+            <th>示例</th>
+        </tr>
+        <tr>
+            <td>name</td>
+            <td>字段名称，用于提交数据到服务器</td>
+            <td>所有类型</td>
+            <td>name="username"</td>
+        </tr>
+        <tr>
+            <td>id</td>
+            <td>唯一标识符，用于关联label标签</td>
+            <td>所有类型</td>
+            <td>id="username"</td>
+        </tr>
+        <tr>
+            <td>value</td>
+            <td>字段的默认值或提交值</td>
+            <td>所有类型</td>
+            <td>value="张三"</td>
+        </tr>
+        <tr>
+            <td>placeholder</td>
+            <td>输入提示文本（灰色占位符）</td>
+            <td>text, password, email, search等</td>
+            <td>placeholder="请输入用户名"</td>
+        </tr>
+        <tr>
+            <td>required</td>
+            <td>必填字段，提交前必须填写</td>
+            <td>text, email, password, date等</td>
+            <td>required</td>
+        </tr>
+        <tr>
+            <td>disabled</td>
+            <td>禁用字段，不可编辑也不提交</td>
+            <td>所有类型</td>
+            <td>disabled</td>
+        </tr>
+        <tr>
+            <td>readonly</td>
+            <td>只读字段，不可编辑但会提交</td>
+            <td>text, number等</td>
+            <td>readonly</td>
+        </tr>
+        <tr>
+            <td>checked</td>
+            <td>默认选中（用于单选和复选框）</td>
+            <td>radio, checkbox</td>
+            <td>checked</td>
+        </tr>
+        <tr>
+            <td>maxlength</td>
+            <td>最大输入字符数</td>
+            <td>text, password, email等</td>
+            <td>maxlength="10"</td>
+        </tr>
+        <tr>
+            <td>min</td>
+            <td>最小值（数字、日期）</td>
+            <td>number, date, range等</td>
+            <td>min="0"</td>
+        </tr>
+        <tr>
+            <td>max</td>
+            <td>最大值（数字、日期）</td>
+            <td>number, date, range等</td>
+            <td>max="100"</td>
+        </tr>
+        <tr>
+            <td>step</td>
+            <td>步长（数字间隔）</td>
+            <td>number, range</td>
+            <td>step="5"</td>
+        </tr>
+        <tr>
+            <td>pattern</td>
+            <td>正则表达式验证规则</td>
+            <td>text, password, email等</td>
+            <td>pattern="[A-Za-z]{3}"</td>
+        </tr>
+        <tr>
+            <td>autocomplete</td>
+            <td>自动完成功能（on/off）</td>
+            <td>text, password, email等</td>
+            <td>autocomplete="off"</td>
+        </tr>
+        <tr>
+            <td>autofocus</td>
+            <td>页面加载后自动获取焦点</td>
+            <td>所有类型</td>
+            <td>autofocus</td>
+        </tr>
+        <tr>
+            <td>multiple</td>
+            <td>允许选择多个值</td>
+            <td>file, email</td>
+            <td>multiple</td>
+        </tr>
+        <tr>
+            <td>accept</td>
+            <td>指定可上传的文件类型</td>
+            <td>file</td>
+            <td>accept="image/*"</td>
+        </tr>
+        <tr>
+            <td>size</td>
+            <td>输入框显示的宽度（字符数）</td>
+            <td>text, password等</td>
+            <td>size="30"</td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <h2>四、label标签 - 标签关联</h2>
+
+    <h3>4.1 标签含义</h3>
+
+    <p><strong>label</strong>用于为表单控件定义标签文本。</p>
+
+    <p><strong>label</strong>源自英语单词"label"，意为"标签"、"标记"。</p>
+
+    <ul>
+        <li>label源自古法语"labelle"，意为"带子"、"纸条"</li>
+        <li>在现代英语中，label表示贴在物品上用于标识的文字或标记</li>
+        <li>在HTML中，label不仅显示文字，还能关联对应的表单控件，提高可访问性</li>
+    </ul>
+
+    <h3>4.2 基本用法</h3>
+
+    <pre>
+&lt;label for="username"&gt;用户名：&lt;/label&gt;
+&lt;input type="text" id="username"&gt;
+</pre>
+
+    <p>浏览器显示效果：</p>
+    <label for="demo-username2">用户名：</label>
+    <input type="text" id="demo-username2">
+
+    <h3>4.3 label的作用</h3>
+
+    <p>点击"用户名"文字时，对应的输入框会自动获得焦点。这是通过<strong>for属性</strong>和<strong>id属性</strong>的对应关系实现的。</p>
+
+    <hr>
+
+    <h2>五、select和option标签 - 下拉菜单</h2>
+
+    <h3>5.1 标签含义</h3>
+
+    <p><strong>select</strong>用于创建下拉选择菜单，<strong>option</strong>定义菜单中的选项。</p>
+
+    <p><strong>select</strong>源自英语单词"select"，意为"选择"。</p>
+
+    <ul>
+        <li>select源自拉丁语"seligere"，由"se-"（分开）+ "legere"（选择）组成</li>
+        <li>在计算机术语中，select表示从多个选项中挑选一个或多个</li>
+    </ul>
+
+    <p><strong>option</strong>源自英语单词"option"，意为"选项"。</p>
+
+    <ul>
+        <li>option源自拉丁语"optio"，意为"选择"、"选择权"</li>
+        <li>在表单中，option标签定义了下拉菜单中的每一个可选项目</li>
+    </ul>
+
+    <h3>5.2 基本语法</h3>
+
+    <pre>
+&lt;label for="city"&gt;选择城市：&lt;/label&gt;
+&lt;select id="city" name="city"&gt;
+    &lt;option value=""&gt;--请选择--&lt;/option&gt;
+    &lt;option value="beijing"&gt;北京&lt;/option&gt;
+    &lt;option value="shanghai"&gt;上海&lt;/option&gt;
+    &lt;option value="guangzhou"&gt;广州&lt;/option&gt;
+    &lt;option value="shenzhen"&gt;深圳&lt;/option&gt;
+&lt;/select&gt;
+</pre>
+
+    <p>浏览器显示效果：</p>
+    <label for="demo-city">选择城市：</label>
+    <select id="demo-city" name="demo-city">
+        <option value="">--请选择--</option>
+        <option value="beijing">北京</option>
+        <option value="shanghai">上海</option>
+        <option value="guangzhou">广州</option>
+        <option value="shenzhen">深圳</option>
+    </select>
+
+    <hr>
+
+    <h2>六、textarea标签 - 多行文本域</h2>
+
+    <h3>6.1 标签含义</h3>
+
+    <p><strong>textarea</strong>用于创建多行文本输入区域。</p>
+
+    <p><strong>textarea</strong>由"text"（文本）+ "area"（区域）组成，意为"文本区域"。</p>
+
+    <ul>
+        <li>text源自古英语"texere"，意为"编织"，引申为"文字"</li>
+        <li>area源自拉丁语"area"，意为"空地"、"区域"</li>
+        <li>textarea允许用户输入多行、大段的文字内容</li>
+    </ul>
+
+    <h3>6.2 基本语法</h3>
+
+    <pre>
+&lt;label for="comment"&gt;评论内容：&lt;/label&gt;
+&lt;textarea id="comment" name="comment" rows="4" cols="50"&gt;&lt;/textarea&gt;
+</pre>
+
+    <p>浏览器显示效果：</p>
+    <label for="demo-comment">评论内容：</label><br>
+    <textarea id="demo-comment" name="demo-comment" rows="4" cols="50"></textarea>
+
+    <hr>
+
+    <h2>七、button标签 - 按钮</h2>
+
+    <h3>7.1 标签含义</h3>
+
+    <p><strong>button</strong>用于创建可点击的按钮。</p>
+
+    <p><strong>button</strong>源自英语单词"button"，意为"按钮"。</p>
+
+    <ul>
+        <li>button源自古法语"boton"，意为"芽"、"纽扣"</li>
+        <li>在现代用法中，button指可以按下的圆形或矩形控件</li>
+        <li>在HTML中，button比input type="button"更灵活，可以包含图片、文字等复杂内容</li>
+    </ul>
+
+    <h3>7.2 基本用法</h3>
+
+    <pre>
+&lt;button type="submit"&gt;提交&lt;/button&gt;
+&lt;button type="reset"&gt;重置&lt;/button&gt;
+&lt;button type="button"&gt;普通按钮&lt;/button&gt;
+</pre>
+
+    <p>浏览器显示效果：</p>
+    <button type="submit">提交</button>
+    <button type="reset">重置</button>
+    <button type="button">普通按钮</button>
+
+    <hr>
+
+    <h2>八、综合示例</h2>
+
+    <h3>8.1 用户注册表单</h3>
+
+    <pre>
+&lt;form action="/register" method="POST"&gt;
+    &lt;!-- 用户名 --&gt;
+    &lt;p&gt;
+        &lt;label for="reg-username"&gt;用户名：&lt;/label&gt;
+        &lt;input type="text" id="reg-username" name="username" required&gt;
+    &lt;/p&gt;
+    
+    &lt;!-- 密码 --&gt;
+    &lt;p&gt;
+        &lt;label for="reg-password"&gt;密码：&lt;/label&gt;
+        &lt;input type="password" id="reg-password" name="password" required&gt;
+    &lt;/p&gt;
+    
+    &lt;!-- 性别 --&gt;
+    &lt;p&gt;
+        &lt;label&gt;性别：&lt;/label&gt;
+        &lt;input type="radio" name="gender" value="male" id="reg-male"&gt;
+        &lt;label for="reg-male"&gt;男&lt;/label&gt;
+        &lt;input type="radio" name="gender" value="female" id="reg-female"&gt;
+        &lt;label for="reg-female"&gt;女&lt;/label&gt;
+    &lt;/p&gt;
+    
+    &lt;!-- 爱好 --&gt;
+    &lt;p&gt;
+        &lt;label&gt;爱好：&lt;/label&gt;
+        &lt;input type="checkbox" name="hobby" value="reading" id="hobby-reading"&gt;
+        &lt;label for="hobby-reading"&gt;阅读&lt;/label&gt;
+        &lt;input type="checkbox" name="hobby" value="sports" id="hobby-sports"&gt;
+        &lt;label for="hobby-sports"&gt;运动&lt;/label&gt;
+        &lt;input type="checkbox" name="hobby" value="music" id="hobby-music"&gt;
+        &lt;label for="hobby-music"&gt;音乐&lt;/label&gt;
+    &lt;/p&gt;
+    
+    &lt;!-- 城市 --&gt;
+    &lt;p&gt;
+        &lt;label for="reg-city"&gt;所在城市：&lt;/label&gt;
+        &lt;select id="reg-city" name="city"&gt;
+            &lt;option value=""&gt;--请选择--&lt;/option&gt;
+            &lt;option value="beijing"&gt;北京&lt;/option&gt;
+            &lt;option value="shanghai"&gt;上海&lt;/option&gt;
+            &lt;option value="guangzhou"&gt;广州&lt;/option&gt;
+            &lt;option value="shenzhen"&gt;深圳&lt;/option&gt;
+        &lt;/select&gt;
+    &lt;/p&gt;
+    
+    &lt;!-- 个人简介 --&gt;
+    &lt;p&gt;
+        &lt;label for="reg-intro"&gt;个人简介：&lt;/label&gt;&lt;br&gt;
+        &lt;textarea id="reg-intro" name="intro" rows="4" cols="40"&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+    
+    &lt;!-- 按钮 --&gt;
+    &lt;p&gt;
+        &lt;button type="submit"&gt;注册&lt;/button&gt;
+        &lt;button type="reset"&gt;重置&lt;/button&gt;
+    &lt;/p&gt;
+&lt;/form&gt;
+</pre>
+
+    <p>浏览器显示效果：</p>
+
+    <form action="/register" method="POST">
+        <p>
+            <label for="reg-username">用户名：</label>
+            <input type="text" id="reg-username" name="username" required>
+        </p>
+
+        <p>
+            <label for="reg-password">密码：</label>
+            <input type="password" id="reg-password" name="password" required>
+        </p>
+
+        <p>
+            <label>性别：</label>
+            <input type="radio" name="gender" value="male" id="reg-male">
             <label for="reg-male">男</label>
             <input type="radio" name="gender" value="female" id="reg-female">
             <label for="reg-female">女</label>
-        </div>
-        <div class="form-row">
-            <label for="reg-birth">出生日期：</label><br>
-            <input type="date" id="reg-birth" name="birth">
-        </div>
-        <div class="form-row">
+        </p>
+
+        <p>
+            <label>爱好：</label>
+            <input type="checkbox" name="hobby" value="reading" id="hobby-reading">
+            <label for="hobby-reading">阅读</label>
+            <input type="checkbox" name="hobby" value="sports" id="hobby-sports">
+            <label for="hobby-sports">运动</label>
+            <input type="checkbox" name="hobby" value="music" id="hobby-music">
+            <label for="hobby-music">音乐</label>
+        </p>
+
+        <p>
+            <label for="reg-city">所在城市：</label>
+            <select id="reg-city" name="city">
+                <option value="">--请选择--</option>
+                <option value="beijing">北京</option>
+                <option value="shanghai">上海</option>
+                <option value="guangzhou">广州</option>
+                <option value="shenzhen">深圳</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="reg-intro">个人简介：</label><br>
+            <textarea id="reg-intro" name="intro" rows="4" cols="40"></textarea>
+        </p>
+
+        <p>
             <button type="submit">注册</button>
-        </div>
+            <button type="reset">重置</button>
+        </p>
     </form>
-</div>
 
-<div class="demo">
-    <div class="demo-title">input属性演示</div>
-    <table>
-        <tr><th>属性</th><th>说明</th><th>示例</th></tr>
-        <tr><td>name</td><td>字段名称（必填，用于后端接收）</td><td>name="username"</td></tr>
-        <tr><td>value</td><td>默认值</td><td>value="预设内容"</td></tr>
-        <tr><td>placeholder</td><td>占位提示文字</td><td>placeholder="请输入..."</td></tr>
-        <tr><td>required</td><td>必填项</td><td>required（无值）</td></tr>
-        <tr><td>disabled</td><td>禁用字段</td><td>disabled（无值）</td></tr>
-        <tr><td>readonly</td><td>只读字段</td><td>readonly（无值）</td></tr>
-        <tr><td>maxlength</td><td>最大字符数</td><td>maxlength="20"</td></tr>
-        <tr><td>pattern</td><td>正则表达式验证</td><td>pattern="[0-9]{11}"</td></tr>
-        <tr><td>autocomplete</td><td>自动完成</td><td>autocomplete="off"</td></tr>
+    <hr>
+
+    <h2>九、标签汇总表</h2>
+
+    <table border="1">
+        <tr>
+            <th>标签</th>
+            <th>英文全称</th>
+            <th>中文含义</th>
+            <th>说明</th>
+        </tr>
+        <tr>
+            <td>&lt;form&gt;</td>
+            <td>form</td>
+            <td>表单</td>
+            <td>表单的容器，包含所有表单控件</td>
+        </tr>
+        <tr>
+            <td>&lt;input&gt;</td>
+            <td>input</td>
+            <td>输入</td>
+            <td>各种输入控件（文本、密码、单选、复选等）</td>
+        </tr>
+        <tr>
+            <td>&lt;label&gt;</td>
+            <td>label</td>
+            <td>标签</td>
+            <td>为表单控件定义标签文本</td>
+        </tr>
+        <tr>
+            <td>&lt;select&gt;</td>
+            <td>select</td>
+            <td>选择</td>
+            <td>创建下拉选择菜单</td>
+        </tr>
+        <tr>
+            <td>&lt;option&gt;</td>
+            <td>option</td>
+            <td>选项</td>
+            <td>下拉菜单中的选项</td>
+        </tr>
+        <tr>
+            <td>&lt;textarea&gt;</td>
+            <td>textarea</td>
+            <td>文本区域</td>
+            <td>多行文本输入框</td>
+        </tr>
+        <tr>
+            <td>&lt;button&gt;</td>
+            <td>button</td>
+            <td>按钮</td>
+            <td>可点击的按钮</td>
+        </tr>
     </table>
-</div>
 
-<div class="demo">
-    <div class="demo-title">单选和复选框组</div>
-    <form>
-        <p><strong>单选框（Radio）- 只能选一个</strong></p>
-        <input type="radio" name="payment" value="alipay" id="pay-alipay" checked>
-        <label for="pay-alipay">支付宝</label>
-        <input type="radio" name="payment" value="wechat" id="pay-wechat">
-        <label for="pay-wechat">微信支付</label>
-        <input type="radio" name="payment" value="bank" id="pay-bank">
-        <label for="pay-bank">银行卡</label>
+    <hr>
 
-        <p><strong>复选框（Checkbox）- 可以选多个</strong></p>
-        <input type="checkbox" name="interest" value="sports" id="int-sports" checked>
-        <label for="int-sports">运动</label>
-        <input type="checkbox" name="interest" value="music" id="int-music">
-        <label for="int-music">音乐</label>
-        <input type="checkbox" name="interest" value="reading" id="int-reading" checked>
-        <label for="int-reading">阅读</label>
-        <input type="checkbox" name="interest" value="travel" id="int-travel">
-        <label for="int-travel">旅行</label>
-    </form>
-</div>
+    <h2>十、注意事项</h2>
 
-<div class="demo">
-    <div class="demo-title">图片按钮和隐藏字段</div>
-    <form>
-        <input type="hidden" name="csrf_token" value="abc123xyz">
-        <p>隐藏字段用于传递不需要用户看到的数据</p>
-        <p>下面是图片按钮：</p>
-        <input type="image" src="https://picsum.photos/100/40?random=btn" alt="图片按钮">
-    </form>
-</div>
+    <h3>10.1 常见错误</h3>
 
-<div class="theory">
-    <h3>最佳实践</h3>
-    <ul>
-        <li>每个input需要有对应的label，并用for属性关联</li>
-        <li>name属性是必需的，用于后端接收数据</li>
-        <li>使用required属性标记必填项</li>
-        <li>单选框的多个选项必须有相同的name值</li>
-        <li>密码框、敏感信息使用POST方法提交</li>
-        <li>给用户清晰的输入提示（placeholder）</li>
-    </ul>
-</div>
+    <p><strong>错误1：忘记给单选框设置相同的name属性</strong></p>
+
+    <pre>
+&lt;!-- 错误：单选框name不同，导致可以多选 --&gt;
+&lt;input type="radio" name="gender1" value="male"&gt; 男
+&lt;input type="radio" name="gender2" value="female"&gt; 女
+</pre>
+
+    <p><strong>正确写法：</strong></p>
+
+    <pre>
+&lt;!-- 正确：name相同，实现单选效果 --&gt;
+&lt;input type="radio" name="gender" value="male"&gt; 男
+&lt;input type="radio" name="gender" value="female"&gt; 女
+</pre>
+
+    <p><strong>错误2：input标签写成双标签</strong></p>
+
+    <pre>
+&lt;!-- 错误：input是单标签，不需要闭合标签 --&gt;
+&lt;input type="text"&gt;&lt;/input&gt;
+</pre>
+
+    <p><strong>正确写法：</strong></p>
+
+    <pre>
+&lt;!-- 正确 --&gt;
+&lt;input type="text"&gt;
+</pre>
+
+    <h3>10.2 最佳实践</h3>
+
+    <ol>
+        <li><strong>始终使用label</strong>：每个input都应该有对应的label，提高表单的可访问性</li>
+        <li><strong>正确设置name属性</strong>：name属性是后端接收数据的标识，必须设置且有意义</li>
+        <li><strong>单选框的name要相同</strong>：同一组单选框必须使用相同的name，才能实现单选效果</li>
+        <li><strong>复选框的value要明确</strong>：复选框必须设置value，否则提交的数据没有意义</li>
+        <li><strong>密码使用POST提交</strong>：涉及密码等敏感信息时，使用method="POST"更安全</li>
+        <li><strong>添加placeholder提示</strong>：使用placeholder属性给用户输入提示</li>
+    </ol>
+
+    <h3>10.3 GET和POST的区别</h3>
+
+    <table border="1">
+        <tr>
+            <th>特性</th>
+            <th>GET</th>
+            <th>POST</th>
+        </tr>
+        <tr>
+            <td>数据位置</td>
+            <td>显示在URL中</td>
+            <td>放在请求体中</td>
+        </tr>
+        <tr>
+            <td>安全性</td>
+            <td>较低</td>
+            <td>较高</td>
+        </tr>
+        <tr>
+            <td>数据长度</td>
+            <td>有限制（约2048字符）</td>
+            <td>无限制</td>
+        </tr>
+        <tr>
+            <td>适用场景</td>
+            <td>搜索、查询</td>
+            <td>登录、注册、提交数据</td>
+        </tr>
+    </table>
 
 </body>
+
 </html>
