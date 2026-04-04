@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待办事项应用 - JavaScript综合实战</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部 -->
+        <header class="app-header">
+            <h1>📝 待办事项</h1>
+            <p class="subtitle">高效管理你的每一天</p>
+            <div class="stats">
+                <span class="stat-item">
+                    <span class="stat-number" id="total-count">0</span>
+                    <span class="stat-label">总计</span>
+                </span>
+                <span class="stat-item">
+                    <span class="stat-number" id="active-count">0</span>
+                    <span class="stat-label">进行中</span>
+                </span>
+                <span class="stat-item">
+                    <span class="stat-number" id="completed-count">0</span>
+                    <span class="stat-label">已完成</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- 输入区域 -->
+        <div class="input-section">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="todo-input" 
+                    placeholder="添加一个新的待办事项..." 
+                    autocomplete="off"
+                >
+                <button id="add-btn" class="btn-primary">
+                    <span>+</span> 添加
+                </button>
+            </div>
+        </div>
+
+        <!-- 筛选器 -->
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="active">进行中</button>
+            <button class="filter-btn" data-filter="completed">已完成</button>
+        </div>
+
+        <!-- 待办列表 -->
+        <div class="todo-list-container">
+            <ul id="todo-list" class="todo-list">
+                <!-- 待办项目将动态插入这里 -->
+            </ul>
+            
+            <!-- 空状态 -->
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">📋</div>
+                <p class="empty-text">还没有待办事项</p>
+                <p class="empty-subtext">添加一个开始高效的一天吧！</p>
+            </div>
+        </div>
+
+        <!-- 底部操作 -->
+        <div class="app-footer">
+            <button id="clear-completed" class="btn-text" style="display: none;">
+                清除已完成
+            </button>
+            <button id="export-btn" class="btn-text">
+                📥 导出数据
+            </button>
+        </div>
+    </div>
+
+    <!-- 编辑模态框 -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <h3>编辑待办</h3>
+            <input type="text" id="edit-input" placeholder="编辑待办内容...">
+            <div class="modal-actions">
+                <button id="cancel-edit" class="btn-secondary">取消</button>
+                <button id="save-edit" class="btn-primary">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

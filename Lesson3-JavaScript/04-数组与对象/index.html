@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04-数组与对象 - JavaScript交互式教程</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #f5576c;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .demo-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .array-display, .object-display {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 10px 0;
+            min-height: 50px;
+        }
+
+        .result {
+            background: white;
+            border-left: 4px solid #f5576c;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            margin: 5px;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .method-btn {
+            background: white;
+            border: 2px solid #f5576c;
+            color: #f5576c;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .method-btn:hover {
+            background: #f5576c;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 数组与对象</h1>
+            <p>掌握JavaScript的数据结构操作</p>
+        </header>
+
+        <!-- 数组操作 -->
+        <div class="section">
+            <h2>📚 一、数组操作演示</h2>
+            
+            <div class="demo-box">
+                <h3>当前数组：</h3>
+                <div class="array-display" id="current-array">[1, 2, 3, 4, 5]</div>
+                
+                <div class="method-grid">
+                    <button class="method-btn" onclick="pushDemo()">push()</button>
+                    <button class="method-btn" onclick="popDemo()">pop()</button>
+                    <button class="method-btn" onclick="shiftDemo()">shift()</button>
+                    <button class="method-btn" onclick="unshiftDemo()">unshift()</button>
+                    <button class="method-btn" onclick="sliceDemo()">slice()</button>
+                    <button class="method-btn" onclick="spliceDemo()">splice()</button>
+                    <button class="method-btn" onclick="mapDemo()">map()</button>
+                    <button class="method-btn" onclick="filterDemo()">filter()</button>
+                    <button class="method-btn" onclick="reduceDemo()">reduce()</button>
+                    <button class="method-btn" onclick="findDemo()">find()</button>
+                    <button class="method-btn" onclick="sortDemo()">sort()</button>
+                    <button class="method-btn" onclick="resetArray()">重置</button>
+                </div>
+                
+                <div class="result" id="array-result">点击上方按钮查看数组方法演示</div>
+            </div>
+        </div>
+
+        <!-- 对象操作 -->
+        <div class="section">
+            <h2>📦 二、对象操作演示</h2>
+            
+            <div class="demo-box">
+                <h3>当前对象：</h3>
+                <div class="object-display" id="current-object">{
+  "name": "张三",
+  "age": 25,
+  "city": "北京"
+}</div>
+                
+                <div style="margin: 15px 0;">
+                    <input type="text" id="obj-key" placeholder="属性名">
+                    <input type="text" id="obj-value" placeholder="属性值">
+                    <button onclick="addProperty()">添加属性</button>
+                    <button onclick="deleteProperty()">删除属性</button>
+                </div>
+                
+                <button onclick="showKeys()">Object.keys()</button>
+                <button onclick="showValues()">Object.values()</button>
+                <button onclick="showEntries()">Object.entries()</button>
+                <button onclick="resetObject()">重置</button>
+                
+                <div class="result" id="object-result"></div>
+            </div>
+        </div>
+
+        <!-- 解构赋值 -->
+        <div class="section">
+            <h2>🎯 三、解构赋值演示</h2>
+            
+            <div class="demo-box">
+                <button onclick="arrayDestructuring()">数组解构</button>
+                <button onclick="objectDestructuring()">对象解构</button>
+                <button onclick="nestedDestructuring()">嵌套解构</button>
+                <div class="result" id="destructuring-result"></div>
+            </div>
+        </div>
+
+        <!-- 展开运算符 -->
+        <div class="section">
+            <h2>✨ 四、展开运算符演示</h2>
+            
+            <div class="demo-box">
+                <button onclick="spreadArray()">展开数组</button>
+                <button onclick="spreadObject()">展开对象</button>
+                <button onclick="mergeArrays()">合并数组</button>
+                <button onclick="mergeObjects()">合并对象</button>
+                <div class="result" id="spread-result"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>JavaScript 交互式教程 - 数组与对象</p>
+            <p>继续学习：<a href="../05-DOM操作与事件/index.html" style="color: #fff;">05-DOM操作与事件 →</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
