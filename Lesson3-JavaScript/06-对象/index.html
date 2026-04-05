@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>第六课：对象</title>
+</head>
+<body>
+    <!-- 本课程专注于JavaScript对象，页面不需要任何内容 -->
+    <!-- 请打开浏览器控制台（F12）查看输出结果 -->
+
+    <script>
+        // ==================== 第一部分：对象的创建 ====================
+
+        console.log("=== 对象的创建 ===\n");
+
+        // 1. 对象字面量（推荐）
+        console.log("--- 对象字面量 ---");
+        const person1 = {
+            name: "张三",
+            age: 20,
+            greet() {
+                console.log(`Hello, I'm ${this.name}`);
+            }
+        };
+        console.log("person1:", person1);
+        person1.greet();
+
+        // 2. Object 构造函数
+        console.log("\n--- Object 构造函数 ---");
+        const person2 = new Object();
+        person2.name = "李四";
+        person2.age = 25;
+        console.log("person2:", person2);
+
+        // 3. 工厂函数
+        console.log("\n--- 工厂函数 ---");
+        function createPerson(name, age) {
+            return {
+                name: name,
+                age: age,
+                greet() {
+                    console.log(`Hello, I'm ${this.name}`);
+                }
+            };
+        }
+        const person3 = createPerson("王五", 30);
+        console.log("person3:", person3);
+        person3.greet();
+
+        // 4. 构造函数
+        console.log("\n--- 构造函数 ---");
+        function Person(name, age) {
+            this.name = name;
+            this.age = age;
+            this.greet = function() {
+                console.log(`Hello, I'm ${this.name}`);
+            };
+        }
+        const person4 = new Person("赵六", 35);
+        console.log("person4:", person4);
+        person4.greet();
+
+        // 5. Object.create()
+        console.log("\n--- Object.create() ---");
+        const proto = {
+            greet() {
+                console.log("Hello from prototype!");
+            }
+        };
+        const person5 = Object.create(proto);
+        person5.name = "孙七";
+        console.log("person5:", person5);
+        person5.greet();
+
+        // 6. ES6 Class
+        console.log("\n--- ES6 Class ---");
+        class PersonClass {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+            
+            greet() {
+                console.log(`Hello, I'm ${this.name}`);
+            }
+            
+            // 静态方法
+            static isAdult(age) {
+                return age >= 18;
+            }
+        }
+        
+        const person6 = new PersonClass("周八", 28);
+        console.log("person6:", person6);
+        person6.greet();
+        console.log("PersonClass.isAdult(20):", PersonClass.isAdult(20));
+
+
+        // ==================== 第二部分：属性的操作 ====================
+
+        console.log("\n=== 属性的操作 ===\n");
+
+        const user = { name: "张三", age: 20 };
+
+        // 1. 访问属性
+        console.log("--- 访问属性 ---");
+        console.log("user.name:", user.name);           // 点表示法
+        console.log("user['age']:", user['age']);       // 方括号表示法
+        
+        const prop = 'name';
+        console.log("user[prop]:", user[prop]);         // 动态属性名
+        console.log("user.gender:", user.gender);       // 不存在的属性返回 undefined
+
+        // 2. 添加和修改属性
+        console.log("\n--- 添加和修改属性 ---");
+        user.email = "zhangsan@example.com";
+        user['phone'] = "13800138000";
+        console.log("添加属性后:", user);
+        
+        user.age = 21;
+        console.log("修改 age 后:", user);
+
+        // 3. 删除属性
+        console.log("\n--- 删除属性 ---");
+        console.log("删除前:", user);
+        delete user.phone;
+        console.log("删除 phone 后:", user);
+
+        // 4. 检查属性
+        console.log("\n--- 检查属性 ---");
+        console.log("'name' in user:", 'name' in user);                 // true
+        console.log("'gender' in user:", 'gender' in user);             // false
+        console.log("user.hasOwnProperty('name'):", user.hasOwnProperty('name'));  // true
+        console.log("'toString' in user:", 'toString' in user);         // true（继承）
+        console.log("user.hasOwnProperty('toString'):", user.hasOwnProperty('toString'));  // false
+
+
+        // ==================== 第三部分：对象的遍历 ====================
+
+        console.log("\n=== 对象的遍历 ===\n");
+
+        const student = {
+            name: "李四",
+            age: 22,
+            major: "计算机科学",
+            grade: "A"
+        };
+
+        // 1. for...in
+        console.log("--- for...in ---");
+        console.log("遍历 student:");
+        for (let key in student) {
+            console.log(`  ${key}: ${student[key]}`);
+        }
+
+        // 2. Object.keys()
+        console.log("\n--- Object.keys() ---");
+        const keys = Object.keys(student);
+        console.log("keys:", keys);
+
+        // 3. Object.values()
+        console.log("\n--- Object.values() ---");
+        const values = Object.values(student);
+        console.log("values:", values);
+
+        // 4. Object.entries()
+        console.log("\n--- Object.entries() ---");
+        const entries = Object.entries(student);
+        console.log("entries:", entries);
+        
+        // 使用解构遍历
+        console.log("使用 Object.entries 遍历:");
+        for (const [key, value] of Object.entries(student)) {
+            console.log(`  ${key}: ${value}`);
+        }
+
+
+        // ==================== 第四部分：对象的合并和拷贝 ====================
+
+        console.log("\n=== 对象的合并和拷贝 ===\n");
+
+        // 1. Object.assign() - 浅拷贝
+        console.log("--- Object.assign() ---");
+        const target = { a: 1, b: 2 };
+        const source1 = { b: 3, c: 4 };
+        const source2 = { d: 5 };
+        
+        Object.assign(target, source1, source2);
+        console.log("assign 后:", target);  // {a: 1, b: 3, c: 4, d: 5}
+        
+        // 用于合并对象
+        const merged = Object.assign({}, {a: 1}, {b: 2}, {c: 3});
+        console.log("合并新对象:", merged);
+
+        // 2. 展开运算符（ES6）
+        console.log("\n--- 展开运算符 ---");
+        const obj1 = { x: 1, y: 2 };
+        const obj2 = { ...obj1, z: 3 };
+        console.log("obj2:", obj2);
+        
+        // 合并多个对象
+        const combined = { ...obj1, ...{a: 10}, ...{b: 20} };
+        console.log("combined:", combined);
+        
+        // 覆盖属性
+        const overwritten = { ...obj1, x: 100 };
+        console.log("overwritten:", overwritten);
+
+        // 3. 深拷贝
+        console.log("\n--- 深拷贝 ---");
+        const original = {
+            name: "张三",
+            info: {
+                age: 20,
+                address: {
+                    city: "北京"
+                }
+            }
+        };
+        
+        // 浅拷贝的问题
+        const shallowCopy = { ...original };
+        shallowCopy.info.age = 30;
+        console.log("浅拷贝修改后，原对象:", original.info.age);  // 30（被修改了！）
+        
+        // 深拷贝
+        const deepCopy = JSON.parse(JSON.stringify(original));
+        deepCopy.info.age = 40;
+        console.log("深拷贝修改后，原对象:", original.info.age);   // 30（保持不变）
+        console.log("深拷贝对象:", deepCopy.info.age);             // 40
+
+
+        // ==================== 第五部分：原型和原型链 ====================
+
+        console.log("\n=== 原型和原型链 ===\n");
+
+        // 1. 原型对象
+        console.log("--- 原型对象 ---");
+        const obj = { name: "测试" };
+        console.log("obj.__proto__ === Object.prototype:", obj.__proto__ === Object.prototype);
+
+        // 2. 原型链示例
+        console.log("\n--- 原型链 ---");
+        const animal = {
+            type: "动物",
+            speak() {
+                console.log("动物叫声");
+            }
+        };
+        
+        const dog = Object.create(animal);
+        dog.breed = "狗";
+        dog.bark = function() {
+            console.log("汪汪！");
+        };
+        
+        const goldenRetriever = Object.create(dog);
+        goldenRetriever.name = "金毛";
+        
+        console.log("goldenRetriever.name:", goldenRetriever.name);  // 自身属性
+        goldenRetriever.bark();  // 从 dog 原型找到
+        goldenRetriever.speak(); // 从 animal 原型找到
+        
+        console.log("原型链:");
+        console.log("goldenRetriever.__proto__ === dog:", goldenRetriever.__proto__ === dog);
+        console.log("dog.__proto__ === animal:", dog.__proto__ === animal);
+        console.log("animal.__proto__ === Object.prototype:", animal.__proto__ === Object.prototype);
+
+        // 3. 构造函数和原型
+        console.log("\n--- 构造函数和原型 ---");
+        function Cat(name) {
+            this.name = name;
+        }
+        
+        Cat.prototype.meow = function() {
+            console.log(`${this.name}: 喵喵~`);
+        };
+        
+        Cat.prototype.species = "猫科";
+        
+        const kitty = new Cat("小花");
+        console.log("kitty.name:", kitty.name);
+        kitty.meow();
+        console.log("kitty.species:", kitty.species);
+        
+        // 检查原型关系
+        console.log("kitty.__proto__ === Cat.prototype:", kitty.__proto__ === Cat.prototype);
+        console.log("Cat.prototype.constructor === Cat:", Cat.prototype.constructor === Cat);
+        
+        // 4. instanceof
+        console.log("\n--- instanceof ---");
+        console.log("kitty instanceof Cat:", kitty instanceof Cat);
+        console.log("kitty instanceof Object:", kitty instanceof Object);
+
+
+        // ==================== 第六部分：ES6+ 对象新特性 ====================
+
+        console.log("\n=== ES6+ 对象新特性 ===\n");
+
+        // 1. 属性简写
+        console.log("--- 属性简写 ---");
+        const name = "张三";
+        const age = 20;
+        const personES6 = { name, age };
+        console.log("属性简写:", personES6);
+
+        // 2. 方法简写
+        console.log("\n--- 方法简写 ---");
+        const personMethod = {
+            name: "李四",
+            greet() {  // 不需要 function 关键字
+                console.log(`Hello, ${this.name}`);
+            }
+        };
+        personMethod.greet();
+
+        // 3. 计算属性名
+        console.log("\n--- 计算属性名 ---");
+        const propName = "name";
+        const dynamicObj = {
+            [propName]: "王五",
+            ["age"]: 25,
+            ["say" + "Hello"]() {
+                console.log("Hello!");
+            }
+        };
+        console.log("动态属性对象:", dynamicObj);
+        dynamicObj.sayHello();
+
+        // 4. Object.is()
+        console.log("\n--- Object.is() ---");
+        console.log("Object.is(NaN, NaN):", Object.is(NaN, NaN));  // true
+        console.log("NaN === NaN:", NaN === NaN);                  // false
+        console.log("Object.is(+0, -0):", Object.is(+0, -0));      // false
+        console.log("+0 === -0:", +0 === -0);                      // true
+
+
+        // ==================== 第七部分：getter 和 setter ====================
+
+        console.log("\n=== getter 和 setter ===\n");
+
+        // 1. 基本用法
+        console.log("--- 基本用法 ---");
+        const userWithGetter = {
+            firstName: "张",
+            lastName: "三",
+            
+            get fullName() {
+                return this.firstName + this.lastName;
+            },
+            
+            set fullName(value) {
+                [this.firstName, this.lastName] = value.split(' ');
+            }
+        };
+        
+        console.log("fullName:", userWithGetter.fullName);  // "张三"
+        userWithGetter.fullName = "李 四";
+        console.log("firstName:", userWithGetter.firstName);  // "李"
+        console.log("lastName:", userWithGetter.lastName);    // "四"
+
+        // 2. 使用 defineProperty
+        console.log("\n--- 使用 defineProperty ---");
+        const userDefine = { firstName: "王", lastName: "五" };
+        
+        Object.defineProperty(userDefine, 'fullName', {
+            get() {
+                return this.firstName + this.lastName;
+            },
+            set(value) {
+                [this.firstName, this.lastName] = value.split(' ');
+            },
+            enumerable: true,
+            configurable: true
+        });
+        
+        console.log("defineProperty fullName:", userDefine.fullName);
+
+
+        // ==================== 第八部分：对象的冻结和密封 ====================
+
+        console.log("\n=== 对象的冻结和密封 ===\n");
+
+        // 1. Object.freeze() - 冻结
+        console.log("--- Object.freeze() ---");
+        const frozenObj = { a: 1, b: 2 };
+        Object.freeze(frozenObj);
+        
+        console.log("冻结前:", frozenObj);
+        frozenObj.a = 100;  // 失败（严格模式下报错）
+        frozenObj.c = 3;    // 失败
+        delete frozenObj.b; // 失败
+        console.log("尝试修改后:", frozenObj);
+        console.log("Object.isFrozen(frozenObj):", Object.isFrozen(frozenObj));
+
+        // 2. Object.seal() - 密封
+        console.log("\n--- Object.seal() ---");
+        const sealedObj = { a: 1, b: 2 };
+        Object.seal(sealedObj);
+        
+        console.log("密封前:", sealedObj);
+        sealedObj.a = 100;  // 成功
+        sealedObj.c = 3;    // 失败
+        delete sealedObj.b; // 失败
+        console.log("尝试修改后:", sealedObj);
+        console.log("Object.isSealed(sealedObj):", Object.isSealed(sealedObj));
+
+        // 3. Object.preventExtensions() - 防止扩展
+        console.log("\n--- Object.preventExtensions() ---");
+        const extensibleObj = { a: 1 };
+        Object.preventExtensions(extensibleObj);
+        
+        console.log("防止扩展前:", extensibleObj);
+        extensibleObj.a = 100;  // 成功
+        extensibleObj.b = 2;    // 失败
+        delete extensibleObj.a; // 成功
+        console.log("尝试修改后:", extensibleObj);
+        console.log("Object.isExtensible(extensibleObj):", Object.isExtensible(extensibleObj));
+
+
+        // ==================== 第九部分：this 在对象中的指向 ====================
+
+        console.log("\n=== this 在对象中的指向 ===\n");
+
+        // 1. 方法中的 this
+        console.log("--- 方法中的 this ---");
+        const thisDemo = {
+            name: "张三",
+            showThis() {
+                console.log("showThis 中的 this.name:", this.name);
+            }
+        };
+        thisDemo.showThis();  // "张三"
+
+        // 2. 箭头函数中的 this
+        console.log("\n--- 箭头函数中的 this ---");
+        const arrowDemo = {
+            name: "李四",
+            showThis: () => {
+                console.log("箭头函数中的 this.name:", this.name);  // undefined
+            }
+        };
+        arrowDemo.showThis();
+
+        // 3. 嵌套函数中的 this
+        console.log("\n--- 嵌套函数中的 this ---");
+        const nestedThis = {
+            name: "王五",
+            delayedShow: function() {
+                // 普通函数
+                setTimeout(function() {
+                    console.log("普通函数 setTimeout:", this.name);  // undefined
+                }, 0);
+                
+                // 箭头函数
+                setTimeout(() => {
+                    console.log("箭头函数 setTimeout:", this.name);  // "王五"
+                }, 0);
+            }
+        };
+        nestedThis.delayedShow();
+
+        // 4. 方法被赋值给变量后调用
+        console.log("\n--- 方法赋值后调用 ---");
+        const detachedMethod = thisDemo.showThis;
+        // detachedMethod();  // undefined（this 指向全局对象）
+        
+        // 使用 bind 绑定 this
+        const boundMethod = thisDemo.showThis.bind(thisDemo);
+        boundMethod();  // "张三"
+
+
+        // ==================== 综合练习 ====================
+
+        console.log("\n=== 综合练习 ===\n");
+
+        // 练习1：创建一个带私有属性的类
+        console.log("--- 练习1: 私有属性 ---");
+        class BankAccount {
+            #balance = 0;  // 私有字段（ES2022）
+            
+            constructor(initialBalance) {
+                this.#balance = initialBalance;
+            }
+            
+            deposit(amount) {
+                if (amount > 0) {
+                    this.#balance += amount;
+                    return `存入 ${amount}，当前余额: ${this.#balance}`;
+                }
+                return "金额必须大于0";
+            }
+            
+            withdraw(amount) {
+                if (amount > this.#balance) {
+                    return "余额不足";
+                }
+                this.#balance -= amount;
+                return `取出 ${amount}，当前余额: ${this.#balance}`;
+            }
+            
+            getBalance() {
+                return this.#balance;
+            }
+        }
+        
+        const account = new BankAccount(1000);
+        console.log(`初始余额: ${account.getBalance()}`);
+        console.log(account.deposit(500));
+        console.log(account.withdraw(200));
+        console.log(account.withdraw(2000));
+        // account.#balance;  // 语法错误！无法直接访问
+
+        // 练习2：继承示例
+        console.log("\n--- 练习2: 继承 ---");
+        class Animal {
+            constructor(name) {
+                this.name = name;
+            }
+            
+            speak() {
+                console.log(`${this.name} 发出声音`);
+            }
+        }
+        
+        class Dog extends Animal {
+            constructor(name, breed) {
+                super(name);
+                this.breed = breed;
+            }
+            
+            speak() {
+                console.log(`${this.name}: 汪汪！`);
+            }
+            
+            fetch() {
+                console.log(`${this.name} 正在捡球`);
+            }
+        }
+        
+        class GoldenRetriever extends Dog {
+            constructor(name) {
+                super(name, "金毛寻回犬");
+            }
+            
+            guide() {
+                console.log(`${this.name} 是优秀的导盲犬`);
+            }
+        }
+        
+        const myDog = new GoldenRetriever("旺财");
+        myDog.speak();  // "旺财: 汪汪！"
+        myDog.fetch();  // "旺财 正在捡球"
+        myDog.guide();  // "旺财 是优秀的导盲犬"
+        console.log("品种:", myDog.breed);
+
+
+        // ==================== 总结 ====================
+        console.log("\n=== 课程总结 ===");
+        console.log("1. 对象创建：字面量、构造函数、Object.create()、Class");
+        console.log("2. 属性操作：访问、添加、修改、删除、检查");
+        console.log("3. 对象遍历：for...in、Object.keys/values/entries");
+        console.log("4. 对象合并：Object.assign()、展开运算符 {...obj}");
+        console.log("5. 原型链：对象继承属性和方法的机制");
+        console.log("6. getter/setter：计算属性、数据验证");
+        console.log("7. 冻结/密封：freeze、seal、preventExtensions");
+        console.log("8. this 指向：取决于调用方式，箭头函数继承外层 this");
+        console.log("\n请打开控制台查看更多详细信息！");
+    </script>
+</body>
+</html>

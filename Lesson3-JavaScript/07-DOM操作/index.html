@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>第七课：DOM操作</title>
+    <style>
+        /* 仅用于演示，尽量保持简洁 */
+        .demo-box {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .highlight {
+            background-color: yellow;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>第七课：DOM操作</h1>
+    <p>请打开浏览器控制台（F12）查看输出结果</p>
+    
+    <!-- 演示用的 HTML 元素 -->
+    <div id="container" class="demo-box">
+        <p id="text1" class="text-item">第一段文本</p>
+        <p id="text2" class="text-item highlight">第二段文本（高亮）</p>
+        <p id="text3" class="text-item hidden">第三段文本（隐藏）</p>
+    </div>
+    
+    <div id="button-container" class="demo-box">
+        <button id="btn1" data-action="add">添加元素</button>
+        <button id="btn2" data-action="remove">删除元素</button>
+        <button id="btn3" data-action="toggle">切换样式</button>
+    </div>
+    
+    <ul id="list">
+        <li class="list-item">项目 1</li>
+        <li class="list-item">项目 2</li>
+        <li class="list-item">项目 3</li>
+    </ul>
+
+    <script>
+        // ==================== 第一部分：选择 DOM 元素 ====================
+
+        console.log("=== 选择 DOM 元素 ===\n");
+
+        // 1. 基本选择方法
+        console.log("--- getElementById ---");
+        const container = document.getElementById('container');
+        console.log("container:", container);
+        console.log("container.id:", container.id);
+        console.log("container.className:", container.className);
+
+        console.log("\n--- getElementsByClassName ---");
+        const textItems = document.getElementsByClassName('text-item');
+        console.log("textItems (HTMLCollection):", textItems);
+        console.log("textItems.length:", textItems.length);
+        console.log("textItems[0]:", textItems[0]);
+
+        console.log("\n--- getElementsByTagName ---");
+        const allParagraphs = document.getElementsByTagName('p');
+        console.log("所有 <p> 元素数量:", allParagraphs.length);
+
+        // 2. 现代选择方法（推荐）
+        console.log("\n--- querySelector ---");
+        const firstText = document.querySelector('.text-item');
+        console.log("第一个 .text-item:", firstText);
+        
+        const highlightText = document.querySelector('.highlight');
+        console.log("第一个 .highlight:", highlightText);
+
+        console.log("\n--- querySelectorAll ---");
+        const allTextItems = document.querySelectorAll('.text-item');
+        console.log("所有 .text-item (NodeList):", allTextItems);
+        console.log("allTextItems.length:", allTextItems.length);
+        
+        // NodeList 支持 forEach
+        console.log("遍历所有 text-item:");
+        allTextItems.forEach((item, index) => {
+            console.log(`  [${index}] ${item.textContent}`);
+        });
+
+        // 3. 其他选择方法
+        console.log("\n--- 其他选择方法 ---");
+        const buttons = document.querySelectorAll('button');
+        console.log("所有按钮:", buttons);
+
+
+        // ==================== 第二部分：遍历 DOM ====================
+
+        console.log("\n=== 遍历 DOM ===\n");
+
+        // 1. 父子关系
+        console.log("--- 父子关系 ---");
+        const list = document.getElementById('list');
+        console.log("list.parentNode:", list.parentNode.tagName);
+        console.log("list.parentElement:", list.parentElement.tagName);
+        console.log("list.children.length:", list.children.length);
+        console.log("list.childNodes.length (包括文本节点):", list.childNodes.length);
+        console.log("list.firstElementChild:", list.firstElementChild.textContent);
+        console.log("list.lastElementChild:", list.lastElementChild.textContent);
+
+        // 2. 兄弟关系
+        console.log("\n--- 兄弟关系 ---");
+        const firstItem = list.firstElementChild;
+        console.log("firstItem.nextElementSibling:", firstItem.nextElementSibling.textContent);
+        
+        const secondItem = firstItem.nextElementSibling;
+        console.log("secondItem.previousElementSibling:", secondItem.previousElementSibling.textContent);
+
+        // 3. 遍历所有子元素
+        console.log("\n--- 遍历所有子元素 ---");
+        console.log("list 的所有子元素:");
+        [...list.children].forEach((child, index) => {
+            console.log(`  [${index}] ${child.textContent}`);
+        });
+
+
+        // ==================== 第三部分：操作元素内容 ====================
+
+        console.log("\n=== 操作元素内容 ===\n");
+
+        // 1. textContent
+        console.log("--- textContent ---");
+        const text1 = document.getElementById('text1');
+        console.log("修改前:", text1.textContent);
+        text1.textContent = '这是修改后的文本';
+        console.log("修改后:", text1.textContent);
+
+        // 2. innerText（仅可见文本）
+        console.log("\n--- innerText vs textContent ---");
+        const text3 = document.getElementById('text3');
+        console.log("textContent (包括隐藏元素):", text3.textContent);
+        console.log("innerText (仅可见元素):", text3.innerText || '(隐藏元素返回空)');
+
+        // 3. innerHTML
+        console.log("\n--- innerHTML ---");
+        const container2 = document.createElement('div');
+        container2.innerHTML = '<strong>粗体文本</strong> 和 <em>斜体文本</em>';
+        document.body.appendChild(container2);
+        console.log("innerHTML:", container2.innerHTML);
+        
+        // 4. outerHTML
+        console.log("\n--- outerHTML ---");
+        console.log("container2.outerHTML:", container2.outerHTML);
+        
+        // 清理
+        container2.remove();
+
+
+        // ==================== 第四部分：操作元素属性 ====================
+
+        console.log("\n=== 操作元素属性 ===\n");
+
+        // 1. 标准属性
+        console.log("--- 标准属性 ---");
+        const btn1 = document.getElementById('btn1');
+        console.log("btn1.id:", btn1.id);
+        console.log("btn1.textContent:", btn1.textContent);
+        
+        // 修改属性
+        btn1.id = 'btn1-new';
+        console.log("修改后的 id:", btn1.id);
+        btn1.id = 'btn1';  // 恢复
+
+        // 2. getAttribute / setAttribute / removeAttribute
+        console.log("\n--- 通用属性方法 ---");
+        console.log("btn1.getAttribute('data-action'):", btn1.getAttribute('data-action'));
+        
+        btn1.setAttribute('data-custom', 'custom-value');
+        console.log("设置后:", btn1.getAttribute('data-custom'));
+        
+        btn1.removeAttribute('data-custom');
+        console.log("移除后:", btn1.hasAttribute('data-custom'));
+
+        // 3. 自定义数据属性（data-*）
+        console.log("\n--- data-* 属性 ---");
+        buttons.forEach(btn => {
+            console.log(`按钮 "${btn.textContent}" 的 data-action: ${btn.dataset.action}`);
+        });
+        
+        // 设置 data 属性
+        btn1.dataset.status = 'active';
+        console.log("btn1.dataset.status:", btn1.dataset.status);
+        
+        // data-* 自动转换驼峰式
+        btn1.dataset.userName = '张三';
+        console.log("btn1.dataset.userName:", btn1.dataset.userName);
+
+        // 4. classList（推荐）
+        console.log("\n--- classList ---");
+        const text2 = document.getElementById('text2');
+        console.log("text2.classList:", [...text2.classList]);
+        
+        // 添加类
+        text2.classList.add('new-class');
+        console.log("添加后:", [...text2.classList]);
+        
+        // 移除类
+        text2.classList.remove('new-class');
+        console.log("移除后:", [...text2.classList]);
+        
+        // 切换类
+        text2.classList.toggle('highlight');
+        console.log("切换 highlight 后:", [...text2.classList]);
+        text2.classList.toggle('highlight');  // 恢复
+        
+        // 检查类
+        console.log("是否包含 'highlight':", text2.classList.contains('highlight'));
+        console.log("是否包含 'nonexistent':", text2.classList.contains('nonexistent'));
+
+
+        // ==================== 第五部分：操作元素样式 ====================
+
+        console.log("\n=== 操作元素样式 ===\n");
+
+        // 1. style 属性
+        console.log("--- style 属性 ---");
+        const styleDemo = document.createElement('div');
+        styleDemo.textContent = '样式演示';
+        document.body.appendChild(styleDemo);
+        
+        styleDemo.style.color = 'red';
+        styleDemo.style.backgroundColor = '#f0f0f0';
+        styleDemo.style.padding = '10px';
+        styleDemo.style.fontSize = '18px';
+        styleDemo.style.border = '2px solid blue';
+        
+        console.log("设置的样式:");
+        console.log("  color:", styleDemo.style.color);
+        console.log("  backgroundColor:", styleDemo.style.backgroundColor);
+        
+        // 2. getComputedStyle()
+        console.log("\n--- getComputedStyle ---");
+        const computedStyle = window.getComputedStyle(styleDemo);
+        console.log("计算后的 font-size:", computedStyle.fontSize);
+        console.log("计算后的 color:", computedStyle.color);
+        
+        // 清理
+        styleDemo.remove();
+
+
+        // ==================== 第六部分：创建和插入元素 ====================
+
+        console.log("\n=== 创建和插入元素 ===\n");
+
+        // 1. 创建元素
+        console.log("--- 创建元素 ---");
+        const newDiv = document.createElement('div');
+        newDiv.id = 'new-div';
+        newDiv.className = 'demo-item';
+        newDiv.textContent = '这是一个新创建的 div';
+        
+        const newSpan = document.createElement('span');
+        newSpan.textContent = ' - 附带的 span';
+        newDiv.appendChild(newSpan);
+        
+        console.log("newDiv:", newDiv.outerHTML);
+
+        // 2. 插入元素
+        console.log("\n--- 插入元素 ---");
+        const demoContainer = document.createElement('div');
+        demoContainer.id = 'demo-container';
+        demoContainer.style.border = '1px dashed gray';
+        demoContainer.style.padding = '10px';
+        demoContainer.style.margin = '10px 0';
+        document.body.appendChild(demoContainer);
+        
+        // appendChild
+        const item1 = document.createElement('p');
+        item1.textContent = '通过 appendChild 添加';
+        demoContainer.appendChild(item1);
+        
+        // append（ES6，可添加多个）
+        const item2 = document.createElement('p');
+        item2.textContent = '通过 append 添加';
+        const item3 = document.createElement('p');
+        item3.textContent = '也是通过 append 添加';
+        demoContainer.append(item2, item3, ' - 纯文本');
+        
+        // prepend（在开头添加）
+        const item0 = document.createElement('p');
+        item0.textContent = '通过 prepend 添加（在开头）';
+        demoContainer.prepend(item0);
+        
+        // insertAdjacentHTML
+        demoContainer.insertAdjacentHTML('beforeend', '<p>通过 insertAdjacentHTML 添加</p>');
+        
+        console.log("demoContainer 内容:", demoContainer.innerHTML);
+
+        // 3. 替换和删除元素
+        console.log("\n--- 替换和删除元素 ---");
+        const replaceTarget = demoContainer.querySelector('p');
+        const replacement = document.createElement('p');
+        replacement.textContent = '这是替换后的元素';
+        replacement.style.color = 'green';
+        
+        replaceTarget.replaceWith(replacement);
+        console.log("替换后第一个 p:", demoContainer.querySelector('p').textContent);
+        
+        // 删除元素
+        const toRemove = demoContainer.querySelector('p:nth-child(2)');
+        toRemove.remove();
+        console.log("删除第二个 p 后，子元素数量:", demoContainer.children.length);
+        
+        // 清理
+        demoContainer.remove();
+
+        // 4. 克隆元素
+        console.log("\n--- 克隆元素 ---");
+        const original = document.createElement('div');
+        original.innerHTML = '<span>内部内容</span>';
+        
+        const shallowClone = original.cloneNode(false);  // 浅克隆
+        const deepClone = original.cloneNode(true);      // 深克隆
+        
+        console.log("原元素:", original.outerHTML);
+        console.log("浅克隆:", shallowClone.outerHTML);
+        console.log("深克隆:", deepClone.outerHTML);
+
+
+        // ==================== 第七部分：DOM 尺寸和位置 ====================
+
+        console.log("\n=== DOM 尺寸和位置 ===\n");
+
+        const sizeDemo = document.createElement('div');
+        sizeDemo.style.width = '200px';
+        sizeDemo.style.height = '100px';
+        sizeDemo.style.padding = '20px';
+        sizeDemo.style.border = '5px solid black';
+        sizeDemo.style.margin = '10px';
+        sizeDemo.textContent = '尺寸演示元素';
+        document.body.appendChild(sizeDemo);
+
+        // 获取尺寸
+        console.log("--- 元素尺寸 ---");
+        console.log("offsetWidth (含border):", sizeDemo.offsetWidth, "px");  // 200 + 40 + 10 = 250
+        console.log("offsetHeight (含border):", sizeDemo.offsetHeight, "px");
+        console.log("clientWidth (不含border):", sizeDemo.clientWidth, "px");  // 200 + 40 = 240
+        console.log("clientHeight (不含border):", sizeDemo.clientHeight, "px");
+
+        // 获取位置
+        console.log("\n--- 元素位置 ---");
+        const rect = sizeDemo.getBoundingClientRect();
+        console.log("getBoundingClientRect():");
+        console.log("  left:", rect.left);
+        console.log("  top:", rect.top);
+        console.log("  width:", rect.width);
+        console.log("  height:", rect.height);
+
+        // 清理
+        sizeDemo.remove();
+
+
+        // ==================== 第八部分：DOM 事件 ====================
+
+        console.log("\n=== DOM 事件 ===\n");
+
+        // 创建演示按钮
+        const eventDemoBtn = document.createElement('button');
+        eventDemoBtn.id = 'event-demo-btn';
+        eventDemoBtn.textContent = '点击我（查看控制台）';
+        eventDemoBtn.style.padding = '10px 20px';
+        eventDemoBtn.style.fontSize = '16px';
+        document.body.appendChild(eventDemoBtn);
+
+        // 1. 添加事件监听
+        console.log("--- 添加事件监听 ---");
+        eventDemoBtn.addEventListener('click', function(event) {
+            console.log('按钮被点击了！');
+            console.log('event.type:', event.type);
+            console.log('event.target:', event.target.textContent);
+            console.log('event.currentTarget:', event.currentTarget.textContent);
+        });
+
+        // 2. 一次性事件
+        console.log("\n--- 一次性事件 ---");
+        const onceBtn = document.createElement('button');
+        onceBtn.textContent = '只能点击一次';
+        document.body.appendChild(onceBtn);
+        
+        onceBtn.addEventListener('click', function() {
+            console.log('这是唯一一次输出');
+            this.textContent = '已经点击过了';
+            this.disabled = true;
+        }, { once: true });
+
+        // 3. 事件委托示例
+        console.log("\n--- 事件委托 ---");
+        const delegateContainer = document.createElement('div');
+        delegateContainer.innerHTML = `
+            <button data-color="red">红色</button>
+            <button data-color="green">绿色</button>
+            <button data-color="blue">蓝色</button>
+        `;
+        document.body.appendChild(delegateContainer);
+        
+        delegateContainer.addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON') {
+                const color = e.target.dataset.color;
+                console.log('选择了颜色:', color);
+                e.target.style.backgroundColor = color;
+                e.target.style.color = 'white';
+            }
+        });
+
+        console.log("请点击上面的按钮查看效果");
+
+
+        // ==================== 第九部分：性能优化技巧 ====================
+
+        console.log("\n=== 性能优化技巧 ===\n");
+
+        // 1. 使用文档片段
+        console.log("--- 使用文档片段 ---");
+        const fragment = document.createDocumentFragment();
+        const startTime1 = performance.now();
+        
+        for (let i = 0; i < 100; i++) {
+            const item = document.createElement('div');
+            item.textContent = `项目 ${i}`;
+            item.style.display = 'none';  // 隐藏，不影响页面
+            fragment.appendChild(item);
+        }
+        
+        const tempContainer = document.createElement('div');
+        tempContainer.id = 'temp-container';
+        tempContainer.appendChild(fragment);
+        document.body.appendChild(tempContainer);
+        
+        const endTime1 = performance.now();
+        console.log(`使用文档片段创建 100 个元素耗时: ${(endTime1 - startTime1).toFixed(2)} ms`);
+        
+        // 清理
+        setTimeout(() => tempContainer.remove(), 100);
+
+        // 2. 缓存 DOM 查询
+        console.log("\n--- 缓存 DOM 查询 ---");
+        const startTime2 = performance.now();
+        
+        // 不推荐：多次查询
+        // for (let i = 0; i < 100; i++) {
+        //     document.getElementById('container').style.opacity = i / 100;
+        // }
+        
+        // 推荐：缓存查询
+        const cachedContainer = document.getElementById('container');
+        for (let i = 0; i < 100; i++) {
+            // cachedContainer.style.opacity = i / 100;  // 实际修改会影响性能测试
+        }
+        
+        const endTime2 = performance.now();
+        console.log(`缓存查询执行 100 次操作耗时: ${(endTime2 - startTime2).toFixed(2)} ms`);
+
+
+        // ==================== 综合示例 ====================
+
+        console.log("\n=== 综合示例：动态列表操作 ===\n");
+
+        // 创建一个可交互的列表示例
+        const todoContainer = document.createElement('div');
+        todoContainer.innerHTML = `
+            <h3>待办事项列表</h3>
+            <input type="text" id="todo-input" placeholder="输入待办事项">
+            <button id="todo-add">添加</button>
+            <ul id="todo-list"></ul>
+        `;
+        document.body.appendChild(todoContainer);
+
+        const todoInput = document.getElementById('todo-input');
+        const todoAddBtn = document.getElementById('todo-add');
+        const todoList = document.getElementById('todo-list');
+
+        function addTodo() {
+            const text = todoInput.value.trim();
+            if (!text) {
+                console.log('请输入内容');
+                return;
+            }
+
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span class="todo-text">${text}</span>
+                <button class="todo-delete">删除</button>
+                <button class="todo-toggle">完成</button>
+            `;
+            
+            // 删除功能
+            li.querySelector('.todo-delete').addEventListener('click', () => {
+                li.remove();
+                console.log('删除待办:', text);
+            });
+            
+            // 完成功能
+            li.querySelector('.todo-toggle').addEventListener('click', () => {
+                const textSpan = li.querySelector('.todo-text');
+                textSpan.style.textDecoration = 
+                    textSpan.style.textDecoration === 'line-through' ? 'none' : 'line-through';
+                console.log('切换完成状态:', text);
+            });
+
+            todoList.appendChild(li);
+            todoInput.value = '';
+            console.log('添加待办:', text);
+        }
+
+        todoAddBtn.addEventListener('click', addTodo);
+        todoInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addTodo();
+        });
+
+        console.log("待办事项列表演示已创建，请使用输入框添加待办");
+
+
+        // ==================== 总结 ====================
+        console.log("\n=== 课程总结 ===");
+        console.log("1. 选择元素：querySelector/querySelectorAll（推荐）");
+        console.log("2. 遍历 DOM：parentNode/children/nextElementSibling 等");
+        console.log("3. 操作内容：textContent/innerText/innerHTML");
+        console.log("4. 操作属性：getAttribute/dataset/classList");
+        console.log("5. 操作样式：style / getComputedStyle()");
+        console.log("6. 创建插入：createElement/append/prepend/insertAdjacentHTML");
+        console.log("7. 事件处理：addEventListener/removeEventListener");
+        console.log("8. 性能优化：使用文档片段、缓存查询");
+        console.log("\n请打开控制台查看更多详细信息！");
+    </script>
+</body>
+</html>

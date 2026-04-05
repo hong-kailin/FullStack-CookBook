@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>第三课：流程控制</title>
+</head>
+<body>
+    <!-- 本课程专注于JavaScript流程控制，页面不需要任何内容 -->
+    <!-- 请打开浏览器控制台（F12）查看输出结果 -->
+
+    <script>
+        // ==================== 第一部分：if 条件语句 ====================
+
+        console.log("=== 条件语句 ===\n");
+
+        // 1. 简单的 if 语句
+        console.log("--- if 语句 ---");
+        let age = 20;
+        if (age >= 18) {
+            console.log("你已经成年了");
+        }
+
+        // 2. if...else 语句
+        console.log("\n--- if...else 语句 ---");
+        let score = 75;
+        if (score >= 60) {
+            console.log(`成绩 ${score} 分：及格`);
+        } else {
+            console.log(`成绩 ${score} 分：不及格`);
+        }
+
+        // 3. if...else if...else 语句
+        console.log("\n--- if...else if...else 语句 ---");
+        let grade = score;
+        if (grade >= 90) {
+            console.log(`成绩 ${grade} 分：优秀`);
+        } else if (grade >= 80) {
+            console.log(`成绩 ${grade} 分：良好`);
+        } else if (grade >= 70) {
+            console.log(`成绩 ${grade} 分：中等`);
+        } else if (grade >= 60) {
+            console.log(`成绩 ${grade} 分：及格`);
+        } else {
+            console.log(`成绩 ${grade} 分：不及格`);
+        }
+
+        // 4. 嵌套 if 语句
+        console.log("\n--- 嵌套 if 语句 ---");
+        let isMember = true;
+        let purchaseAmount = 200;
+        
+        if (isMember) {
+            if (purchaseAmount >= 100) {
+                console.log(`会员消费 ${purchaseAmount} 元，享受 8 折优惠`);
+            } else {
+                console.log(`会员消费 ${purchaseAmount} 元，享受 9 折优惠`);
+            }
+        } else {
+            console.log(`非会员消费 ${purchaseAmount} 元，无优惠`);
+        }
+
+        // 5. 多条件组合
+        console.log("\n--- 多条件组合 ---");
+        let hasTicket = true;
+        let hasID = true;
+        
+        if (hasTicket && hasID) {
+            console.log("可以入场");
+        } else if (!hasTicket) {
+            console.log("请先购票");
+        } else {
+            console.log("请携带身份证");
+        }
+
+
+        // ==================== 第二部分：switch 语句 ====================
+
+        console.log("\n=== switch 语句 ===\n");
+
+        // 基本用法
+        console.log("--- 基本 switch ---");
+        let day = new Date().getDay();  // 0-6，0是周日
+        let dayName;
+        
+        switch (day) {
+            case 0:
+                dayName = "星期日";
+                break;
+            case 1:
+                dayName = "星期一";
+                break;
+            case 2:
+                dayName = "星期二";
+                break;
+            case 3:
+                dayName = "星期三";
+                break;
+            case 4:
+                dayName = "星期四";
+                break;
+            case 5:
+                dayName = "星期五";
+                break;
+            case 6:
+                dayName = "星期六";
+                break;
+            default:
+                dayName = "未知";
+        }
+        console.log(`今天是：${dayName}`);
+
+        // case 穿透（多个 case 共享代码）
+        console.log("\n--- case 穿透 ---");
+        let month = 3;
+        let season;
+        
+        switch (month) {
+            case 3:
+            case 4:
+            case 5:
+                season = "春季";
+                break;
+            case 6:
+            case 7:
+            case 8:
+                season = "夏季";
+                break;
+            case 9:
+            case 10:
+            case 11:
+                season = "秋季";
+                break;
+            case 12:
+            case 1:
+            case 2:
+                season = "冬季";
+                break;
+            default:
+                season = "无效月份";
+        }
+        console.log(`${month} 月属于：${season}`);
+
+        // 简单计算器示例
+        console.log("\n--- switch 实现计算器 ---");
+        function calculate(num1, operator, num2) {
+            let result;
+            switch (operator) {
+                case '+':
+                    result = num1 + num2;
+                    break;
+                case '-':
+                    result = num1 - num2;
+                    break;
+                case '*':
+                    result = num1 * num2;
+                    break;
+                case '/':
+                    if (num2 === 0) {
+                        return "错误：除数不能为0";
+                    }
+                    result = num1 / num2;
+                    break;
+                case '%':
+                    result = num1 % num2;
+                    break;
+                case '**':
+                    result = num1 ** num2;
+                    break;
+                default:
+                    return "错误：不支持的运算符";
+            }
+            return `${num1} ${operator} ${num2} = ${result}`;
+        }
+        
+        console.log(calculate(10, '+', 5));
+        console.log(calculate(10, '-', 5));
+        console.log(calculate(10, '*', 5));
+        console.log(calculate(10, '/', 5));
+        console.log(calculate(10, '/', 0));
+
+
+        // ==================== 第三部分：for 循环 ====================
+
+        console.log("\n=== for 循环 ===\n");
+
+        // 1. 基本 for 循环
+        console.log("--- 基本 for 循环 ---");
+        console.log("打印 1 到 5：");
+        for (let i = 1; i <= 5; i++) {
+            console.log(i);
+        }
+
+        // 2. 倒序循环
+        console.log("\n--- 倒序循环 ---");
+        console.log("打印 5 到 1：");
+        for (let i = 5; i >= 1; i--) {
+            console.log(i);
+        }
+
+        // 3. 步长为 2
+        console.log("\n--- 步长为 2 ---");
+        console.log("打印 1 到 10 的奇数：");
+        for (let i = 1; i <= 10; i += 2) {
+            console.log(i);
+        }
+
+        // 4. 累加求和
+        console.log("\n--- 累加求和 ---");
+        let sum = 0;
+        for (let i = 1; i <= 100; i++) {
+            sum += i;
+        }
+        console.log(`1 到 100 的和：${sum}`);  // 5050
+
+        // 5. 遍历数组
+        console.log("\n--- 遍历数组 ---");
+        let fruits = ["苹果", "香蕉", "橙子", "葡萄", "西瓜"];
+        console.log("水果列表：");
+        for (let i = 0; i < fruits.length; i++) {
+            console.log(`${i + 1}. ${fruits[i]}`);
+        }
+
+
+        // ==================== 第四部分：while 循环 ====================
+
+        console.log("\n=== while 循环 ===\n");
+
+        // 1. 基本 while 循环
+        console.log("--- 基本 while 循环 ---");
+        let count = 1;
+        console.log("使用 while 打印 1 到 5：");
+        while (count <= 5) {
+            console.log(count);
+            count++;
+        }
+
+        // 2. 用户输入验证场景（模拟）
+        console.log("\n--- 模拟用户输入验证 ---");
+        let attempts = 0;
+        let correctPassword = "123456";
+        let inputPassword = "12345";  // 模拟错误输入
+        
+        while (inputPassword !== correctPassword && attempts < 3) {
+            attempts++;
+            console.log(`第 ${attempts} 次尝试：密码错误`);
+            if (attempts === 2) {
+                inputPassword = "123456";  // 模拟第3次输入正确
+            }
+        }
+        
+        if (inputPassword === correctPassword) {
+            console.log("登录成功！");
+        } else {
+            console.log("尝试次数过多，账户已锁定");
+        }
+
+        // 3. 猜数字游戏（模拟）
+        console.log("\n--- 猜数字游戏（模拟）---");
+        let target = 42;  // 目标数字
+        let guess = 0;
+        let tries = 0;
+        let guesses = [10, 25, 40, 42];  // 模拟猜测序列
+        
+        while (guess !== target && tries < guesses.length) {
+            guess = guesses[tries];
+            tries++;
+            
+            if (guess < target) {
+                console.log(`第 ${tries} 次猜测：${guess} - 太小了`);
+            } else if (guess > target) {
+                console.log(`第 ${tries} 次猜测：${guess} - 太大了`);
+            }
+        }
+        
+        if (guess === target) {
+            console.log(`第 ${tries} 次猜测：${guess} - 恭喜你猜对了！`);
+        }
+
+
+        // ==================== 第五部分：do...while 循环 ====================
+
+        console.log("\n=== do...while 循环 ===\n");
+
+        // 1. 基本 do...while
+        console.log("--- 基本 do...while ---");
+        let num = 1;
+        console.log("使用 do...while 打印 1 到 5：");
+        do {
+            console.log(num);
+            num++;
+        } while (num <= 5);
+
+        // 2. do...while 至少执行一次的特点
+        console.log("\n--- 至少执行一次 ---");
+        let x = 10;
+        console.log("条件一开始就不满足，但循环体仍会执行一次：");
+        do {
+            console.log(`当前 x = ${x}`);
+            x++;
+        } while (x < 5);  // 条件不满足，但已经执行了一次
+
+        // 3. 菜单选择场景（模拟）
+        console.log("\n--- 模拟菜单选择 ---");
+        let choice;
+        let menuOptions = [1, 2, 3, 0];  // 模拟用户选择序列
+        let optionIndex = 0;
+        
+        do {
+            choice = menuOptions[optionIndex++];
+            
+            switch (choice) {
+                case 1:
+                    console.log("执行：查询余额");
+                    break;
+                case 2:
+                    console.log("执行：转账");
+                    break;
+                case 3:
+                    console.log("执行：修改密码");
+                    break;
+                case 0:
+                    console.log("退出系统");
+                    break;
+                default:
+                    console.log("无效选择，请重新输入");
+            }
+        } while (choice !== 0);
+
+
+        // ==================== 第六部分：for...in 循环 ====================
+
+        console.log("\n=== for...in 循环 ===\n");
+
+        // 1. 遍历对象属性
+        console.log("--- 遍历对象 ---");
+        let student = {
+            name: "张三",
+            age: 20,
+            major: "计算机科学",
+            grade: "大三"
+        };
+        
+        console.log("学生信息：");
+        for (let key in student) {
+            console.log(`${key}: ${student[key]}`);
+        }
+
+        // 2. 遍历数组（不推荐，得到的是索引）
+        console.log("\n--- for...in 遍历数组（得到索引）---");
+        let colors = ["红色", "绿色", "蓝色"];
+        for (let index in colors) {
+            console.log(`索引 ${index}: ${colors[index]}`);
+        }
+        // 注意：index 是字符串类型
+        console.log(`索引类型：${typeof Object.keys(colors)[0]}`);  // "string"
+
+        // 3. 检查是否是自身属性（不包括继承的）
+        console.log("\n--- 检查自身属性 ---");
+        let animal = { type: "哺乳动物" };
+        
+        // 添加一个继承的属性（通过原型）
+        Object.prototype.speak = function() { return "叫声"; };
+        
+        console.log("所有可枚举属性（包括继承的）：");
+        for (let key in animal) {
+            console.log(`  ${key}: ${animal[key]}`);
+        }
+        
+        console.log("仅自身属性：");
+        for (let key in animal) {
+            if (animal.hasOwnProperty(key)) {
+                console.log(`  ${key}: ${animal[key]}`);
+            }
+        }
+
+
+        // ==================== 第七部分：for...of 循环（ES6） ====================
+
+        console.log("\n=== for...of 循环 ===\n");
+
+        // 1. 遍历数组
+        console.log("--- 遍历数组 ---");
+        let numbers = [10, 20, 30, 40, 50];
+        console.log("数组元素：");
+        for (let num of numbers) {
+            console.log(num);
+        }
+
+        // 2. 遍历字符串
+        console.log("\n--- 遍历字符串 ---");
+        let str = "Hello";
+        console.log("字符串字符：");
+        for (let char of str) {
+            console.log(char);
+        }
+
+        // 3. 遍历 Map
+        console.log("\n--- 遍历 Map ---");
+        let map = new Map([
+            ["name", "李四"],
+            ["age", 25],
+            ["city", "北京"]
+        ]);
+        
+        for (let [key, value] of map) {
+            console.log(`${key}: ${value}`);
+        }
+
+        // 4. 遍历 Set
+        console.log("\n--- 遍历 Set ---");
+        let set = new Set([1, 2, 3, 4, 5]);
+        for (let item of set) {
+            console.log(item);
+        }
+
+        // 5. 使用 entries() 获取索引和值
+        console.log("\n--- 使用 entries() ---");
+        let items = ["a", "b", "c"];
+        for (let [index, value] of items.entries()) {
+            console.log(`索引 ${index}: ${value}`);
+        }
+
+
+        // ==================== 第八部分：break 和 continue ====================
+
+        console.log("\n=== break 和 continue ===\n");
+
+        // 1. break - 终止整个循环
+        console.log("--- break 示例 ---");
+        console.log("找到第一个能被 7 整除的数（1-20）：");
+        for (let i = 1; i <= 20; i++) {
+            if (i % 7 === 0) {
+                console.log(`找到了：${i}`);
+                break;  // 找到后立即退出循环
+            }
+            console.log(`  ${i} 不能被 7 整除`);
+        }
+
+        // 2. continue - 跳过当前迭代
+        console.log("\n--- continue 示例 ---");
+        console.log("打印 1-10 中的奇数：");
+        for (let i = 1; i <= 10; i++) {
+            if (i % 2 === 0) {
+                continue;  // 跳过偶数
+            }
+            console.log(i);
+        }
+
+        // 3. break 与 continue 对比
+        console.log("\n--- break vs continue 对比 ---");
+        console.log("使用 break（遇到 5 停止）：");
+        for (let i = 1; i <= 10; i++) {
+            if (i === 5) {
+                console.log("遇到 5，终止循环");
+                break;
+            }
+            console.log(i);
+        }
+        
+        console.log("\n使用 continue（跳过 5）：");
+        for (let i = 1; i <= 10; i++) {
+            if (i === 5) {
+                console.log("跳过 5");
+                continue;
+            }
+            console.log(i);
+        }
+
+        // 4. 带标签的 break（跳出外层循环）
+        console.log("\n--- 带标签的 break ---");
+        console.log("查找矩阵中的特定值：");
+        let matrix = [
+            [1, 2, 3],
+            [4, 5, 6],
+            [7, 8, 9]
+        ];
+        let targetValue = 5;
+        let found = false;
+        
+        outerLoop: for (let i = 0; i < matrix.length; i++) {
+            for (let j = 0; j < matrix[i].length; j++) {
+                console.log(`  检查位置 [${i}][${j}] = ${matrix[i][j]}`);
+                if (matrix[i][j] === targetValue) {
+                    console.log(`找到 ${targetValue} 在位置 [${i}][${j}]`);
+                    found = true;
+                    break outerLoop;  // 跳出外层循环
+                }
+            }
+        }
+
+
+        // ==================== 第九部分：循环嵌套 ====================
+
+        console.log("\n=== 循环嵌套 ===\n");
+
+        // 1. 打印矩形
+        console.log("--- 打印矩形 ---");
+        let rows = 3;
+        let cols = 5;
+        console.log(`${rows} 行 ${cols} 列的矩形：`);
+        for (let i = 0; i < rows; i++) {
+            let line = "";
+            for (let j = 0; j < cols; j++) {
+                line += "* ";
+            }
+            console.log(line);
+        }
+
+        // 2. 打印直角三角形
+        console.log("\n--- 打印直角三角形 ---");
+        console.log("直角三角形：");
+        for (let i = 1; i <= 5; i++) {
+            let line = "";
+            for (let j = 1; j <= i; j++) {
+                line += "* ";
+            }
+            console.log(line);
+        }
+
+        // 3. 打印等腰三角形
+        console.log("\n--- 打印等腰三角形 ---");
+        console.log("等腰三角形：");
+        for (let i = 1; i <= 5; i++) {
+            let line = "";
+            // 打印空格
+            for (let j = 1; j <= 5 - i; j++) {
+                line += "  ";
+            }
+            // 打印星号
+            for (let k = 1; k <= 2 * i - 1; k++) {
+                line += "* ";
+            }
+            console.log(line);
+        }
+
+        // 4. 九九乘法表
+        console.log("\n--- 九九乘法表 ---");
+        for (let i = 1; i <= 9; i++) {
+            let row = "";
+            for (let j = 1; j <= i; j++) {
+                row += `${j}×${i}=${i * j}\t`;
+            }
+            console.log(row);
+        }
+
+        // 5. 找出所有质数（1-100）
+        console.log("\n--- 找出 1-100 的所有质数 ---");
+        let primes = [];
+        for (let n = 2; n <= 100; n++) {
+            let isPrime = true;
+            for (let i = 2; i <= Math.sqrt(n); i++) {
+                if (n % i === 0) {
+                    isPrime = false;
+                    break;  // 找到一个因子就不是质数
+                }
+            }
+            if (isPrime) {
+                primes.push(n);
+            }
+        }
+        console.log(`1-100 之间的质数（共 ${primes.length} 个）：`);
+        console.log(primes.join(", "));
+
+
+        // ==================== 第十部分：真值与假值 ====================
+
+        console.log("\n=== 真值与假值 ===\n");
+
+        // 假值（在条件中会被视为 false）
+        console.log("--- 假值示例 ---");
+        let falsyValues = [false, 0, "", null, undefined, NaN];
+        
+        for (let value of falsyValues) {
+            if (value) {
+                console.log(`${JSON.stringify(value)} 是真值`);
+            } else {
+                console.log(`${JSON.stringify(value)} 是假值`);
+            }
+        }
+
+        // 意外的真值
+        console.log("\n--- 容易被误认为假值的真值 ---");
+        let truthyValues = ["0", "false", [], {}, -1, Infinity, " "];
+        
+        for (let value of truthyValues) {
+            if (value) {
+                let display = Array.isArray(value) ? "[]" : 
+                             (typeof value === 'object' && value !== null) ? "{}" : 
+                             JSON.stringify(value);
+                console.log(`${display} 是真值`);
+            }
+        }
+
+        // 实际应用：设置默认值
+        console.log("\n--- 实际应用：设置默认值 ---");
+        function greet(name) {
+            // 注意："" 是假值，但用户可能故意传入空字符串
+            // 严格判断应该用 ===
+            if (!name && name !== "") {
+                name = "访客";
+            }
+            console.log(`你好，${name}！`);
+        }
+        
+        greet("张三");      // 你好，张三！
+        greet("");          // 你好，！（用户故意传入空字符串）
+        greet(null);        // 你好，访客！
+        greet(undefined);   // 你好，访客！
+
+
+        // ==================== 综合练习 ====================
+
+        console.log("\n=== 综合练习 ===\n");
+
+        // 练习1：判断正负零
+        console.log("--- 练习1：判断正负零 ---");
+        function checkNumber(num) {
+            if (num > 0) {
+                return `${num} 是正数`;
+            } else if (num < 0) {
+                return `${num} 是负数`;
+            } else {
+                return `${num} 是零`;
+            }
+        }
+        console.log(checkNumber(10));
+        console.log(checkNumber(-5));
+        console.log(checkNumber(0));
+
+        // 练习2：判断闰年
+        console.log("\n--- 练习2：判断闰年 ---");
+        function isLeapYear(year) {
+            if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {
+                return `${year} 是闰年`;
+            } else {
+                return `${year} 不是闰年`;
+            }
+        }
+        console.log(isLeapYear(2000));  // 是闰年
+        console.log(isLeapYear(1900));  // 不是闰年
+        console.log(isLeapYear(2024));  // 是闰年
+        console.log(isLeapYear(2023));  // 不是闰年
+
+        // 练习3：计算阶乘
+        console.log("\n--- 练习3：计算阶乘 ---");
+        function factorial(n) {
+            if (n < 0) return "负数没有阶乘";
+            if (n === 0 || n === 1) return 1;
+            
+            let result = 1;
+            for (let i = 2; i <= n; i++) {
+                result *= i;
+            }
+            return result;
+        }
+        
+        for (let i = 0; i <= 10; i++) {
+            console.log(`${i}! = ${factorial(i)}`);
+        }
+
+
+        // ==================== 总结 ====================
+        console.log("\n=== 课程总结 ===");
+        console.log("1. 条件语句：if、if...else、if...else if...else、switch");
+        console.log("2. 循环语句：for、while、do...while、for...in、for...of");
+        console.log("3. 循环控制：break（终止循环）、continue（跳过当前）");
+        console.log("4. for...in 遍历键，for...of 遍历值");
+        console.log("5. 假值：false、0、''、null、undefined、NaN");
+        console.log("6. 循环可以嵌套，注意复杂度");
+        console.log("\n请打开控制台查看更多详细信息！");
+    </script>
+</body>
+</html>

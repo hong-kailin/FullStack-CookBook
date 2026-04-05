@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>第四课：函数</title>
+</head>
+<body>
+    <!-- 本课程专注于JavaScript函数，页面不需要任何内容 -->
+    <!-- 请打开浏览器控制台（F12）查看输出结果 -->
+
+    <script>
+        // ==================== 第一部分：函数的定义方式 ====================
+
+        console.log("=== 函数的定义方式 ===\n");
+
+        // 1. 函数声明 - 会被提升
+        console.log("--- 函数声明 ---");
+        // 可以在定义之前调用
+        console.log(greetDeclaration("张三"));  // "Hello, 张三"
+        
+        function greetDeclaration(name) {
+            return "Hello, " + name;
+        }
+
+        // 2. 函数表达式 - 不会被提升
+        console.log("\n--- 函数表达式 ---");
+        // console.log(greetExpression("李四"));  // 错误！不能在定义前调用
+        
+        const greetExpression = function(name) {
+            return "Hello, " + name;
+        };
+        console.log(greetExpression("李四"));  // "Hello, 李四"
+
+        // 3. 箭头函数（ES6）
+        console.log("\n--- 箭头函数 ---");
+        const greetArrow = (name) => {
+            return "Hello, " + name;
+        };
+        console.log(greetArrow("王五"));  // "Hello, 王五"
+        
+        // 箭头函数简写（单个参数可省略括号，单行可省略 return 和花括号）
+        const greetShort = name => "Hello, " + name;
+        console.log(greetShort("赵六"));  // "Hello, 赵六"
+        
+        // 多个参数
+        const add = (a, b) => a + b;
+        console.log(`add(3, 5) = ${add(3, 5)}`);  // 8
+        
+        // 无参数
+        const sayHi = () => "Hi!";
+        console.log(sayHi());  // "Hi!"
+        
+        // 返回对象需要加括号
+        const createUser = name => ({ name: name, role: "user" });
+        console.log(createUser("用户1"));  // { name: "用户1", role: "user" }
+
+
+        // // ==================== 第二部分：为什么要设计三种函数方式？ ====================
+        //
+        // console.log("\n=== 为什么要设计三种函数方式？ ===\n");
+        //
+        // console.log("--- 场景1：函数提升的需求 ---");
+        // // 函数声明支持提升，可以在定义前调用
+        // console.log("函数声明可以在定义前调用：" + hoistedFunction());
+        //
+        // function hoistedFunction() {
+        //     return "我被提升了！";
+        // }
+        //
+        // // 函数表达式不支持提升
+        // // console.log(notHoisted());  // 报错：Cannot access 'notHoisted' before initialization
+        // const notHoisted = function() {
+        //     return "我没有被提升";
+        // };
+        // console.log("函数表达式只能在定义后调用：" + notHoisted());
+        //
+        // console.log("\n--- 场景2：递归函数 ---");
+        // // 函数声明适合递归，因为函数名在内部可用
+        // function factorialDeclaration(n) {
+        //     if (n <= 1) return 1;
+        //     return n * factorialDeclaration(n - 1);  // 可以使用函数名递归
+        // }
+        // console.log("函数声明递归：5! = " + factorialDeclaration(5));
+        //
+        // // 函数表达式也可以递归，但需要命名函数表达式
+        // const factorialExpression = function factorial(n) {
+        //     if (n <= 1) return 1;
+        //     return n * factorial(n - 1);  // 命名函数表达式可以递归
+        // };
+        // console.log("命名函数表达式递归：5! = " + factorialExpression(5));
+        //
+        // console.log("\n--- 场景3：函数作为值传递（回调函数）---");
+        // // 函数表达式的优势：可以作为值传递
+        // function processArray(arr, callback) {
+        //     const result = [];
+        //     for (let i = 0; i < arr.length; i++) {
+        //         result.push(callback(arr[i]));
+        //     }
+        //     return result;
+        // }
+        //
+        // // 使用函数表达式作为回调
+        // const doubled = processArray([1, 2, 3, 4, 5], function(num) {
+        //     return num * 2;
+        // });
+        // console.log("函数表达式作为回调：" + doubled);
+        //
+        // // 箭头函数更适合作为回调（更简洁）
+        // const tripled = processArray([1, 2, 3, 4, 5], num => num * 3);
+        // console.log("箭头函数作为回调：" + tripled);
+        //
+        // console.log("\n--- 场景4：条件定义函数 ---");
+        // // 函数表达式支持条件定义
+        // let greetingFunction;
+        // const isFormal = false;
+        //
+        // if (isFormal) {
+        //     greetingFunction = function(name) {
+        //         return `尊敬的 ${name}，您好！`;
+        //     };
+        // } else {
+        //     greetingFunction = function(name) {
+        //         return `嗨，${name}！`;
+        //     };
+        // }
+        // console.log("条件定义的函数：" + greetingFunction("张三"));
+        //
+        // console.log("\n--- 场景5：this 绑定问题 ---");
+        // // 这是箭头函数最重要的使用场景
+        // const user = {
+        //     name: "李四",
+        //     age: 25,
+        //
+        //     // 普通函数：this 指向调用者
+        //     greetNormal: function() {
+        //         console.log("普通函数 this.name：" + this.name);
+        //     },
+        //
+        //     // 箭头函数：this 继承自外层（这里是全局 window，所以 name 是 undefined）
+        //     greetArrow: () => {
+        //         console.log("箭头函数 this.name：" + this.name);  // undefined
+        //     },
+        //
+        //     // 延迟执行：使用普通函数会丢失 this
+        //     delayedNormal: function() {
+        //         setTimeout(function() {
+        //             console.log("setTimeout 普通函数 this.name：" + this?.name);  // undefined
+        //         }, 10);
+        //     },
+        //
+        //     // 延迟执行：使用箭头函数保持 this
+        //     delayedArrow: function() {
+        //         setTimeout(() => {
+        //             console.log("setTimeout 箭头函数 this.name：" + this.name);  // "李四"
+        //         }, 10);
+        //     }
+        // };
+        //
+        // user.greetNormal();  // "李四"
+        // user.greetArrow();   // undefined
+        // user.delayedNormal();  // undefined
+        // user.delayedArrow();   // "李四"
+        //
+        // console.log("\n--- 场景6：数组方法回调 ---");
+        // const numbers = [1, 2, 3, 4, 5];
+        //
+        // // 使用函数表达式（较冗长）
+        // const squares1 = numbers.map(function(num) {
+        //     return num * num;
+        // });
+        // console.log("map + 函数表达式：" + squares1);
+        //
+        // // 使用箭头函数（简洁）
+        // const squares2 = numbers.map(num => num * num);
+        // console.log("map + 箭头函数：" + squares2);
+        //
+        // // 多行逻辑时，箭头函数仍然简洁
+        // const processed = numbers.map(num => {
+        //     const squared = num * num;
+        //     return squared + 1;
+        // });
+        // console.log("map + 箭头函数（多行）：" + processed);
+        //
+        // console.log("\n--- 场景7：闭包和数据私有化 ---");
+        // // 函数表达式实现闭包
+        // function createCounter() {
+        //     let count = 0;
+        //     return {
+        //         increment: function() {  // 函数表达式
+        //             return ++count;
+        //         },
+        //         decrement: function() {  // 函数表达式
+        //             return --count;
+        //         },
+        //         getCount: function() {   // 函数表达式
+        //             return count;
+        //         }
+        //     };
+        // }
+        //
+        // const counter = createCounter();
+        // console.log("闭包计数器：" + counter.increment());  // 1
+        // console.log("闭包计数器：" + counter.increment());  // 2
+        // console.log("闭包计数器：" + counter.getCount());   // 2
+        //
+        // // 使用箭头函数简化闭包
+        // function createMultiplier(factor) {
+        //     return number => number * factor;  // 箭头函数简写
+        // }
+        //
+        // const double = createMultiplier(2);
+        // const triple = createMultiplier(3);
+        // console.log("箭头函数闭包 - double(5)：" + double(5));  // 10
+        // console.log("箭头函数闭包 - triple(5)：" + triple(5));  // 15
+        //
+        // console.log("\n--- 场景8：构造函数 ---");
+        // // 函数声明可以用作构造函数
+        // function Person(name, age) {
+        //     this.name = name;
+        //     this.age = age;
+        // }
+        //
+        // Person.prototype.greet = function() {
+        //     return `我是 ${this.name}，${this.age} 岁`;
+        // };
+        //
+        // const person1 = new Person("王五", 30);
+        // console.log("构造函数实例：" + person1.greet());
+        //
+        // // 箭头函数不能用作构造函数
+        // // const PersonArrow = (name, age) => { this.name = name; };  // 报错！
+        //
+        // console.log("\n--- 三种方式的对比总结 ---");
+        // console.log("1. 函数声明：适合顶层函数、递归、需要提升的场景");
+        // console.log("2. 函数表达式：适合回调、闭包、条件定义、作为值传递");
+        // console.log("3. 箭头函数：适合数组方法回调、需要保持 this 的场景、简单函数");
+        // console.log("\n实际开发建议：");
+        // console.log("- 优先使用箭头函数（简洁、解决 this 问题）");
+        // console.log("- 需要递归或提升时使用函数声明");
+        // console.log("- 需要动态定义或复杂逻辑时使用函数表达式");
+
+
+        // ==================== 第三部分：函数参数 ====================
+
+        console.log("\n=== 函数参数 ===\n");
+
+        // 1. 默认参数（ES6）
+        console.log("--- 默认参数 ---");
+        function greetWithDefault(name = "访客", greeting = "Hello") {
+            return `${greeting}, ${name}!`;
+        }
+
+        console.log(greetWithDefault());                    // "Hello, 访客!"
+        console.log(greetWithDefault("张三"));               // "Hello, 张三!"
+        console.log(greetWithDefault("李四", "Hi"));         // "Hi, 李四!"
+        console.log(greetWithDefault(undefined, "Hey"));    // "Hey, 访客!"
+
+        // 2. 剩余参数（Rest Parameters）- ES6
+        console.log("\n--- 剩余参数 ---");
+        function sum(...numbers) {
+            console.log(`传入 ${numbers.length} 个参数: [${numbers}]`);
+            return numbers.reduce((acc, curr) => acc + curr, 0);
+        }
+
+        console.log(`sum() = ${sum()}`);                    // 0
+        console.log(`sum(1) = ${sum(1)}`);                  // 1
+        console.log(`sum(1, 2, 3) = ${sum(1, 2, 3)}`);      // 6
+        console.log(`sum(1, 2, 3, 4, 5) = ${sum(1, 2, 3, 4, 5)}`);  // 15
+
+        // 剩余参数和普通参数结合
+        function introduce(greeting, ...names) {
+            return `${greeting}, ${names.join("、")}!`;
+        }
+        console.log(introduce("大家好", "张三", "李四", "王五"));
+
+        // 3. 解构参数
+        console.log("\n--- 解构参数 ---");
+        function printUser({ name, age, city = "未知" }) {
+            console.log(`姓名: ${name}, 年龄: ${age}, 城市: ${city}`);
+        }
+
+        printUser({ name: "张三", age: 20 });                    // 城市使用默认值
+        printUser({ name: "李四", age: 25, city: "北京" });       // 提供所有参数
+
+        // 数组解构参数
+        function printCoordinates([x, y, z = 0]) {
+            console.log(`坐标: (${x}, ${y}, ${z})`);
+        }
+        printCoordinates([10, 20]);       // (10, 20, 0)
+        printCoordinates([10, 20, 30]);   // (10, 20, 30)
+
+        // 4. arguments 对象（传统方式，箭头函数没有）
+        console.log("\n--- arguments 对象 ---");
+        function sumTraditional() {
+            let total = 0;
+            for (let i = 0; i < arguments.length; i++) {
+                total += arguments[i];
+            }
+            return total;
+        }
+        console.log(`sumTraditional(1, 2, 3) = ${sumTraditional(1, 2, 3)}`);
+
+
+        // ==================== 第三部分：函数返回值 ====================
+
+        console.log("\n=== 函数返回值 ===\n");
+
+        // 1. 基本返回值
+        console.log("--- 基本返回值 ---");
+        function multiply(a, b) {
+            return a * b;
+        }
+        console.log(`multiply(4, 5) = ${multiply(4, 5)}`);  // 20
+
+        // 2. 多返回值（使用对象）
+        console.log("\n--- 多返回值（对象）---");
+        function getMinMax(arr) {
+            return {
+                min: Math.min(...arr),
+                max: Math.max(...arr),
+                count: arr.length
+            };
+        }
+
+        const stats = getMinMax([10, 5, 8, 20, 3]);
+        console.log(`最小值: ${stats.min}, 最大值: ${stats.max}, 数量: ${stats.count}`);
+
+        // 3. 多返回值（使用数组解构）
+        console.log("\n--- 多返回值（数组解构）---");
+        function getDimensions() {
+            return [1920, 1080];
+        }
+        const [width, height] = getDimensions();
+        console.log(`宽度: ${width}, 高度: ${height}`);
+
+        // 4. 提前返回（减少嵌套）
+        console.log("\n--- 提前返回模式 ---");
+        function divide(a, b) {
+            // 先处理错误情况
+            if (b === 0) {
+                return "错误：除数不能为0";
+            }
+            if (typeof a !== 'number' || typeof b !== 'number') {
+                return "错误：参数必须是数字";
+            }
+            // 正常情况
+            return a / b;
+        }
+
+        console.log(divide(10, 2));     // 5
+        console.log(divide(10, 0));     // 错误信息
+        console.log(divide("10", 2));   // 错误信息
+
+        // 5. 无返回值（undefined）
+        console.log("\n--- 无返回值 ---");
+        function logMessage(msg) {
+            console.log(`日志: ${msg}`);
+            // 没有 return 语句
+        }
+        const result = logMessage("测试");
+        console.log(`函数返回值: ${result}`);  // undefined
+
+
+        // ==================== 第四部分：函数作用域 ====================
+
+        console.log("\n=== 函数作用域 ===\n");
+
+        // 1. 全局作用域 vs 局部作用域
+        console.log("--- 作用域示例 ---");
+        let globalVar = "我是全局变量";
+
+        function scopeTest() {
+            let localVar = "我是局部变量";
+            console.log(`函数内部可以访问: ${globalVar}`);
+            console.log(`函数内部可以访问: ${localVar}`);
+        }
+
+        scopeTest();
+        console.log(`函数外部可以访问: ${globalVar}`);
+        // console.log(localVar);  // 错误！局部变量在函数外不可访问
+
+        // 2. 作用域链
+        console.log("\n--- 作用域链 ---");
+        let a = 1;
+
+        function outer() {
+            let b = 2;
+
+            function inner() {
+                let c = 3;
+                console.log(`inner 中 a = ${a}`);  // 从全局作用域找到
+                console.log(`inner 中 b = ${b}`);  // 从 outer 作用域找到
+                console.log(`inner 中 c = ${c}`);  // 当前作用域
+            }
+
+            inner();
+        }
+
+        outer();
+
+        // 3. 变量遮蔽（Shadowing）
+        console.log("\n--- 变量遮蔽 ---");
+        let x = 10;
+
+        function shadowExample() {
+            let x = 20;  // 遮蔽外部的 x
+            console.log(`函数内部 x = ${x}`);  // 20
+        }
+
+        shadowExample();
+        console.log(`函数外部 x = ${x}`);  // 10
+
+
+        // ==================== 第五部分：闭包（Closure） ====================
+
+        console.log("\n=== 闭包（Closure）===\n");
+
+        // 1. 基本闭包
+        console.log("--- 基本闭包 ---");
+        function makeCounter() {
+            let count = 0;  // 外部函数的局部变量
+
+            return function() {
+                // 内部函数访问外部函数的变量
+                return ++count;
+            };
+        }
+
+        const counter1 = makeCounter();
+        console.log(`counter1: ${counter1()}`);  // 1
+        console.log(`counter1: ${counter1()}`);  // 2
+        console.log(`counter1: ${counter1()}`);  // 3
+
+        // 创建另一个独立的计数器
+        const counter2 = makeCounter();
+        console.log(`counter2: ${counter2()}`);  // 1（独立的计数器）
+        console.log(`counter2: ${counter2()}`);  // 2
+        console.log(`counter1: ${counter1()}`);  // 4（counter1 继续）
+
+        // 2. 数据私有化（模块模式）
+        console.log("\n--- 数据私有化 ---");
+        function createBankAccount(initialBalance) {
+            let balance = initialBalance;  // 私有变量
+
+            return {
+                deposit: function(amount) {
+                    if (amount > 0) {
+                        balance += amount;
+                        return `存入 ${amount} 元，当前余额: ${balance} 元`;
+                    }
+                    return "存款金额必须大于0";
+                },
+                withdraw: function(amount) {
+                    if (amount > balance) {
+                        return "余额不足";
+                    }
+                    balance -= amount;
+                    return `取出 ${amount} 元，当前余额: ${balance} 元`;
+                },
+                getBalance: function() {
+                    return balance;
+                }
+            };
+        }
+
+        const account = createBankAccount(1000);
+        console.log(`初始余额: ${account.getBalance()}`);
+        console.log(account.deposit(500));
+        console.log(account.withdraw(200));
+        console.log(account.withdraw(2000));  // 余额不足
+        console.log(`最终余额: ${account.getBalance()}`);
+        // account.balance 是 undefined，无法直接访问
+
+        // 3. 函数工厂
+        console.log("\n--- 函数工厂 ---");
+        function makeMultiplier(factor) {
+            return function(number) {
+                return number * factor;
+            };
+        }
+
+        // const double = makeMultiplier(2);
+        const triple = makeMultiplier(3);
+        const quadruple = makeMultiplier(4);
+
+        // console.log(`double(5) = ${double(5)}`);      // 10
+        console.log(`triple(5) = ${triple(5)}`);      // 15
+        console.log(`quadruple(5) = ${quadruple(5)}`);  // 20
+
+
+        // ==================== 第六部分：this 的指向 ====================
+
+        console.log("\n=== this 的指向 ===\n");
+
+        // 1. 全局上下文中的 this
+        console.log("--- 全局上下文 ---");
+        console.log(`全局 this === window: ${this === window}`);  // true
+
+        // 2. 函数直接调用
+        console.log("\n--- 函数直接调用 ---");
+        function showThis() {
+            console.log(`函数中的 this:`, this);
+        }
+        showThis();  // window（非严格模式）
+
+        // 3. 对象方法调用
+        console.log("\n--- 对象方法调用 ---");
+        const person = {
+            name: "张三",
+            greet: function() {
+                console.log(`Hello, ${this.name}`);
+            }
+        };
+        person.greet();  // "Hello, 张三"
+
+        // 4. 构造函数
+        console.log("\n--- 构造函数 ---");
+        function Person(name) {
+            this.name = name;
+            this.greet = function() {
+                console.log(`我是 ${this.name}`);
+            };
+        }
+        const p1 = new Person("李四");
+        p1.greet();  // "我是 李四"
+
+        // 5. call、apply、bind
+        console.log("\n--- call、apply、bind ---");
+        const person1 = { name: "王五" };
+        const person2 = { name: "赵六" };
+
+        function introduce(age, city) {
+            console.log(`我叫 ${this.name}，${age} 岁，来自 ${city}`);
+        }
+
+        // call：参数逐个传入
+        introduce.call(person1, 25, "北京");
+
+        // apply：参数以数组形式传入
+        introduce.apply(person2, [30, "上海"]);
+
+        // bind：返回新函数，不立即执行
+        const introducePerson1 = introduce.bind(person1);
+        introducePerson1(35, "广州");
+
+        // bind 时预设部分参数
+        const introducePartial = introduce.bind(person1, 40);
+        introducePartial("深圳");
+
+        // 6. 箭头函数中的 this
+        console.log("\n--- 箭头函数中的 this ---");
+        const obj = {
+            name: "对象",
+            // 普通函数
+            methodNormal: function() {
+                console.log(`普通函数 this.name: ${this.name}`);
+            },
+            // 箭头函数
+            methodArrow: () => {
+                console.log(`箭头函数 this.name: ${this.name}`);  // undefined
+            },
+            // 嵌套函数中的 this
+            delayedGreet: function() {
+                // setTimeout 普通函数
+                setTimeout(function() {
+                    console.log(`setTimeout 普通函数 this.name: ${this?.name}`);  // undefined
+                }, 0);
+
+                // setTimeout 箭头函数
+                setTimeout(() => {
+                    console.log(`setTimeout 箭头函数 this.name: ${this.name}`);  // "对象"
+                }, 0);
+            }
+        };
+
+        obj.methodNormal();  // "对象"
+        obj.methodArrow();   // undefined（继承全局 this）
+        obj.delayedGreet();
+
+
+        // ==================== 第七部分：高阶函数 ====================
+
+        console.log("\n=== 高阶函数 ===\n");
+
+        // 1. 回调函数
+        console.log("--- 回调函数 ---");
+        function processData(data, callback) {
+            console.log(`处理数据: ${data}`);
+            const result = data.toUpperCase();
+            callback(result);
+        }
+
+        processData("hello", function(result) {
+            console.log(`回调结果: ${result}`);
+        });
+
+        // 使用箭头函数
+        processData("world", result => {
+            console.log(`箭头回调: ${result}`);
+        });
+
+        // 2. 返回函数的函数
+        console.log("\n--- 返回函数的函数 ---");
+        function compose(f, g) {
+            return function(x) {
+                return f(g(x));
+            };
+        }
+
+        const add1 = x => x + 1;
+        const multiply2 = x => x * 2;
+        const addThenMultiply = compose(multiply2, add1);
+
+        console.log(`addThenMultiply(5) = ${addThenMultiply(5)}`);  // 12（先加1得6，再乘2得12）
+
+        // 3. 常用高阶函数
+        console.log("\n--- 数组高阶函数 ---");
+
+        const numbers = [1, 2, 3, 4, 5];
+
+        // map - 映射
+        const doubled = numbers.map(x => x * 2);
+        console.log(`map (×2): ${doubled}`);  // [2, 4, 6, 8, 10]
+
+        // filter - 过滤
+        const evens = numbers.filter(x => x % 2 === 0);
+        console.log(`filter (偶数): ${evens}`);  // [2, 4]
+
+        // // reduce - 归约
+        // const sum = numbers.reduce((acc, curr) => acc + curr, 0);
+        // console.log(`reduce (求和): ${sum}`);  // 15
+
+        // 复杂 reduce
+        const product = numbers.reduce((acc, curr) => acc * curr, 1);
+        console.log(`reduce (求积): ${product}`);  // 120
+
+        // forEach - 遍历（无返回值）
+        console.log("forEach 遍历:");
+        numbers.forEach((num, index) => {
+            console.log(`  索引 ${index}: ${num}`);
+        });
+
+        // find - 查找第一个满足条件的元素
+        const found = numbers.find(x => x > 3);
+        console.log(`find (>3): ${found}`);  // 4
+
+        // some - 是否有满足条件的
+        const hasEven = numbers.some(x => x % 2 === 0);
+        console.log(`some (有偶数): ${hasEven}`);  // true
+
+        // every - 是否全部满足条件
+        const allPositive = numbers.every(x => x > 0);
+        console.log(`every (全为正): ${allPositive}`);  // true
+
+
+        // ==================== 第八部分：递归函数 ====================
+
+        console.log("\n=== 递归函数 ===\n");
+
+        // 1. 阶乘
+        console.log("--- 阶乘 ---");
+        function factorial(n) {
+            if (n <= 1) return 1;
+            return n * factorial(n - 1);
+        }
+
+        for (let i = 0; i <= 10; i++) {
+            console.log(`${i}! = ${factorial(i)}`);
+        }
+
+        // 2. 斐波那契数列
+        console.log("\n--- 斐波那契数列 ---");
+        function fibonacci(n) {
+            if (n <= 1) return n;
+            return fibonacci(n - 1) + fibonacci(n - 2);
+        }
+
+        console.log("斐波那契数列前 10 项:");
+        for (let i = 0; i < 10; i++) {
+            console.log(`F(${i}) = ${fibonacci(i)}`);
+        }
+
+        // 3. 尾递归优化
+        console.log("\n--- 尾递归优化 ---");
+        function factorialTail(n, acc = 1) {
+            if (n <= 1) return acc;
+            return factorialTail(n - 1, n * acc);
+        }
+
+        console.log(`factorialTail(5) = ${factorialTail(5)}`);
+        console.log(`factorialTail(10) = ${factorialTail(10)}`);
+
+
+        // ==================== 第九部分：函数的其他特性 ====================
+
+        console.log("\n=== 函数的其他特性 ===\n");
+
+        // 1. 立即执行函数（IIFE）
+        console.log("--- 立即执行函数（IIFE）---");
+        (function() {
+            console.log("立即执行！");
+        })();
+
+        // 带参数的 IIFE
+        (function(name) {
+            console.log(`Hello, ${name}!`);
+        })("IIFE");
+
+        // IIFE 创建私有作用域
+        const counterModule = (function() {
+            let count = 0;
+            return {
+                increment: () => ++count,
+                decrement: () => --count,
+                getCount: () => count
+            };
+        })();
+
+        console.log(`counterModule.getCount(): ${counterModule.getCount()}`);  // 0
+        console.log(`counterModule.increment(): ${counterModule.increment()}`);  // 1
+        console.log(`counterModule.increment(): ${counterModule.increment()}`);  // 2
+
+        // 2. 函数柯里化（Currying）
+        console.log("\n--- 函数柯里化 ---");
+        function addCurry(a) {
+            return function(b) {
+                return function(c) {
+                    return a + b + c;
+                };
+            };
+        }
+
+        console.log(`addCurry(1)(2)(3) = ${addCurry(1)(2)(3)}`);
+
+        // ES6 箭头函数简写
+        const addArrowCurry = a => b => c => a + b + c;
+        console.log(`addArrowCurry(1)(2)(3) = ${addArrowCurry(1)(2)(3)}`);
+
+        // 部分应用
+        const addFive = addCurry(5);
+        const addFiveAndTen = addFive(10);
+        console.log(`addFiveAndTen(3) = ${addFiveAndTen(3)}`);  // 18
+
+        // 3. 函数防抖（Debounce）
+        console.log("\n--- 函数防抖 ---");
+        function debounce(func, wait) {
+            let timeout;
+            return function(...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(this, args), wait);
+            };
+        }
+
+        // 模拟搜索框输入
+        const search = debounce((query) => {
+            console.log(`搜索: ${query}`);
+        }, 300);
+
+        console.log("模拟快速输入 'javascript'...");
+        search("j");
+        search("ja");
+        search("jav");
+        search("java");
+        search("javascript");  // 只有最后一次会执行
+
+
+        // ==================== 第十部分：纯函数与不可变性 ====================
+
+        console.log("\n=== 纯函数与不可变性 ===\n");
+
+        // 1. 纯函数示例
+        console.log("--- 纯函数 ---");
+        function pureAdd(a, b) {
+            return a + b;  // 相同的输入总是产生相同的输出，没有副作用
+        }
+        console.log(`pureAdd(3, 5) = ${pureAdd(3, 5)}`);
+        console.log(`pureAdd(3, 5) = ${pureAdd(3, 5)}`);  // 再次调用，结果相同
+
+        // 2. 非纯函数示例（有副作用）
+        console.log("\n--- 非纯函数（有副作用）---");
+        let total = 0;
+        function impureAdd(value) {
+            total += value;  // 修改外部状态
+            return total;
+        }
+        console.log(`第一次调用 impureAdd(5): ${impureAdd(5)}`);  // 5
+        console.log(`第二次调用 impureAdd(5): ${impureAdd(5)}`);  // 10（结果不同！）
+
+        // 3. 不可变性示例
+        console.log("\n--- 不可变性 ---");
+        const originalArray = [1, 2, 3];
+
+        // 不推荐：修改原数组（有副作用）
+        // originalArray.push(4);
+
+        // 推荐：创建新数组
+        const newArray = [...originalArray, 4];
+        console.log(`原数组: ${originalArray}`);  // [1, 2, 3]
+        console.log(`新数组: ${newArray}`);       // [1, 2, 3, 4]
+
+        // 对象也是
+        const originalObj = { name: "张三", age: 20 };
+        const newObj = { ...originalObj, age: 21 };  // 创建新对象，修改 age
+        console.log(`原对象:`, originalObj);  // { name: "张三", age: 20 }
+        console.log(`新对象:`, newObj);       // { name: "张三", age: 21 }
+
+
+        // ==================== 综合练习 ====================
+
+        console.log("\n=== 综合练习 ===\n");
+
+        // 练习1：实现 memoize（记忆化）
+        console.log("--- 练习1：Memoize 缓存函数 ---");
+        function memoize(fn) {
+            const cache = {};
+            return function(...args) {
+                const key = JSON.stringify(args);
+                if (cache[key]) {
+                    console.log(`  使用缓存: ${key}`);
+                    return cache[key];
+                }
+                console.log(`  计算: ${key}`);
+                const result = fn.apply(this, args);
+                cache[key] = result;
+                return result;
+            };
+        }
+
+        // 一个耗时的计算函数
+        function slowFibonacci(n) {
+            if (n <= 1) return n;
+            return slowFibonacci(n - 1) + slowFibonacci(n - 2);
+        }
+
+        const memoizedFib = memoize(slowFibonacci);
+        console.log("计算斐波那契数列:");
+        console.log(`fib(10) = ${memoizedFib(10)}`);
+        console.log(`fib(10) = ${memoizedFib(10)}`);  // 使用缓存
+        console.log(`fib(9) = ${memoizedFib(9)}`);    // 需要计算
+
+        // 练习2：函数组合
+        console.log("\n--- 练习2：函数组合 ---");
+        const compose2 = (...fns) => x => fns.reduceRight((v, f) => f(v), x);
+        const pipe = (...fns) => x => fns.reduce((v, f) => f(v), x);
+
+        const toUpper = str => str.toUpperCase();
+        const addExclaim = str => str + "!";
+        const double = x => x * 2;
+        const add10 = x => x + 10;
+
+        const shout = compose2(addExclaim, toUpper);
+        const calculate = pipe(double, add10);
+
+        console.log(`shout("hello") = "${shout("hello")}"`);  // "HELLO!"
+        console.log(`calculate(5) = ${calculate(5)}`);        // 20（先×2得10，再+10得20）
+
+
+        // ==================== 总结 ====================
+        console.log("\n=== 课程总结 ===");
+        console.log("1. 函数定义：函数声明、函数表达式、箭头函数");
+        console.log("2. 参数：默认参数、剩余参数、解构参数");
+        console.log("3. 闭包：函数访问外部作用域的变量，实现数据私有化");
+        console.log("4. this 指向：取决于调用方式，箭头函数继承外层 this");
+        console.log("5. 高阶函数：接受或返回函数的函数（map/filter/reduce）");
+        console.log("6. 递归：函数调用自身，注意基准条件");
+        console.log("7. 柯里化：将多参数函数转换为单参数函数链");
+        console.log("8. 纯函数：无副作用，相同输入相同输出");
+        console.log("\n请打开控制台查看更多详细信息！");
+    </script>
+</body>
+</html>

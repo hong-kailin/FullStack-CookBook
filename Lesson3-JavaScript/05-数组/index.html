@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>第五课：数组</title>
+</head>
+<body>
+    <!-- 本课程专注于JavaScript数组，页面不需要任何内容 -->
+    <!-- 请打开浏览器控制台（F12）查看输出结果 -->
+
+    <script>
+        // ==================== 第一部分：数组的创建 ====================
+
+        console.log("=== 数组的创建 ===\n");
+
+        // 1. 数组字面量（推荐）
+        console.log("--- 数组字面量 ---");
+        const arr1 = [];                           // 空数组
+        const arr2 = [1, 2, 3];                    // 数字数组
+        const arr3 = ['a', 'b', 'c'];              // 字符串数组
+        const arr4 = [1, 'a', true, null];         // 混合数组
+        const arr5 = [1, [2, 3], {a: 1}];          // 嵌套数组
+        
+        console.log("空数组:", arr1);
+        console.log("数字数组:", arr2);
+        console.log("字符串数组:", arr3);
+        console.log("混合数组:", arr4);
+        console.log("嵌套数组:", arr5);
+
+        // 2. Array 构造函数
+        console.log("\n--- Array 构造函数 ---");
+        const arr6 = new Array();           // 空数组
+        const arr7 = new Array(5);          // 长度为5的空数组
+        const arr8 = new Array(1, 2, 3);    // [1, 2, 3]
+        
+        console.log("new Array():", arr6);
+        console.log("new Array(5):", arr7, "长度:", arr7.length);
+        console.log("new Array(1,2,3):", arr8);
+
+        // 3. Array.of()（ES6）
+        console.log("\n--- Array.of() ---");
+        const arr9 = Array.of(1, 2, 3);     // [1, 2, 3]
+        const arr10 = Array.of(5);          // [5]（不是长度为5的数组）
+        
+        console.log("Array.of(1,2,3):", arr9);
+        console.log("Array.of(5):", arr10);
+
+        // 4. Array.from()（ES6）
+        console.log("\n--- Array.from() ---");
+        const arr11 = Array.from('hello');  // ['h', 'e', 'l', 'l', 'o']
+        const arr12 = Array.from({ length: 5 });  // [undefined × 5]
+        const arr13 = Array.from({ length: 5 }, (_, i) => i);  // [0, 1, 2, 3, 4]
+        const arr14 = Array.from(new Set([1, 2, 3]));  // [1, 2, 3]
+        
+        console.log("Array.from('hello'):", arr11);
+        console.log("Array.from({length:5}):", arr12);
+        console.log("Array.from({length:5}, (_,i)=>i):", arr13);
+        console.log("Array.from(new Set([1,2,3])):", arr14);
+
+
+        // ==================== 第二部分：数组的基本操作 ====================
+
+        console.log("\n=== 数组的基本操作 ===\n");
+
+        // 1. 访问和修改元素
+        console.log("--- 访问和修改元素 ---");
+        const fruits = ['苹果', '香蕉', '橙子'];
+        console.log("原数组:", fruits);
+        console.log("第一个元素:", fruits[0]);           // '苹果'
+        console.log("最后一个元素:", fruits[fruits.length - 1]);  // '橙子'
+        console.log("索引10的元素:", fruits[10]);      // undefined
+        
+        fruits[0] = '西瓜';  // 修改元素
+        console.log("修改后:", fruits);
+
+        // 2. 数组长度
+        console.log("\n--- 数组长度 ---");
+        const nums = [1, 2, 3];
+        console.log(`原数组: ${nums}, 长度: ${nums.length}`);
+        
+        nums.length = 5;    // 扩展数组
+        console.log(`扩展后: ${nums}, 长度: ${nums.length}`);
+        
+        nums.length = 2;    // 截断数组
+        console.log(`截断后: ${nums}, 长度: ${nums.length}`);
+
+        // 3. 检查是否为数组
+        console.log("\n--- 检查是否为数组 ---");
+        console.log(`Array.isArray([]): ${Array.isArray([])}`);
+        console.log(`Array.isArray({}): ${Array.isArray({})}`);
+        console.log(`Array.isArray('hello'): ${Array.isArray('hello')}`);
+
+
+        // ==================== 第三部分：数组的增删方法 ====================
+
+        console.log("\n=== 数组的增删方法 ===\n");
+
+        // 1. 添加元素
+        console.log("--- 添加元素 ---");
+        
+        // push() - 在末尾添加
+        let arr = [1, 2];
+        console.log(`原数组: [${arr}]`);
+        let newLength = arr.push(3);
+        console.log(`push(3) 后: [${arr}], 新长度: ${newLength}`);
+        arr.push(4, 5);
+        console.log(`push(4,5) 后: [${arr}]`);
+        
+        // unshift() - 在开头添加
+        arr = [2, 3];
+        console.log(`\n原数组: [${arr}]`);
+        newLength = arr.unshift(1);
+        console.log(`unshift(1) 后: [${arr}], 新长度: ${newLength}`);
+        arr.unshift(-1, 0);
+        console.log(`unshift(-1,0) 后: [${arr}]`);
+        
+        // splice() - 在任意位置添加
+        arr = [1, 2, 5];
+        console.log(`\n原数组: [${arr}]`);
+        arr.splice(2, 0, 3, 4);  // 在索引2处插入3,4，删除0个
+        console.log(`splice(2,0,3,4) 后: [${arr}]`);
+
+        // 2. 删除元素
+        console.log("\n--- 删除元素 ---");
+        
+        // pop() - 删除末尾
+        arr = [1, 2, 3];
+        console.log(`原数组: [${arr}]`);
+        let removed = arr.pop();
+        console.log(`pop() 返回: ${removed}, 数组: [${arr}]`);
+        
+        // shift() - 删除开头
+        arr = [1, 2, 3];
+        console.log(`\n原数组: [${arr}]`);
+        removed = arr.shift();
+        console.log(`shift() 返回: ${removed}, 数组: [${arr}]`);
+        
+        // splice() - 删除任意位置
+        arr = [1, 2, 3, 4, 5];
+        console.log(`\n原数组: [${arr}]`);
+        removed = arr.splice(2, 2);  // 从索引2开始删除2个
+        console.log(`splice(2,2) 返回: [${removed}], 数组: [${arr}]`);
+
+        // 3. 修改元素
+        console.log("\n--- 修改元素 ---");
+        arr = [1, 2, 3, 4, 5];
+        console.log(`原数组: [${arr}]`);
+        removed = arr.splice(1, 2, 'a', 'b');  // 从索引1删除2个，插入'a','b'
+        console.log(`splice(1,2,'a','b') 返回: [${removed}], 数组: [${arr}]`);
+
+
+        // ==================== 第四部分：数组的查找方法 ====================
+
+        console.log("\n=== 数组的查找方法 ===\n");
+
+        const numbers = [10, 20, 30, 20, 10];
+        
+        // 1. indexOf() / lastIndexOf()
+        console.log("--- indexOf / lastIndexOf ---");
+        console.log(`数组: [${numbers}]`);
+        console.log(`indexOf(20): ${numbers.indexOf(20)}`);          // 1
+        console.log(`indexOf(40): ${numbers.indexOf(40)}`);          // -1
+        console.log(`lastIndexOf(20): ${numbers.lastIndexOf(20)}`);  // 3
+        console.log(`indexOf(20, 2): ${numbers.indexOf(20, 2)}`);    // 3
+
+        // 2. includes()（ES6）
+        console.log("\n--- includes ---");
+        console.log(`includes(20): ${numbers.includes(20)}`);        // true
+        console.log(`includes(40): ${numbers.includes(40)}`);        // false
+        console.log(`includes(20, 3): ${numbers.includes(20, 3)}`);  // true
+
+        // 3. find() / findIndex()（ES6）
+        console.log("\n--- find / findIndex ---");
+        const users = [
+            { id: 1, name: '张三', age: 25 },
+            { id: 2, name: '李四', age: 30 },
+            { id: 3, name: '王五', age: 20 }
+        ];
+        
+        const user = users.find(u => u.age > 25);
+        console.log("find(age > 25):", user);  // {id:2, name:'李四', age:30}
+        
+        const index = users.findIndex(u => u.age > 25);
+        console.log("findIndex(age > 25):", index);  // 1
+        
+        const notFound = users.find(u => u.age > 50);
+        console.log("find(age > 50):", notFound);  // undefined
+
+
+        // ==================== 第五部分：数组的高阶方法 ====================
+
+        console.log("\n=== 数组的高阶方法 ===\n");
+
+        const data = [1, 2, 3, 4, 5];
+
+        // 1. forEach()
+        console.log("--- forEach ---");
+        console.log("遍历数组:");
+        data.forEach((value, index) => {
+            console.log(`  索引 ${index}: ${value}`);
+        });
+
+        // 2. map() - 映射
+        console.log("\n--- map ---");
+        const doubled = data.map(x => x * 2);
+        console.log(`原数组: [${data}]`);
+        console.log(`map(x=>x*2): [${doubled}]`);
+        
+        // 映射为对象
+        const objects = data.map(x => ({ value: x, squared: x * x }));
+        console.log("映射为对象:", objects);
+
+        // 3. filter() - 过滤
+        console.log("\n--- filter ---");
+        const evens = data.filter(x => x % 2 === 0);
+        console.log(`filter(偶数): [${evens}]`);
+        
+        const greaterThan3 = data.filter(x => x > 3);
+        console.log(`filter(>3): [${greaterThan3}]`);
+
+        // 4. reduce() - 归约
+        console.log("\n--- reduce ---");
+        const sum = data.reduce((acc, curr) => acc + curr, 0);
+        console.log(`reduce(求和): ${sum}`);
+        
+        const product = data.reduce((acc, curr) => acc * curr, 1);
+        console.log(`reduce(求积): ${product}`);
+        
+        const max = data.reduce((acc, curr) => Math.max(acc, curr));
+        console.log(`reduce(最大值): ${max}`);
+        
+        // 复杂 reduce：分组
+        const grouped = data.reduce((acc, curr) => {
+            const key = curr % 2 === 0 ? 'even' : 'odd';
+            acc[key].push(curr);
+            return acc;
+        }, { even: [], odd: [] });
+        console.log("reduce(分组):", grouped);
+
+        // 5. some() / every()
+        console.log("\n--- some / every ---");
+        console.log(`some(x > 4): ${data.some(x => x > 4)}`);    // true
+        console.log(`some(x > 10): ${data.some(x => x > 10)}`);  // false
+        console.log(`every(x > 0): ${data.every(x => x > 0)}`);  // true
+        console.log(`every(x > 3): ${data.every(x => x > 3)}`);  // false
+
+        // 6. sort() - 排序
+        console.log("\n--- sort ---");
+        let toSort = [3, 1, 4, 1, 5, 9, 2, 6];
+        console.log(`原数组: [${toSort}]`);
+        
+        // 默认按字符串排序
+        const defaultSort = [...toSort].sort();
+        console.log(`默认sort: [${defaultSort}]`);
+        
+        // 数字升序
+        const asc = [...toSort].sort((a, b) => a - b);
+        console.log(`升序sort: [${asc}]`);
+        
+        // 数字降序
+        const desc = [...toSort].sort((a, b) => b - a);
+        console.log(`降序sort: [${desc}]`);
+        
+        // 对象排序
+        const people = [
+            { name: '张三', age: 25 },
+            { name: '李四', age: 20 },
+            { name: '王五', age: 30 }
+        ];
+        const sortedByAge = [...people].sort((a, b) => a.age - b.age);
+        console.log("按年龄排序:", sortedByAge);
+
+        // 7. reverse() - 反转
+        console.log("\n--- reverse ---");
+        const toReverse = [1, 2, 3, 4, 5];
+        console.log(`原数组: [${toReverse}]`);
+        toReverse.reverse();
+        console.log(`reverse后: [${toReverse}]`);
+
+
+        // ==================== 第六部分：数组的截取和拼接 ====================
+
+        console.log("\n=== 数组的截取和拼接 ===\n");
+
+        const original = [1, 2, 3, 4, 5];
+
+        // 1. slice() - 截取
+        console.log("--- slice ---");
+        console.log(`原数组: [${original}]`);
+        console.log(`slice(2): [${original.slice(2)}]`);        // [3,4,5]
+        console.log(`slice(1,4): [${original.slice(1, 4)}]`);   // [2,3,4]
+        console.log(`slice(-2): [${original.slice(-2)}]`);      // [4,5]
+        console.log(`slice(1,-1): [${original.slice(1, -1)}]`); // [2,3,4]
+        
+        // 复制数组
+        const copy = original.slice();
+        console.log(`slice()复制: [${copy}]`);
+
+        // 2. concat() - 拼接
+        console.log("\n--- concat ---");
+        const arrA = [1, 2];
+        const arrB = [3, 4];
+        const concatenated = arrA.concat(arrB);
+        console.log(`[${arrA}].concat([${arrB}]): [${concatenated}]`);
+        
+        const withValues = arrA.concat(arrB, 5, [6, 7]);
+        console.log(`concat多个值: [${withValues}]`);
+        
+        // ES6 展开运算符
+        const spread = [...arrA, ...arrB, 5, 6];
+        console.log(`展开运算符: [${spread}]`);
+
+        // 3. join() - 转为字符串
+        console.log("\n--- join ---");
+        const words = ['Hello', 'World', 'JavaScript'];
+        console.log(`原数组: [${words}]`);
+        console.log(`join(): "${words.join()}"`);           // 默认逗号
+        console.log(`join(' '): "${words.join(' ')}"`);     // 空格分隔
+        console.log(`join('-'): "${words.join('-')}"`);     // 连字符分隔
+        console.log(`join(''): "${words.join('')}"`);       // 无分隔
+
+
+        // ==================== 第七部分：数组的填充和复制 ====================
+
+        console.log("\n=== 数组的填充和复制 ===\n");
+
+        // 1. fill()（ES6）
+        console.log("--- fill ---");
+        let fillArr = new Array(5).fill(0);
+        console.log(`new Array(5).fill(0): [${fillArr}]`);
+        
+        fillArr = [1, 2, 3, 4, 5];
+        fillArr.fill(0, 2, 4);  // 索引2到4填充为0
+        console.log(`[1,2,3,4,5].fill(0,2,4): [${fillArr}]`);
+
+        // 2. copyWithin()（ES6）
+        console.log("\n--- copyWithin ---");
+        let copyArr = [1, 2, 3, 4, 5];
+        console.log(`原数组: [${copyArr}]`);
+        copyArr.copyWithin(0, 3);  // 将索引3开始复制到0
+        console.log(`copyWithin(0,3): [${copyArr}]`);
+        
+        copyArr = [1, 2, 3, 4, 5];
+        copyArr.copyWithin(1, 3, 4);  // 将索引3-4复制到1
+        console.log(`copyWithin(1,3,4): [${copyArr}]`);
+
+
+        // ==================== 第八部分：数组的展开和扁平化 ====================
+
+        console.log("\n=== 数组的展开和扁平化 ===\n");
+
+        // 1. 展开运算符（ES6）
+        console.log("--- 展开运算符 ---");
+        const arr1 = [1, 2, 3];
+        const arr2 = [...arr1, 4, 5];
+        console.log(`[...${JSON.stringify(arr1)},4,5]: [${arr2}]`);
+        
+        // 复制数组
+        const arrCopy = [...arr1];
+        console.log(`复制数组: [${arrCopy}]`);
+        
+        // 字符串转数组
+        const chars = [...'hello'];
+        console.log(`[...'hello']: [${chars}]`);
+
+        // 2. flat() / flatMap()（ES2019）
+        console.log("\n--- flat / flatMap ---");
+        const nested = [1, [2, 3], [4, [5, 6]]];
+        console.log(`原数组: ${JSON.stringify(nested)}`);
+        console.log(`flat(): ${JSON.stringify(nested.flat())}`);       // 深度1
+        console.log(`flat(2): ${JSON.stringify(nested.flat(2))}`);     // 深度2
+        console.log(`flat(Infinity): ${JSON.stringify(nested.flat(Infinity))}`);
+        
+        // flatMap = map + flat(1)
+        const flatMapArr = [1, 2, 3];
+        const flatMapped = flatMapArr.flatMap(x => [x, x * 2]);
+        console.log(`\n[1,2,3].flatMap(x=>[x,x*2]): [${flatMapped}]`);
+
+
+        // ==================== 第九部分：数组的去重 ====================
+
+        console.log("\n=== 数组的去重 ===\n");
+
+        const duplicates = [1, 2, 2, 3, 3, 3, 4, 4, 4, 4];
+        console.log(`原数组: [${duplicates}]`);
+
+        // 方法1：使用 Set（ES6，推荐）
+        console.log("--- 方法1: Set ---");
+        const unique1 = [...new Set(duplicates)];
+        console.log(`[...new Set(arr)]: [${unique1}]`);
+
+        // 方法2：使用 filter
+        console.log("\n--- 方法2: filter ---");
+        const unique2 = duplicates.filter((value, index, self) => 
+            self.indexOf(value) === index
+        );
+        console.log(`filter去重: [${unique2}]`);
+
+        // 方法3：使用 reduce
+        console.log("\n--- 方法3: reduce ---");
+        const unique3 = duplicates.reduce((acc, curr) => 
+            acc.includes(curr) ? acc : [...acc, curr]
+        , []);
+        console.log(`reduce去重: [${unique3}]`);
+
+
+        // ==================== 第十部分：数组的深浅拷贝 ====================
+
+        console.log("\n=== 数组的深浅拷贝 ===\n");
+
+        // 1. 浅拷贝
+        console.log("--- 浅拷贝 ---");
+        const shallowOriginal = [1, 2, { a: 3 }];
+        
+        const copy1 = shallowOriginal.slice();
+        const copy2 = shallowOriginal.concat();
+        const copy3 = [...shallowOriginal];
+        const copy4 = Array.from(shallowOriginal);
+        
+        // 修改拷贝的数组
+        copy1[0] = 100;        // 修改基本类型，不影响原数组
+        copy1[2].a = 300;      // 修改对象，会影响原数组（浅拷贝）
+        
+        console.log(`原数组: ${JSON.stringify(shallowOriginal)}`);
+        console.log(`slice拷贝后修改: ${JSON.stringify(copy1)}`);
+
+        // 2. 深拷贝
+        console.log("\n--- 深拷贝 ---");
+        const deepOriginal = [1, 2, { a: 3, b: { c: 4 } }];
+        
+        // 方法1：JSON（有局限）
+        const deepCopy1 = JSON.parse(JSON.stringify(deepOriginal));
+        deepCopy1[2].a = 300;
+        deepCopy1[2].b.c = 400;
+        console.log(`原数组: ${JSON.stringify(deepOriginal)}`);
+        console.log(`JSON深拷贝后修改: ${JSON.stringify(deepCopy1)}`);
+        
+        // 方法2：递归实现
+        function deepClone(obj) {
+            if (obj === null || typeof obj !== 'object') return obj;
+            if (obj instanceof Date) return new Date(obj);
+            if (obj instanceof Array) return obj.map(item => deepClone(item));
+            if (obj instanceof Object) {
+                const copy = {};
+                for (const key in obj) {
+                    if (obj.hasOwnProperty(key)) {
+                        copy[key] = deepClone(obj[key]);
+                    }
+                }
+                return copy;
+            }
+        }
+        
+        const deepCopy2 = deepClone(deepOriginal);
+        deepCopy2[2].a = 500;
+        console.log(`递归深拷贝后修改: ${JSON.stringify(deepCopy2)}`);
+        console.log(`原数组保持不变: ${JSON.stringify(deepOriginal)}`);
+
+
+        // ==================== 第十一部分：数组的其他技巧 ====================
+
+        console.log("\n=== 数组的其他技巧 ===\n");
+
+        // 1. 清空数组
+        console.log("--- 清空数组 ---");
+        let clearArr = [1, 2, 3];
+        console.log(`原数组: [${clearArr}], 长度: ${clearArr.length}`);
+        clearArr.length = 0;
+        console.log(`清空后: [${clearArr}], 长度: ${clearArr.length}`);
+
+        // 2. 获取最后一个元素（ES2022）
+        console.log("\n--- 获取最后一个元素 ---");
+        const lastArr = [10, 20, 30, 40, 50];
+        console.log(`数组: [${lastArr}]`);
+        console.log(`arr[arr.length-1]: ${lastArr[lastArr.length - 1]}`);
+        console.log(`arr.slice(-1)[0]: ${lastArr.slice(-1)[0]}`);
+        console.log(`arr.at(-1): ${lastArr.at(-1)}`);  // ES2022
+        console.log(`arr.at(-2): ${lastArr.at(-2)}`);  // 倒数第二个
+
+        // 3. 数组分块
+        console.log("\n--- 数组分块 ---");
+        function chunk(arr, size) {
+            return Array.from({ length: Math.ceil(arr.length / size) }, (_, i) =>
+                arr.slice(i * size, i * size + size)
+            );
+        }
+        
+        const bigArr = [1, 2, 3, 4, 5, 6, 7];
+        const chunks = chunk(bigArr, 3);
+        console.log(`[${bigArr}] 分块(3): ${JSON.stringify(chunks)}`);
+
+        // 4. 随机排序（洗牌）
+        console.log("\n--- 随机排序 ---");
+        const toShuffle = [1, 2, 3, 4, 5];
+        const shuffled = [...toShuffle].sort(() => Math.random() - 0.5);
+        console.log(`原数组: [${toShuffle}]`);
+        console.log(`洗牌后: [${shuffled}]`);
+
+
+        // ==================== 综合练习 ====================
+
+        console.log("\n=== 综合练习 ===\n");
+
+        // 练习1：实现数组交集、并集、差集
+        console.log("--- 练习1: 集合运算 ---");
+        const setA = [1, 2, 3, 4];
+        const setB = [3, 4, 5, 6];
+        
+        // 并集
+        const union = [...new Set([...setA, ...setB])];
+        console.log(`并集: [${union}]`);
+        
+        // 交集
+        const intersection = setA.filter(x => setB.includes(x));
+        console.log(`交集: [${intersection}]`);
+        
+        // 差集（A - B）
+        const difference = setA.filter(x => !setB.includes(x));
+        console.log(`差集 (A-B): [${difference}]`);
+
+        // 练习2：查找出现次数最多的元素
+        console.log("\n--- 练习2: 频率统计 ---");
+        const freqArr = ['a', 'b', 'a', 'c', 'a', 'b', 'a'];
+        const frequency = freqArr.reduce((acc, curr) => {
+            acc[curr] = (acc[curr] || 0) + 1;
+            return acc;
+        }, {});
+        console.log("频率统计:", frequency);
+        
+        const mostFrequent = Object.entries(frequency)
+            .sort((a, b) => b[1] - a[1])[0];
+        console.log(`出现最多的是: ${mostFrequent[0]} (出现 ${mostFrequent[1]} 次)`);
+
+        // 练习3：对象数组分组
+        console.log("\n--- 练习3: 对象分组 ---");
+        const students = [
+            { name: '张三', grade: 'A' },
+            { name: '李四', grade: 'B' },
+            { name: '王五', grade: 'A' },
+            { name: '赵六', grade: 'B' }
+        ];
+        
+        const groupedByGrade = students.reduce((acc, student) => {
+            const grade = student.grade;
+            if (!acc[grade]) acc[grade] = [];
+            acc[grade].push(student);
+            return acc;
+        }, {});
+        console.log("按成绩分组:", groupedByGrade);
+
+
+        // ==================== 总结 ====================
+        console.log("\n=== 课程总结 ===");
+        console.log("1. 数组创建：字面量、Array.of、Array.from");
+        console.log("2. 增删改查：push/pop/unshift/shift/splice");
+        console.log("3. 高阶方法：map/filter/reduce/forEach/sort");
+        console.log("4. 截取拼接：slice/concat/join");
+        console.log("5. 展开扁平：...展开符、flat/flatMap");
+        console.log("6. 去重：[...new Set(arr)]");
+        console.log("7. 拷贝：浅拷贝用slice/...、深拷贝用JSON或递归");
+        console.log("\n请打开控制台查看更多详细信息！");
+    </script>
+</body>
+</html>

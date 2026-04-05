@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>第一课：变量与数据类型</title>
+</head>
+
+<body>
+    <!-- 本课程专注于JavaScript基础，页面不需要任何内容 -->
+    <!-- 请打开浏览器控制台（F12）查看输出结果 -->
+
+    <script>
+        // ==================== 第一部分：变量的声明 ====================
+
+        // 1. var - 旧的声明方式（不推荐）
+        var oldVariable = "我是var声明的变量";
+        console.log("var变量:", oldVariable);
+
+        // 2. let - 可变的变量（推荐）
+        let userName = "张三";
+        console.log("let变量 - 初始值:", userName);
+
+        // let 声明的变量可以重新赋值
+        userName = "李四";
+        console.log("let变量 - 修改后:", userName);
+
+        // 3. const - 常量，不可重新赋值（推荐）
+        const PI = 3.14159;
+        console.log("const常量:", PI);
+
+        // 注意：下面这行会报错，因为const常量不能重新赋值
+        // PI = 3.14; // Uncaught TypeError: Assignment to constant variable.
+
+        // const 声明的对象，其属性可以修改
+        const person = { name: "王五", age: 25 };
+        console.log("const对象 - 初始:", person);
+        person.age = 26; // 这是允许的，修改的是对象的属性
+        console.log("const对象 - 修改属性后:", person);
+
+        // person = {}; // 这行会报错，不能重新赋值整个对象
+
+
+        // ==================== 第二部分：基本数据类型 ====================
+
+        // 1. Number - 数字类型
+        let integer = 42;           // 整数
+        let float = 3.14159;        // 浮点数
+        let negative = -10;         // 负数
+        let infinity = Infinity;    // 无穷大
+        let notANumber = NaN;       // 非数字
+
+        console.log("\n--- Number类型 ---");
+        console.log("整数:", integer);
+        console.log("浮点数:", float);
+        console.log("负数:", negative);
+        console.log("无穷大:", infinity);
+        console.log("非数字:", notANumber);
+
+        // 2. String - 字符串类型
+        let singleQuote = '使用单引号的字符串';
+        let doubleQuote = "使用双引号的字符串";
+        let templateLiteral = `使用反引号的模板字符串，可以嵌入变量: ${userName}`;
+
+        console.log("\n--- String类型 ---");
+        console.log("单引号:", singleQuote);
+        console.log("双引号:", doubleQuote);
+        console.log("模板字符串:", templateLiteral);
+
+        // 3. Boolean - 布尔类型
+        let isActive = true;
+        let isDeleted = false;
+
+        console.log("\n--- Boolean类型 ---");
+        console.log("真值:", isActive);
+        console.log("假值:", isDeleted);
+
+        // 4. Undefined - 未定义
+        let undefinedVariable;
+        console.log("\n--- Undefined类型 ---");
+        console.log("未赋值的变量:", undefinedVariable); // undefined
+
+        // 5. Null - 空值
+        let emptyValue = null;
+        console.log("\n--- Null类型 ---");
+        console.log("空值:", emptyValue);
+
+        // 6. Symbol - 符号（ES6新增）
+        // Symbol的主要作用是创建唯一的标识符，避免属性名冲突
+        let symbol1 = Symbol('描述');
+        let symbol2 = Symbol('描述');
+        console.log("\n--- Symbol类型 ---");
+        console.log("符号1:", symbol1);
+        console.log("符号2:", symbol2);
+        console.log("两个符号是否相等:", symbol1 === symbol2); // false，每个Symbol都是唯一的
+        
+        // 实际应用场景1：作为对象的唯一属性键
+        const id = Symbol('id');
+        const user = {
+            name: "张三",
+            [id]: 12345  // 使用Symbol作为属性键
+        };
+        console.log("使用Symbol作为属性键:", user[id]); // 12345
+        console.log("普通属性:", user.name); // "张三"
+        
+        // 对比：普通属性 vs Symbol属性
+        console.log("\n=== 普通属性 vs Symbol属性对比 ===");
+        
+        // 普通属性方式
+        const userWithNormalId = {
+            name: "李四",
+            id: 67890  // 普通属性
+        };
+        console.log("普通id属性:", userWithNormalId.id); // 任何人都能访问
+        console.log("for...in遍历普通对象:");
+        for (let key in userWithNormalId) {
+            console.log("  ", key, ":", userWithNormalId[key]);
+        }
+        
+        // Symbol属性方式
+        const symbolId = Symbol('id');
+        const userWithSymbolId = {
+            name: "王五",
+            [symbolId]: 11111  // Symbol属性
+        };
+        console.log("Symbol id属性:", userWithSymbolId[symbolId]); // 需要持有symbol才能访问
+        console.log("尝试用字符串访问:", userWithSymbolId['id']); // undefined
+        console.log("for...in遍历Symbol对象:");
+        for (let key in userWithSymbolId) {
+            console.log("  ", key, ":", userWithSymbolId[key]); // 只能看到 name
+        }
+        console.log("Object.keys()结果:", Object.keys(userWithSymbolId)); // ["name"]
+        
+        // 关键区别：Symbol属性的安全性
+        // 假设另一个开发者也想给对象添加id
+        userWithNormalId.id = 99999; // 直接覆盖！
+        console.log("普通id被覆盖后:", userWithNormalId.id); // 99999
+        
+        // 但Symbol不会被覆盖，因为每个Symbol都是唯一的
+        const anotherSymbolId = Symbol('id');
+        userWithSymbolId[anotherSymbolId] = 22222; // 这是添加一个新属性，不是覆盖
+        console.log("原Symbol id:", userWithSymbolId[symbolId]); // 还是 11111
+        console.log("新Symbol id:", userWithSymbolId[anotherSymbolId]); // 22222
+        
+        // Symbol属性不会被for...in遍历到
+        console.log("遍历对象属性:");
+        for (let key in user) {
+            console.log("  ", key); // 只会输出 "name"
+        }
+        
+        // 实际应用场景2：防止属性名冲突
+        const userA = { name: "用户A" };
+        const userB = { name: "用户B" };
+        
+        const secretKey = Symbol('secret');
+        userA[secretKey] = "A的私密信息";
+        userB[secretKey] = "B的私密信息";
+        
+        console.log("userA的秘密:", userA[secretKey]);
+        console.log("userB的秘密:", userB[secretKey]);
+        
+        // 即使外部代码不知道secretKey，也无法访问这个属性
+        console.log("尝试直接访问secretKey:", userA.secretKey); // undefined
+        
+        // 实际应用场景3：定义常量枚举
+        const COLOR_RED = Symbol('red');
+        const COLOR_GREEN = Symbol('green');
+        const COLOR_BLUE = Symbol('blue');
+        
+        function getColorDescription(color) {
+            switch(color) {
+                case COLOR_RED: return "红色";
+                case COLOR_GREEN: return "绿色";
+                case COLOR_BLUE: return "蓝色";
+                default: return "未知颜色";
+            }
+        }
+        
+        console.log("COLOR_RED描述:", getColorDescription(COLOR_RED));
+        console.log("COLOR_GREEN描述:", getColorDescription(COLOR_GREEN));
+        
+        // 使用Symbol作为常量的好处：确保唯一性，不会与其他值冲突
+
+        // 7. BigInt - 大整数（ES2020新增）
+        let bigNumber = 9007199254740991n;
+        let anotherBigNumber = BigInt(12345678901234567890);
+        console.log("\n--- BigInt类型 ---");
+        console.log("大整数1:", bigNumber);
+        console.log("大整数2:", anotherBigNumber);
+
+
+        // ==================== 第三部分：复杂数据类型 ====================
+
+        // 1. Object - 对象
+        let userInfo = {
+            name: "赵六",
+            age: 30,
+            isStudent: false,
+            hobbies: ["读书", "游泳", "编程"]
+        };
+
+        console.log("\n--- Object类型 ---");
+        console.log("用户对象:", userInfo);
+        console.log("用户姓名:", userInfo.name);
+        console.log("用户年龄:", userInfo.age);
+
+        // 2. Array - 数组（特殊的对象）
+        let numbers = [1, 2, 3, 4, 5];
+        let mixedArray = [1, "字符串", true, null, { key: "value" }];
+
+        console.log("\n--- Array类型 ---");
+        console.log("数字数组:", numbers);
+        console.log("混合数组:", mixedArray);
+
+        // 3. Function - 函数（特殊的对象）
+        function greet(name) {
+            return `你好，${name}！`;
+        }
+
+        console.log("\n--- Function类型 ---");
+        console.log("函数调用:", greet("同学"));
+
+
+        // ==================== 第四部分：类型检查 ====================
+
+        console.log("\n--- typeof 类型检查 ---");
+        console.log("typeof 42:", typeof 42);                    // "number"
+        console.log('typeof "hello":', typeof "hello");        // "string"
+        console.log("typeof true:", typeof true);              // "boolean"
+        console.log("typeof undefined:", typeof undefined);    // "undefined"
+        console.log("typeof null:", typeof null);              // "object" (历史遗留bug)
+        console.log("typeof Symbol():", typeof Symbol());      // "symbol"
+        console.log("typeof 42n:", typeof 42n);                // "bigint"
+        console.log("typeof {}", typeof {});                   // "object"
+        console.log("typeof []:", typeof []);                  // "object"
+        console.log("typeof function(){}:", typeof function () { }); // "function"
+
+
+        // ==================== 第五部分：类型转换 ====================
+
+        console.log("\n--- 隐式类型转换 ---");
+        // 字符串 + 数字 = 字符串拼接
+        console.log('"5" + 3 =', "5" + 3);       // "53"
+        console.log('"5" + "3" =', "5" + "3");   // "53"
+
+        // 字符串 - 数字 = 数字运算
+        console.log('"5" - 3 =', "5" - 3);       // 2
+        console.log('"10" * "2" =', "10" * "2"); // 20
+
+        // 布尔值在运算中会被转换为数字：true=1, false=0
+        console.log("true + 1 =", true + 1);     // 2
+        console.log("false + 1 =", false + 1);   // 1
+
+        console.log("\n--- 显式类型转换 ---");
+
+        // 1. 转换为字符串
+        console.log("String(42):", String(42));                  // "42"
+        console.log("String(true):", String(true));              // "true"
+        console.log("(42).toString():", (42).toString());        // "42"
+
+        // 2. 转换为数字
+        console.log('Number("42"):', Number("42"));             // 42
+        console.log('Number("3.14"):', Number("3.14"));         // 3.14
+        console.log('Number(""):', Number(""));                 // 0
+        console.log('Number("hello"):', Number("hello"));       // NaN
+        console.log('Number(true):', Number(true));             // 1
+        console.log('Number(false):', Number(false));           // 0
+
+        // parseInt 和 parseFloat
+        console.log('parseInt("42px"):', parseInt("42px"));     // 42
+        console.log('parseFloat("3.14abc"):', parseFloat("3.14abc")); // 3.14
+
+        // 3. 转换为布尔值
+        console.log("Boolean(1):", Boolean(1));                 // true
+        console.log("Boolean(0):", Boolean(0));                 // false
+        console.log('Boolean(""):', Boolean(""));               // false
+        console.log('Boolean("hello"):', Boolean("hello"));     // true
+        console.log("Boolean(null):", Boolean(null));           // false
+        console.log("Boolean(undefined):", Boolean(undefined)); // false
+
+
+        // ==================== 第六部分：变量命名规范 ====================
+
+        // 合法的变量名
+        let userName1 = "合法命名";      // 驼峰命名法（推荐）
+        let _private = "以下划线开头";
+        let $jquery = "以美元符号开头";
+        let 用户名 = "中文也可以，但不推荐"; // 支持Unicode，但最好使用英文
+
+        // 以下是不合法的变量名（会报错）
+        // let 1stPlace = "不能以数字开头";    // SyntaxError
+        // let my-name = "不能包含连字符";      // SyntaxError
+        // let my name = "不能包含空格";        // SyntaxError
+        // let class = "不能使用保留字";        // SyntaxError
+
+        console.log("\n--- 命名规范示例 ---");
+        console.log("userName1:", userName1);
+        console.log("_private:", _private);
+        console.log("$jquery:", $jquery);
+
+
+        // ==================== 总结 ====================
+        console.log("\n=== 课程总结 ===");
+        console.log("1. 使用 let 声明可变变量，const 声明常量");
+        console.log("2. JavaScript 有 7 种基本数据类型：Number, String, Boolean, Undefined, Null, Symbol, BigInt");
+        console.log("3. 复杂数据类型主要是 Object（包括 Array 和 Function）");
+        console.log("4. 使用 typeof 检查数据类型");
+        console.log("5. JavaScript 会自动进行隐式类型转换，也可以使用显式转换");
+        console.log("6. 变量命名使用驼峰命名法，避免使用保留字");
+        console.log("\n请打开控制台查看更多详细信息！");
+    </script>
+</body>
+
+</html>
