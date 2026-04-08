@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 4: State and Lifecycle</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script/react.development.js"></script>
+  <script src="../script/react-dom.development.js"></script>
+  <script src="../script/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // Counter Component with State
+    function Counter() {
+      const [count, setCount] = useState(0);
+
+      return (
+        <div className="card">
+          <h2>Counter with useState</h2>
+          <div className="counter">{count}</div>
+          <button className="btn" onClick={() => setCount(count + 1)}>Increment</button>
+          <button className="btn" onClick={() => setCount(count - 1)}>Decrement</button>
+          <button className="btn btn-secondary" onClick={() => setCount(0)}>Reset</button>
+          <p style={{ marginTop: '10px' }}>
+            State: {count}
+          </p>
+        </div>
+      );
+    }
+
+    // Timer Component with useEffect
+    function Timer() {
+      const [seconds, setSeconds] = useState(0);
+
+      useEffect(() => {
+        const interval = setInterval(() => {
+          setSeconds(s => s + 1);
+        }, 1000);
+
+        return () => clearInterval(interval);
+      }, []);
+
+      return (
+        <div className="card">
+          <h2>Timer with useEffect</h2>
+          <p>Elapsed time: {seconds} seconds</p>
+          <small>useEffect runs on mount and cleanup runs on unmount</small>
+        </div>
+      );
+    }
+
+    // Toggle Component
+    function Toggle() {
+      const [isOn, setIsOn] = useState(false);
+
+      return (
+        <div className="card">
+          <h2>Toggle State</h2>
+          <p>Status: <span className={isOn ? "success" : "error"}>{isOn ? "ON" : "OFF"}</span></p>
+          <button className="btn" onClick={() => setIsOn(!isOn)}>
+            Toggle {isOn ? "Off" : "On"}
+          </button>
+        </div>
+      );
+    }
+
+    // Form with Multiple State Variables
+    function UserForm() {
+      const [name, setName] = useState('');
+      const [email, setEmail] = useState('');
+
+      return (
+        <div className="card">
+          <h2>Multiple State Variables</h2>
+          <div className="form-group">
+            <label>Name:</label>
+            <input 
+              type="text" 
+              value={name} 
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Enter your name"
+            />
+          </div>
+          <div className="form-group">
+            <label>Email:</label>
+            <input 
+              type="email" 
+              value={email} 
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter your email"
+            />
+          </div>
+          <div className="example-box">
+            <p>Preview:</p>
+            <p>Name: {name || '(empty)'}</p>
+            <p>Email: {email || '(empty)'}</p>
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <div className="container">
+          <h1>State and Lifecycle</h1>
+          
+          <Counter />
+          <Timer />
+          <Toggle />
+          <UserForm />
+
+          <div className="nav-links">
+            <a href="../03-components/index.html">← Previous: Components</a>
+            <a href="../index.html">Home</a>
+            <a href="../05-events/index.html">Next: Events →</a>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>

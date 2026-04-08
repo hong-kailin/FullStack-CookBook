@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 1: React Introduction</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script/react.development.js"></script>
+  <script src="../script/react-dom.development.js"></script>
+  <script src="../script/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function App() {
+      return (
+        <div className="container">
+          <h1>React Introduction</h1>
+          
+          <div className="card">
+            <h2>Welcome to React!</h2>
+            <p>
+              React is a JavaScript library for building user interfaces.
+              This is your first React application running in the browser!
+            </p>
+          </div>
+
+          <div className="card">
+            <h2>What you see here:</h2>
+            <ul>
+              <li className="list-item">React Core Library</li>
+              <li className="list-item">ReactDOM Renderer</li>
+              <li className="list-item">Babel JSX Transformer</li>
+              <li className="list-item">Styled Components</li>
+            </ul>
+          </div>
+
+          <div className="card">
+            <h2>Your First Component</h2>
+            <p>This entire page is rendered by a React component!</p>
+            <div className="example-box">
+              <p>Hello from React! 👋</p>
+            </div>
+          </div>
+
+          <div className="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../02-jsx/index.html">Next: JSX →</a>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>

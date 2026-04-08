@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React Basics Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script/react.development.js"></script>
+  <script src="script/react-dom.development.js"></script>
+  <script src="script/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const chapters = [
+      { id: 1, title: 'React Introduction and Setup', folder: '01-intro', description: 'Learn what React is and how to set it up' },
+      { id: 2, title: 'JSX Basics', folder: '02-jsx', description: 'Understand JSX syntax and expressions' },
+      { id: 3, title: 'Components and Props', folder: '03-components', description: 'Build reusable components with props' },
+      { id: 4, title: 'State and Lifecycle', folder: '04-state', description: 'Manage component state with hooks' },
+      { id: 5, title: 'Event Handling', folder: '05-events', description: 'Handle user interactions' },
+      { id: 6, title: 'Conditional Rendering', folder: '06-conditional', description: 'Render components conditionally' },
+      { id: 7, title: 'Lists and Keys', folder: '07-lists', description: 'Work with lists and unique keys' },
+      { id: 8, title: 'Form Handling', folder: '08-forms', description: 'Build and validate forms' },
+      { id: 9, title: 'Component Composition', folder: '09-composition', description: 'Compose components together' }
+    ];
+
+    function App() {
+      return (
+        <div className="container">
+          <div className="card" style={{ textAlign: 'center', marginTop: '40px' }}>
+            <h1 style={{ border: 'none', color: '#61dafb', fontSize: '3em' }}>React</h1>
+            <h2>Basics Course</h2>
+            <p style={{ fontSize: '1.2em', color: '#666' }}>
+              A comprehensive 9-chapter course to learn React from scratch
+            </p>
+          </div>
+
+          <div className="card">
+            <h2>Course Chapters</h2>
+            <div style={{ display: 'grid', gap: '15px' }}>
+              {chapters.map((chapter) => (
+                <a 
+                  key={chapter.id}
+                  href={`${chapter.folder}/index.html`}
+                  style={{
+                    display: 'block',
+                    padding: '20px',
+                    background: 'white',
+                    border: '1px solid #ddd',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    transition: 'all 0.3s',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = '#61dafb';
+                    e.currentTarget.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = '#ddd';
+                    e.currentTarget.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                    <span style={{
+                      background: '#61dafb',
+                      color: '#282c34',
+                      width: '40px',
+                      height: '40px',
+                      borderRadius: '50%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontWeight: 'bold',
+                      fontSize: '1.2em'
+                    }}>
+                      {chapter.id}
+                    </span>
+                    <div>
+                      <h3 style={{ margin: '0 0 5px 0', color: '#282c34' }}>{chapter.title}</h3>
+                      <p style={{ margin: 0, color: '#666', fontSize: '0.9em' }}>{chapter.description}</p>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="card">
+            <h2>Getting Started</h2>
+            <p>To use this course:</p>
+            <ol style={{ marginLeft: '20px' }}>
+              <li className="list-item">Navigate through chapters using the links above</li>
+              <li className="list-item">Read the readme.md file in each chapter folder for concepts</li>
+              <li className="list-item">Open index.html in your browser to see live examples</li>
+              <li className="list-item">Experiment with the code to reinforce learning</li>
+            </ol>
+          </div>
+
+          <div className="card" style={{ textAlign: 'center', marginTop: '40px', marginBottom: '40px' }}>
+            <p style={{ color: '#666' }}>
+              <strong>React Basics Course</strong> - Learn React step by step
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>

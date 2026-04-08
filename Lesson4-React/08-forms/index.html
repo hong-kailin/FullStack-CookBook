@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 8: Form Handling</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script/react.development.js"></script>
+  <script src="../script/react-dom.development.js"></script>
+  <script src="../script/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // Simple Text Input Form
+    function NameForm() {
+      const [name, setName] = useState('');
+      const [submitted, setSubmitted] = useState('');
+
+      function handleSubmit(e) {
+        e.preventDefault();
+        setSubmitted(name);
+      }
+
+      return (
+        <div className="card">
+          <h2>Controlled Text Input</h2>
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label>Enter your name:</label>
+              <input 
+                type="text" 
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
+              />
+            </div>
+            <button type="submit" className="btn">Submit</button>
+          </form>
+          {submitted && (
+            <div className="example-box" style={{ marginTop: '15px' }}>
+              <p>Hello, {submitted}!</p>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // Textarea Form
+    function EssayForm() {
+      const [essay, setEssay] = useState('');
+      const charCount = essay.length;
+
+      return (
+        <div className="card">
+          <h2>Textarea</h2>
+          <div className="form-group">
+            <label>Write an essay about React:</label>
+            <textarea 
+              value={essay}
+              onChange={(e) => setEssay(e.target.value)}
+              rows="4"
+              placeholder="Start typing..."
+            />
+            <p style={{ textAlign: 'right', fontSize: '14px', color: charCount > 200 ? '#dc3545' : '#666' }}>
+              {charCount} characters
+            </p>
+          </div>
+          <div className="example-box">
+            <p><strong>Preview:</strong></p>
+            <p style={{ fontStyle: essay ? 'normal' : 'italic' }}>
+              {essay || '(Start typing to see preview)'}
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    // Select Dropdown
+    function FlavorForm() {
+      const [flavor, setFlavor] = useState('coconut');
+      const [submitted, setSubmitted] = useState('');
+
+      function handleSubmit(e) {
+        e.preventDefault();
+        setSubmitted(flavor);
+      }
+
+      return (
+        <div className="card">
+          <h2>Select Dropdown</h2>
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label>Pick your favorite flavor:</label>
+              <select value={flavor} onChange={(e) => setFlavor(e.target.value)}>
+                <option value="grapefruit">Grapefruit</option>
+                <option value="lime">Lime</option>
+                <option value="coconut">Coconut</option>
+                <option value="mango">Mango</option>
+              </select>
+            </div>
+            <button type="submit" className="btn">Submit</button>
+          </form>
+          {submitted && (
+            <p style={{ marginTop: '15px' }}>
+              Your favorite flavor is: <span className="highlight">{submitted}</span>
+            </p>
+          )}
+        </div>
+      );
+    }
+
+    // Multiple Inputs Form
+    function ReservationForm() {
+      const [state, setState] = useState({
+        isGoing: true,
+        numberOfGuests: 2,
+        diet: 'none'
+      });
+
+      function handleChange(e) {
+        const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+        const name = e.target.name;
+        
+        setState({
+          ...state,
+          [name]: value
+        });
+      }
+
+      function handleSubmit(e) {
+        e.preventDefault();
+        alert(`Reservation Details:\nAttending: ${state.isGoing ? 'Yes' : 'No'}\nGuests: ${state.numberOfGuests}\nDietary: ${state.diet}`);
+      }
+
+      return (
+        <div className="card">
+          <h2>Multiple Inputs</h2>
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label>
+                <input
+                  name="isGoing"
+                  type="checkbox"
+                  checked={state.isGoing}
+                  onChange={handleChange}
+                />
+                Is going
+              </label>
+            </div>
+            <div className="form-group">
+              <label>Number of guests:</label>
+              <input
+                name="numberOfGuests"
+                type="number"
+                value={state.numberOfGuests}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="form-group">
+              <label>Dietary restrictions:</label>
+              <select name="diet" value={state.diet} onChange={handleChange}>
+                <option value="none">None</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="gluten-free">Gluten-free</option>
+              </select>
+            </div>
+            <button type="submit" className="btn">Submit</button>
+          </form>
+        </div>
+      );
+    }
+
+    // Form with Validation
+    function SignupForm() {
+      const [email, setEmail] = useState('');
+      const [password, setPassword] = useState('');
+      const [errors, setErrors] = useState({});
+      const [submitted, setSubmitted] = useState(false);
+
+      function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function handleSubmit(e) {
+        e.preventDefault();
+        const newErrors = {};
+
+        if (!email) {
+          newErrors.email = 'Email is required';
+        } else if (!validateEmail(email)) {
+          newErrors.email = 'Please enter a valid email';
+        }
+
+        if (!password) {
+          newErrors.password = 'Password is required';
+        } else if (password.length < 6) {
+          newErrors.password = 'Password must be at least 6 characters';
+        }
+
+        if (Object.keys(newErrors).length === 0) {
+          setSubmitted(true);
+          setErrors({});
+        } else {
+          setErrors(newErrors);
+          setSubmitted(false);
+        }
+      }
+
+      return (
+        <div className="card">
+          <h2>Form Validation</h2>
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label>Email:</label>
+              <input 
+                type="email" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter email"
+                style={{ borderColor: errors.email ? '#dc3545' : '#ddd' }}
+              />
+              {errors.email && <p className="error" style={{ fontSize: '14px', marginTop: '5px' }}>{errors.email}</p>}
+            </div>
+            <div className="form-group">
+              <label>Password:</label>
+              <input 
+                type="password" 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter password"
+                style={{ borderColor: errors.password ? '#dc3545' : '#ddd' }}
+              />
+              {errors.password && <p className="error" style={{ fontSize: '14px', marginTop: '5px' }}>{errors.password}</p>}
+            </div>
+            <button type="submit" className="btn">Sign Up</button>
+          </form>
+          {submitted && (
+            <div className="success" style={{ marginTop: '15px' }}>
+              ✓ Form submitted successfully!
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <div className="container">
+          <h1>Form Handling</h1>
+          
+          <NameForm />
+          <EssayForm />
+          <FlavorForm />
+          <ReservationForm />
+          <SignupForm />
+
+          <div className="nav-links">
+            <a href="../07-lists/index.html">← Previous: Lists</a>
+            <a href="../index.html">Home</a>
+            <a href="../09-composition/index.html">Next: Composition →</a>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>

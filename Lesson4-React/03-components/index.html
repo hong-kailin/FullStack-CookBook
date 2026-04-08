@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 3: Components and Props</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script/react.development.js"></script>
+  <script src="../script/react-dom.development.js"></script>
+  <script src="../script/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // Avatar Component - displays user avatar
+    function Avatar(props) {
+      return (
+        <img 
+          src={props.user.avatarUrl} 
+          alt={props.user.name}
+          style={{
+            width: props.size || '50px',
+            height: props.size || '50px',
+            borderRadius: '50%',
+            marginRight: '10px'
+          }}
+        />
+      );
+    }
+
+    // UserInfo Component - displays user information
+    function UserInfo(props) {
+      return (
+        <div style={{ display: 'flex', alignItems: 'center', margin: '10px 0' }}>
+          <Avatar user={props.user} />
+          <div>
+            <div style={{ fontWeight: 'bold' }}>{props.user.name}</div>
+            <div style={{ fontSize: '14px', color: '#666' }}>{props.user.title}</div>
+          </div>
+        </div>
+      );
+    }
+
+    // Comment Component - uses UserInfo
+    function Comment(props) {
+      return (
+        <div className="card">
+          <UserInfo user={props.author} />
+          <p>{props.text}</p>
+          <small style={{ color: '#888' }}>{props.date}</small>
+        </div>
+      );
+    }
+
+    // Welcome Component - simple greeting
+    function Welcome(props) {
+      return (
+        <div className="card">
+          <h2>Welcome, {props.name}!</h2>
+          <p>Role: {props.role}</p>
+        </div>
+      );
+    }
+
+    // App Component - parent component
+    function App() {
+      const users = [
+        { name: 'Alice', role: 'Developer' },
+        { name: 'Bob', role: 'Designer' },
+        { name: 'Carol', role: 'Manager' }
+      ];
+
+      const comment = {
+        date: '2024-01-15',
+        text: 'Learning React is fun and rewarding!',
+        author: {
+          name: 'React Learner',
+          title: 'Student',
+          avatarUrl: 'https://via.placeholder.com/50'
+        }
+      };
+
+      return (
+        <div className="container">
+          <h1>Components and Props</h1>
+          
+          <div className="card">
+            <h2>Reusable Welcome Components</h2>
+            {users.map((user, index) => (
+              <Welcome key={index} name={user.name} role={user.role} />
+            ))}
+          </div>
+
+          <div className="card">
+            <h2>Composed Comment Component</h2>
+            <Comment
+              date={comment.date}
+              text={comment.text}
+              author={comment.author}
+            />
+          </div>
+
+          <div className="card">
+            <h2>Props Demo</h2>
+            <p>Props are passed from parent to child:</p>
+            <ul>
+              <li className="list-item">name = &quot;Alice&quot;</li>
+              <li className="list-item">role = &quot;Developer&quot;</li>
+            </ul>
+            <p style={{ marginTop: '15px', fontStyle: 'italic' }}>
+              Props are read-only and should not be modified by the child component.
+            </p>
+          </div>
+
+          <div className="nav-links">
+            <a href="../02-jsx/index.html">← Previous: JSX</a>
+            <a href="../index.html">Home</a>
+            <a href="../04-state/index.html">Next: State →</a>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>

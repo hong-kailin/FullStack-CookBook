@@ -34,7 +34,7 @@
 <h3>2.2 基本语法</h3>
 
 <pre>
-&lt;iframe src="page.html" width="600" height="400"&gt;
+&lt;iframe src="04-链接和图片.html" width="100%" height="300"&gt;
     您的浏览器不支持 iframe
 &lt;/iframe&gt;
 </pre>
@@ -144,12 +144,13 @@
 
 <pre>
 &lt;!-- 创建链接，target指向iframe的name --&gt;
-&lt;a href="01-HTML基础结构.html" target="my-frame"&gt;显示页面1&lt;/a&gt; |
-&lt;a href="02-标题和段落.html" target="my-frame"&gt;显示页面2&lt;/a&gt; |
-&lt;a href="03-文本格式化.html" target="my-frame"&gt;显示页面3&lt;/a&gt;
+&lt;a href="01-HTML基础结构.html" target="demo-frame"&gt;页面1&lt;/a&gt; |
+&lt;a href="02-标题和段落.html" target="demo-frame"&gt;页面2&lt;/a&gt; |
+&lt;a href="03-文本格式化.html" target="demo-frame"&gt;页面3&lt;/a&gt;
 
 &lt;!-- 创建iframe，设置name属性 --&gt;
-&lt;iframe name="my-frame" src="about:blank" width="100%" height="300"&gt;
+&lt;iframe name="demo-frame" src="about:blank" width="100%" height="300"&gt;
+    您的浏览器不支持 iframe
 &lt;/iframe&gt;
 </pre>
 
@@ -241,7 +242,7 @@
 <h3>6.1 基础iframe示例</h3>
 
 <pre>
-&lt;iframe src="04-链接和图片.html" width="600" height="400"&gt;
+&lt;iframe src="04-链接和图片.html" width="100%" height="300"&gt;
     您的浏览器不支持 iframe
 &lt;/iframe&gt;
 </pre>
@@ -250,11 +251,13 @@
 
 <pre>
 &lt;nav&gt;
-    &lt;a href="page1.html" target="content"&gt;页面1&lt;/a&gt;
-    &lt;a href="page2.html" target="content"&gt;页面2&lt;/a&gt;
-    &lt;a href="page3.html" target="content"&gt;页面3&lt;/a&gt;
+    &lt;a href="01-HTML基础结构.html" target="content"&gt;页面1&lt;/a&gt;
+    &lt;a href="02-标题和段落.html" target="content"&gt;页面2&lt;/a&gt;
+    &lt;a href="03-文本格式化.html" target="content"&gt;页面3&lt;/a&gt;
 &lt;/nav&gt;
-&lt;iframe name="content" src="default.html" width="100%" height="500"&gt;&lt;/iframe&gt;
+&lt;iframe name="content" src="about:blank" width="100%" height="300"&gt;
+    您的浏览器不支持 iframe
+&lt;/iframe&gt;
 </pre>
 
 <h3>6.3 带安全限制的iframe</h3>
@@ -296,7 +299,7 @@
 <p><strong>错误1：忘记设置尺寸</strong></p>
 
 <pre>
-&lt;!-- 错误：没有设置宽高，iframe 可能显示为 0x0 --&gt;
+&lt;!-- 不推荐：没有设置宽高，iframe 使用默认的 300x150 大小 --&gt;
 &lt;iframe src="page.html"&gt;&lt;/iframe&gt;
 </pre>
 

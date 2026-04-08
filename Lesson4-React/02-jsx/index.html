@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 2: JSX Basics</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script/react.development.js"></script>
+  <script src="../script/react-dom.development.js"></script>
+  <script src="../script/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function App() {
+      const courseName = "React Fundamentals";
+      const studentCount = 100;
+      const isActive = true;
+      const features = ["Components", "State", "Props", "Hooks"];
+
+      function formatDate(date) {
+        return date.toLocaleDateString();
+      }
+
+      const today = new Date();
+
+      return (
+        <div className="container">
+          <h1>JSX Basics</h1>
+          
+          <div className="card">
+            <h2>Embedding Expressions</h2>
+            <p>Course: <span className="highlight">{courseName}</span></p>
+            <p>Students: <span className="highlight">{studentCount}</span></p>
+            <p>Today: <span className="highlight">{formatDate(today)}</span></p>
+          </div>
+
+          <div className="card">
+            <h2>JavaScript in JSX</h2>
+            <p>2 + 2 = {2 + 2}</p>
+            <p>Is Active: {isActive ? "Yes" : "No"}</p>
+            <p>Course Name Length: {courseName.length} characters</p>
+          </div>
+
+          <div className="card">
+            <h2>Array Mapping</h2>
+            <ul>
+              {features.map((feature, index) => (
+                <li key={index} className="list-item">
+                  {index + 1}. {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="card">
+            <h2>Conditional Rendering</h2>
+            {isActive ? (
+              <p className="success">Course is currently active!</p>
+            ) : (
+              <p className="error">Course is inactive</p>
+            )}
+          </div>
+
+          <div className="card">
+            <h2>Attributes in JSX</h2>
+            <div className="example-box">
+              <p>Using className instead of class</p>
+              <p>Using camelCase: tabIndex, onClick, etc.</p>
+            </div>
+          </div>
+
+          <div className="nav-links">
+            <a href="../01-intro/index.html">← Previous: Intro</a>
+            <a href="../index.html">Home</a>
+            <a href="../03-components/index.html">Next: Components →</a>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>

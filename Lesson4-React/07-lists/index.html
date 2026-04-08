@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7: Lists and Keys</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script/react.development.js"></script>
+  <script src="../script/react-dom.development.js"></script>
+  <script src="../script/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // Basic List
+    function NumberList() {
+      const numbers = [1, 2, 3, 4, 5];
+
+      return (
+        <div className="card">
+          <h2>Basic List with Keys</h2>
+          <ul>
+            {numbers.map((number) => (
+              <li key={number.toString()} className="list-item">
+                Item #{number}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    // Todo List with Unique IDs
+    function TodoList() {
+      const [todos, setTodos] = useState([
+        { id: 1, text: 'Learn React', completed: false },
+        { id: 2, text: 'Build an app', completed: false },
+        { id: 3, text: 'Deploy to production', completed: false }
+      ]);
+      const [newTodo, setNewTodo] = useState('');
+      const [nextId, setNextId] = useState(4);
+
+      function addTodo(e) {
+        e.preventDefault();
+        if (newTodo.trim()) {
+          setTodos([...todos, { id: nextId, text: newTodo, completed: false }]);
+          setNewTodo('');
+          setNextId(nextId + 1);
+        }
+      }
+
+      function toggleTodo(id) {
+        setTodos(todos.map(todo =>
+          todo.id === id ? { ...todo, completed: !todo.completed } : todo
+        ));
+      }
+
+      function deleteTodo(id) {
+        setTodos(todos.filter(todo => todo.id !== id));
+      }
+
+      return (
+        <div className="card">
+          <h2>Todo List with IDs</h2>
+          <form onSubmit={addTodo}>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <input 
+                type="text" 
+                value={newTodo}
+                onChange={(e) => setNewTodo(e.target.value)}
+                placeholder="Add a new todo..."
+                style={{ flex: 1 }}
+              />
+              <button type="submit" className="btn">Add</button>
+            </div>
+          </form>
+          <ul style={{ marginTop: '15px' }}>
+            {todos.map((todo) => (
+              <li 
+                key={todo.id} 
+                className="list-item"
+                style={{ 
+                  display: 'flex', 
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  textDecoration: todo.completed ? 'line-through' : 'none',
+                  opacity: todo.completed ? 0.6 : 1
+                }}
+              >
+                <span 
+                  onClick={() => toggleTodo(todo.id)}
+                  style={{ cursor: 'pointer', flex: 1 }}
+                >
+                  {todo.text}
+                </span>
+                <button 
+                  className="btn btn-secondary"
+                  onClick={() => deleteTodo(todo.id)}
+                  style={{ padding: '5px 10px', fontSize: '12px' }}
+                >
+                  Delete
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    // List of Components
+    function UserCard({ user }) {
+      return (
+        <div className="card" style={{ margin: '10px 0' }}>
+          <h3>{user.name}</h3>
+          <p>Email: {user.email}</p>
+          <p>Role: {user.role}</p>
+        </div>
+      );
+    }
+
+    function UserList() {
+      const users = [
+        { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin' },
+        { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'User' },
+        { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'Editor' }
+      ];
+
+      return (
+        <div className="card">
+          <h2>List of Components</h2>
+          <p>Each user is rendered as a separate component:</p>
+          {users.map((user) => (
+            <UserCard key={user.id} user={user} />
+          ))}
+        </div>
+      );
+    }
+
+    // List Filtering
+    function FilterableProductList() {
+      const [filter, setFilter] = useState('');
+      const products = [
+        { id: 1, name: 'Apple', category: 'Fruits', price: 1 },
+        { id: 2, name: 'Banana', category: 'Fruits', price: 0.5 },
+        { id: 3, name: 'Carrot', category: 'Vegetables', price: 0.8 },
+        { id: 4, name: 'Broccoli', category: 'Vegetables', price: 1.5 },
+        { id: 5, name: 'Orange', category: 'Fruits', price: 1.2 }
+      ];
+
+      const filteredProducts = products.filter(product =>
+        product.name.toLowerCase().includes(filter.toLowerCase()) ||
+        product.category.toLowerCase().includes(filter.toLowerCase())
+      );
+
+      return (
+        <div className="card">
+          <h2>Filtering Lists</h2>
+          <div className="form-group">
+            <label>Filter products:</label>
+            <input 
+              type="text" 
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              placeholder="Search by name or category..."
+            />
+          </div>
+          <table style={{ width: '100%', marginTop: '15px', borderCollapse: 'collapse' }}>
+            <thead>
+              <tr style={{ borderBottom: '2px solid #ddd' }}>
+                <th style={{ textAlign: 'left', padding: '10px' }}>Name</th>
+                <th style={{ textAlign: 'left', padding: '10px' }}>Category</th>
+                <th style={{ textAlign: 'left', padding: '10px' }}>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredProducts.map((product) => (
+                <tr key={product.id} style={{ borderBottom: '1px solid #eee' }}>
+                  <td style={{ padding: '10px' }}>{product.name}</td>
+                  <td style={{ padding: '10px' }}>{product.category}</td>
+                  <td style={{ padding: '10px' }}>${product.price.toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {filteredProducts.length === 0 && (
+            <p style={{ textAlign: 'center', marginTop: '15px' }}>No products found.</p>
+          )}
+        </div>
+      );
+    }
+
+    // Key in Nested Lists
+    function Blog() {
+      const posts = [
+        {
+          id: 1,
+          title: 'Getting Started with React',
+          content: 'React makes it painless to create interactive UIs.',
+          comments: [
+            { id: 1, author: 'John', text: 'Great article!' },
+            { id: 2, author: 'Jane', text: 'Thanks for sharing.' }
+          ]
+        },
+        {
+          id: 2,
+          title: 'Understanding JSX',
+          content: 'JSX is a syntax extension to JavaScript.',
+          comments: [
+            { id: 3, author: 'Bob', text: 'Very helpful.' }
+          ]
+        }
+      ];
+
+      return (
+        <div className="card">
+          <h2>Nested Lists with Keys</h2>
+          {posts.map((post) => (
+            <div key={post.id} className="card" style={{ margin: '15px 0' }}>
+              <h3>{post.title}</h3>
+              <p>{post.content}</p>
+              <h4>Comments:</h4>
+              <ul>
+                {post.comments.map((comment) => (
+                  <li key={comment.id} className="list-item">
+                    <strong>{comment.author}:</strong> {comment.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <div className="container">
+          <h1>Lists and Keys</h1>
+          
+          <NumberList />
+          <TodoList />
+          <UserList />
+          <FilterableProductList />
+          <Blog />
+
+          <div className="nav-links">
+            <a href="../06-conditional/index.html">← Previous: Conditional</a>
+            <a href="../index.html">Home</a>
+            <a href="../08-forms/index.html">Next: Forms →</a>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>

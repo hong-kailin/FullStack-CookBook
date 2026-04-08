@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5: Event Handling</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script/react.development.js"></script>
+  <script src="../script/react-dom.development.js"></script>
+  <script src="../script/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // Button with Click Handler
+    function ClickButton() {
+      const [count, setCount] = useState(0);
+
+      function handleClick() {
+        setCount(count + 1);
+        alert(`Button clicked! Count: ${count + 1}`);
+      }
+
+      return (
+        <div className="card">
+          <h2>onClick Event</h2>
+          <button className="btn" onClick={handleClick}>
+            Click me (Clicked {count} times)
+          </button>
+        </div>
+      );
+    }
+
+    // Form with Submit Handler
+    function FormExample() {
+      const [value, setValue] = useState('');
+      const [submitted, setSubmitted] = useState('');
+
+      function handleSubmit(event) {
+        event.preventDefault();
+        setSubmitted(value);
+      }
+
+      return (
+        <div className="card">
+          <h2>Form Events</h2>
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label>Enter text:</label>
+              <input 
+                type="text" 
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+                placeholder="Type something..."
+              />
+            </div>
+            <button type="submit" className="btn">Submit</button>
+          </form>
+          {submitted && (
+            <p style={{ marginTop: '10px' }} className="success">
+              Submitted: {submitted}
+            </p>
+          )}
+        </div>
+      );
+    }
+
+    // Mouse Events
+    function MouseTracker() {
+      const [position, setPosition] = useState({ x: 0, y: 0 });
+      const [isHovering, setIsHovering] = useState(false);
+
+      return (
+        <div className="card">
+          <h2>Mouse Events</h2>
+          <div 
+            style={{
+              height: '150px',
+              background: isHovering ? '#e3f2fd' : '#f5f5f5',
+              border: '2px dashed #61dafb',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'crosshair',
+              transition: 'background 0.3s'
+            }}
+            onMouseMove={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              setPosition({
+                x: Math.round(e.clientX - rect.left),
+                y: Math.round(e.clientY - rect.top)
+              });
+            }}
+            onMouseEnter={() => setIsHovering(true)}
+            onMouseLeave={() => setIsHovering(false)}
+          >
+            <div>
+              <p>Move your mouse here</p>
+              <p>X: {position.x}, Y: {position.y}</p>
+              <p>{isHovering ? 'Mouse is inside' : 'Mouse is outside'}</p>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Event with Parameters
+    function ItemList() {
+      const items = ['Apple', 'Banana', 'Cherry', 'Date'];
+
+      function handleDelete(item, event) {
+        event.preventDefault();
+        alert(`Deleting: ${item}`);
+      }
+
+      return (
+        <div className="card">
+          <h2>Events with Parameters</h2>
+          <ul>
+            {items.map((item, index) => (
+              <li key={index} className="list-item" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span>{item}</span>
+                <button 
+                  className="btn btn-secondary" 
+                  onClick={(e) => handleDelete(item, e)}
+                  style={{ padding: '5px 10px', fontSize: '12px' }}
+                >
+                  Delete
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    // Keyboard Events
+    function KeyboardExample() {
+      const [key, setKey] = useState('');
+      const [lastKey, setLastKey] = useState('');
+
+      function handleKeyDown(event) {
+        setKey(event.key);
+      }
+
+      function handleKeyUp() {
+        setLastKey(key);
+        setKey('');
+      }
+
+      return (
+        <div className="card">
+          <h2>Keyboard Events</h2>
+          <input 
+            type="text" 
+            placeholder="Type here..."
+            onKeyDown={handleKeyDown}
+            onKeyUp={handleKeyUp}
+          />
+          <p>Current key: <span className="highlight">{key || '(none)'}</span></p>
+          <p>Last key released: <span className="highlight">{lastKey || '(none)'}</span></p>
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <div className="container">
+          <h1>Event Handling</h1>
+          
+          <ClickButton />
+          <FormExample />
+          <MouseTracker />
+          <ItemList />
+          <KeyboardExample />
+
+          <div className="nav-links">
+            <a href="../04-state/index.html">← Previous: State</a>
+            <a href="../index.html">Home</a>
+            <a href="../06-conditional/index.html">Next: Conditional →</a>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>

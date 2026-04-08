@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 6: Conditional Rendering</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script/react.development.js"></script>
+  <script src="../script/react-dom.development.js"></script>
+  <script src="../script/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // If Statement Example
+    function LoginControl() {
+      const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+      function handleLoginClick() {
+        setIsLoggedIn(true);
+      }
+
+      function handleLogoutClick() {
+        setIsLoggedIn(false);
+      }
+
+      let button;
+      let message;
+
+      if (isLoggedIn) {
+        button = <button className="btn btn-secondary" onClick={handleLogoutClick}>Logout</button>;
+        message = <p className="success">Welcome back, User!</p>;
+      } else {
+        button = <button className="btn" onClick={handleLoginClick}>Login</button>;
+        message = <p>Please log in to continue.</p>;
+      }
+
+      return (
+        <div className="card">
+          <h2>If Statement Rendering</h2>
+          <div className="example-box" style={{ marginBottom: '15px' }}>
+            {message}
+          </div>
+          {button}
+        </div>
+      );
+    }
+
+    // Logical && Operator
+    function MailBox() {
+      const [messages, setMessages] = useState(['React', 'Re: React', 'Re:Re: React']);
+
+      function addMessage() {
+        setMessages([...messages, `Message ${messages.length + 1}`]);
+      }
+
+      function clearMessages() {
+        setMessages([]);
+      }
+
+      return (
+        <div className="card">
+          <h2>Logical && Operator</h2>
+          <div>
+            <button className="btn" onClick={addMessage}>Add Message</button>
+            <button className="btn btn-secondary" onClick={clearMessages}>Clear All</button>
+          </div>
+          {messages.length > 0 && (
+            <div style={{ marginTop: '15px' }}>
+              <h3>You have {messages.length} unread messages:</h3>
+              <ul>
+                {messages.map((message, index) => (
+                  <li key={index} className="list-item">{message}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {messages.length === 0 && (
+            <p style={{ marginTop: '15px' }}>No messages to display.</p>
+          )}
+        </div>
+      );
+    }
+
+    // Ternary Operator
+    function ToggleMessage() {
+      const [isVisible, setIsVisible] = useState(true);
+
+      return (
+        <div className="card">
+          <h2>Ternary Operator (?:)</h2>
+          <button className="btn" onClick={() => setIsVisible(!isVisible)}>
+            {isVisible ? 'Hide' : 'Show'} Message
+          </button>
+          {isVisible ? (
+            <div className="example-box" style={{ marginTop: '15px' }}>
+              <p>This message is controlled by a ternary operator!</p>
+              <p>The condition is: <code>isVisible ? show : hide</code></p>
+            </div>
+          ) : (
+            <p style={{ marginTop: '15px', fontStyle: 'italic' }}>Message is hidden...</p>
+          )}
+        </div>
+      );
+    }
+
+    // Preventing Rendering with null
+    function WarningBanner(props) {
+      if (!props.warn) {
+        return null;
+      }
+
+      return (
+        <div style={{
+          background: '#fff3cd',
+          border: '1px solid #ffc107',
+          color: '#856404',
+          padding: '10px',
+          borderRadius: '4px',
+          margin: '10px 0'
+        }}>
+          ⚠️ Warning: This is an important message!
+        </div>
+      );
+    }
+
+    function WarningControl() {
+      const [showWarning, setShowWarning] = useState(false);
+
+      return (
+        <div className="card">
+          <h2>Preventing Rendering (null)</h2>
+          <button 
+            className="btn" 
+            onClick={() => setShowWarning(!showWarning)}
+          >
+            {showWarning ? 'Hide' : 'Show'} Warning
+          </button>
+          <WarningBanner warn={showWarning} />
+          <p style={{ marginTop: '10px' }}>
+            The warning component returns <code>null</code> when warn is false.
+          </p>
+        </div>
+      );
+    }
+
+    // Inline Conditional
+    function InlineExample() {
+      const [count, setCount] = useState(0);
+
+      return (
+        <div className="card">
+          <h2>Inline Conditions</h2>
+          <div className="counter">{count}</div>
+          <button className="btn" onClick={() => setCount(count + 1)}>Increment</button>
+          <button className="btn btn-secondary" onClick={() => setCount(0)}>Reset</button>
+          
+          {count > 0 && <p style={{ marginTop: '10px' }}>Count is positive</p>}
+          {count === 0 && <p style={{ marginTop: '10px' }}>Count is zero</p>}
+          {count < 0 && <p style={{ marginTop: '10px' }}>Count is negative</p>}
+          
+          <p style={{ marginTop: '15px' }}>
+            Current status: {count === 0 ? 'Zero' : count > 0 ? 'Positive' : 'Negative'}
+          </p>
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <div className="container">
+          <h1>Conditional Rendering</h1>
+          
+          <LoginControl />
+          <MailBox />
+          <ToggleMessage />
+          <WarningControl />
+          <InlineExample />
+
+          <div className="nav-links">
+            <a href="../05-events/index.html">← Previous: Events</a>
+            <a href="../index.html">Home</a>
+            <a href="../07-lists/index.html">Next: Lists →</a>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>

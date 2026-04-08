@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>第四课：this 详解</title>
+</head>
+
+<body>
+    <!-- 本课程专注于JavaScript this关键字，页面不需要任何内容 -->
+    <!-- 请打开浏览器控制台（F12）查看输出结果 -->
+
+    <script>
+        // ==================== 第一部分：this 的四种绑定规则 ====================
+
+        // 1. 默认绑定（Default Binding）
+        console.log("=== 1. 默认绑定（Default Binding）===");
+
+        function sayName() {
+            console.log("姓名:", this.name);
+        }
+
+        // 在全局对象上定义 name 属性
+        var name = "全局的名字";  // 使用 var 才能挂载到 window 对象
+
+        // 直接调用函数，this 指向全局对象（window）
+        sayName(); // "全局的名字"
+
+        // 严格模式下的默认绑定
+        function strictSayName() {
+            "use strict";
+            console.log("严格模式下的 this:", this);
+        }
+
+        strictSayName(); // undefined
+
+
+        // 2. 隐式绑定（Implicit Binding）
+        console.log("\n=== 2. 隐式绑定（Implicit Binding）===");
+
+        const person = {
+            name: "张三",
+            sayName: function () {
+                console.log("你好，我是", this.name);
+            }
+        };
+
+        // 作为对象的方法调用，this 指向该对象
+        person.sayName(); // "你好，我是 张三"
+
+        // 注意：引用丢失会导致 this 指向改变
+        const say = person.sayName;
+        say(); // "你好，我是 全局的名字"（this 丢失了）
+
+        // 另一个隐式绑定的例子
+        const company = {
+            name: "科技公司",
+            employee: {
+                name: "李四",
+                sayCompany: function () {
+                    console.log("我在", this.name, "工作");
+                }
+            }
+        };
+
+        company.employee.sayCompany(); // "我在 李四 工作"
+        // 注意：this 指向直接调用该方法的对象（employee），而不是 company
+
+
+        // 3. 显式绑定（Explicit Binding）
+        console.log("\n=== 3. 显式绑定（Explicit Binding）===");
+
+        function introduce(greeting, hobby) {
+            console.log(`${greeting}，我是 ${this.name}，喜欢${hobby}`);
+        }
+
+        const user1 = { name: "王五" };
+        const user2 = { name: "赵六" };
+
+        // 使用 call - 参数逐个传递
+        console.log("\n--- call 方法 ---");
+        introduce.call(user1, "大家好", "编程");
+        introduce.call(user2, "嗨", "游泳");
+
+        // 使用 apply - 参数以数组形式传递
+        console.log("\n--- apply 方法 ---");
+        introduce.apply(user1, ["你好", "读书"]);
+        introduce.apply(user2, ["Hello", "旅行"]);
+
+        // 使用 bind - 返回新函数，不立即执行
+        console.log("\n--- bind 方法 ---");
+        const user1Introduce = introduce.bind(user1);
+        user1Introduce("你好呀", "打游戏");
+
+        // bind 可以预设参数（柯里化）
+        const user1Greeting = introduce.bind(user1, "你好");
+        user1Greeting("看电影"); // 只需要传入剩余的参数
+
+
+        // 4. new 绑定（Constructor Binding）
+        console.log("\n=== 4. new 绑定（Constructor Binding）===");
+
+        function Person(name, age) {
+            // new 调用时：
+            // 1. 创建新对象
+            // 2. this 指向新对象
+            // 3. 执行构造函数
+            // 4. 返回新对象（如果没有显式返回对象）
+
+            this.name = name;
+            this.age = age;
+            this.sayHello = function () {
+                console.log(`你好，我是 ${this.name}，今年 ${this.age} 岁`);
+            };
+        }
+
+        const person1 = new Person("小明", 20);
+        const person2 = new Person("小红", 18);
+
+        person1.sayHello(); // "你好，我是 小明，今年 20 岁"
+        person2.sayHello(); // "你好，我是 小红，今年 18 岁"
+
+
+        // ==================== 第二部分：箭头函数中的 this ====================
+
+        console.log("\n=== 第二部分：箭头函数中的 this ===");
+
+        // 箭头函数没有自己的 this，它继承外层作用域的 this
+        const arrowObj = {
+            name: "箭头对象",
+            regularFunction: function () {
+                console.log("普通函数中的 this:", this.name);
+            },
+            arrowFunction: () => {
+                console.log("箭头函数中的 this:", this.name); // 继承全局的 this
+            }
+        };
+
+        arrowObj.regularFunction(); // "箭头对象"
+        arrowObj.arrowFunction();   // "全局的名字"（继承外层作用域的 this）
+
+        // 箭头函数在实际应用中的好处
+        const counter = {
+            count: 0,
+            incrementRegular: function () {
+                // 普通函数在 setTimeout 中会丢失 this
+                setTimeout(function () {
+                    this.count++;
+                    console.log("普通函数 count:", this.count); // NaN（this 是 window）
+                }, 100);
+            },
+            incrementArrow: function () {
+                // 箭头函数保持 this 指向
+                setTimeout(() => {
+                    this.count++;
+                    console.log("箭头函数 count:", this.count); // 1
+                }, 200);
+            }
+        };
+
+        counter.incrementRegular();
+        counter.incrementArrow();
+
+
+        // ==================== 第三部分：this 绑定优先级 ====================
+
+        console.log("\n=== 第三部分：this 绑定优先级 ===");
+
+        function demo() {
+            console.log("this 指向:", this.name);
+        }
+
+        const objA = { name: "对象A" };
+        const objB = { name: "对象B" };
+
+        // 优先级：new 绑定 > 显式绑定 > 隐式绑定 > 默认绑定
+
+        // 1. 默认绑定
+        demo(); // "全局的名字"
+
+        // 2. 隐式绑定
+        objA.func = demo;
+        objA.func(); // "对象A"
+
+        // 3. 显式绑定（优先级高于隐式）
+        objA.func.call(objB); // "对象B"
+
+        // 4. new 绑定（优先级最高）
+        // new 绑定的优先级高于 bind
+        const boundFunc = demo.bind(objA);
+        new boundFunc(); // undefined（new 绑定优先级最高，this 指向新对象，新对象没有 name 属性）
+
+
+        // ==================== 第四部分：改变 this 指向的方法详解 ====================
+
+        console.log("\n=== 第四部分：改变 this 指向的方法详解 ===");
+
+        const animal = {
+            name: "旺财",
+            type: "狗"
+        };
+
+        function describe(sound, food) {
+            console.log(`${this.name} 是一只 ${this.type}，它会${sound}，喜欢吃${food}`);
+        }
+
+        // call - 参数逐个传递
+        console.log("\n--- call ---");
+        describe.call(animal, "汪汪叫", "骨头");
+
+        // apply - 参数以数组形式传递
+        console.log("\n--- apply ---");
+        describe.apply(animal, ["汪汪叫", "肉"]);
+
+        // bind - 返回新函数
+        console.log("\n--- bind ---");
+        const describeAnimal = describe.bind(animal);
+        describeAnimal("汪汪叫", "狗粮");
+
+        // bind 预设参数
+        const describeDog = describe.bind(animal, "汪汪叫");
+        describeDog("火腿肠");
+        describeDog("鸡肉");
+
+
+        // ==================== 第五部分：常见坑点与解决方案 ====================
+
+        console.log("\n=== 第五部分：常见坑点与解决方案 ===");
+
+        // 坑点 1：回调函数中丢失 this
+        console.log("\n--- 坑点 1：回调函数中的 this ---");
+
+        const game = {
+            score: 0,
+            addScore: function () {
+                console.log("当前分数:", this.score);
+            },
+            start: function () {
+                // 错误方式：this 会丢失
+                setTimeout(this.addScore, 100); // this 指向 window
+
+                // 正确方式 1：使用箭头函数
+                setTimeout(() => this.addScore(), 200); // 保持 this
+
+                // 正确方式 2：使用 bind
+                setTimeout(this.addScore.bind(this), 300); // 绑定 this
+
+                // 正确方式 3：在外部保存 this
+                const self = this;
+                setTimeout(function () {
+                    self.addScore(); // 通过闭包访问 self
+                }, 400);
+            }
+        };
+
+        game.start();
+
+        // 坑点 2：方法赋值给变量后 this 丢失
+        console.log("\n--- 坑点 2：方法赋值后的 this ---");
+
+        const car = {
+            brand: "宝马",
+            showBrand: function () {
+                console.log("品牌:", this.brand);
+            }
+        };
+
+        car.showBrand(); // "品牌: 宝马"
+
+        const show = car.showBrand;
+        show(); // "品牌: 全局的名字"（this 丢失）
+
+        // 解决方案：使用 bind 提前绑定
+        const showBound = car.showBrand.bind(car);
+        showBound(); // "品牌: 宝马"
+
+        // 坑点 3：嵌套函数中的 this
+        console.log("\n--- 坑点 3：嵌套函数中的 this ---");
+
+        const outerObj = {
+            name: "外层对象",
+            show: function () {
+                console.log("外层 this:", this.name);
+
+                // 嵌套普通函数
+                function inner() {
+                    console.log("内层普通函数 this:", this.name); // window
+                }
+                inner();
+
+                // 嵌套箭头函数
+                const innerArrow = () => {
+                    console.log("内层箭头函数 this:", this.name); // "外层对象"
+                };
+                innerArrow();
+            }
+        };
+
+        outerObj.show();
+
+
+        // ==================== 第六部分：实际应用示例 ====================
+
+        console.log("\n=== 第六部分：实际应用示例 ===");
+
+        // 示例 1：借用方法
+        console.log("\n--- 示例 1：借用数组方法 ---");
+
+        // 类数组对象借用数组方法
+        const arrayLike = {
+            0: "a",
+            1: "b",
+            2: "c",
+            length: 3
+        };
+
+        // 借用 Array.prototype.slice
+        const arr = Array.prototype.slice.call(arrayLike);
+        console.log("转换后的数组:", arr);
+
+        // 借用 Array.prototype.forEach
+        Array.prototype.forEach.call(arrayLike, function (item, index) {
+            console.log(`索引 ${index}: ${item}`);
+        });
+
+        // 示例 2：函数柯里化
+        console.log("\n--- 示例 2：函数柯里化 ---");
+
+        function multiply(a, b, c) {
+            return a * b * c;
+        }
+
+        // 使用 bind 实现柯里化
+        const multiplyBy2 = multiply.bind(null, 2);
+        const multiplyBy2And3 = multiply.bind(null, 2, 3);
+
+        console.log("multiplyBy2(3, 4):", multiplyBy2(3, 4)); // 24
+        console.log("multiplyBy2And3(4):", multiplyBy2And3(4)); // 24
+
+        // 示例 3：事件处理中的 this
+        console.log("\n--- 示例 3：事件处理中的 this ---");
+
+        const buttonHandler = {
+            count: 0,
+            handleClick: function () {
+                this.count++;
+                console.log(`按钮被点击了 ${this.count} 次`);
+            },
+            init: function () {
+                // 创建虚拟按钮
+                const virtualButton = {
+                    onclick: null,
+                    click: function () {
+                        if (this.onclick) this.onclick();
+                    }
+                };
+
+                // 错误方式：this 会丢失
+                // virtualButton.onclick = this.handleClick;
+
+                // 正确方式 1：使用 bind
+                virtualButton.onclick = this.handleClick.bind(this);
+
+                // 正确方式 2：使用箭头函数
+                // virtualButton.onclick = () => this.handleClick();
+
+                // 模拟点击
+                virtualButton.click(); // "按钮被点击了 1 次"
+                virtualButton.click(); // "按钮被点击了 2 次"
+            }
+        };
+
+        buttonHandler.init();
+
+
+        // ==================== 第七部分：自定义 bind 实现 ====================
+
+        console.log("\n=== 第七部分：自定义 bind 实现 ===");
+
+        // 简单版 bind 实现
+        Function.prototype.myBind = function (context) {
+            const self = this; // 保存原函数
+            const args = Array.prototype.slice.call(arguments, 1); // 获取预设参数
+
+            return function () {
+                const bindArgs = Array.prototype.slice.call(arguments); // 获取调用时的参数
+                return self.apply(context, args.concat(bindArgs));
+            };
+        };
+
+        // 测试自定义 bind
+        const testObj = { value: 100 };
+        function testFunc(a, b) {
+            return this.value + a + b;
+        }
+
+        const boundTest = testFunc.myBind(testObj, 10);
+        console.log("自定义 bind 结果:", boundTest(20)); // 130
+
+
+        // ==================== 总结 ====================
+        console.log("\n=== 课程总结 ===");
+        console.log("1. this 的四种绑定规则：");
+        console.log("   - 默认绑定：直接调用函数，this 指向全局对象（严格模式为 undefined）");
+        console.log("   - 隐式绑定：作为对象方法调用，this 指向该对象");
+        console.log("   - 显式绑定：使用 call/apply/bind 指定 this");
+        console.log("   - new 绑定：this 指向新创建的实例");
+        console.log("2. 箭头函数没有自己的 this，继承外层作用域的 this");
+        console.log("3. 绑定优先级：new > 显式 > 隐式 > 默认");
+        console.log("4. 常见坑点：回调函数、方法赋值、嵌套函数中 this 容易丢失");
+        console.log("5. 解决方法：箭头函数、bind、闭包保存 this");
+        console.log("\n请打开控制台查看更多详细信息！");
+    </script>
+</body>
+
+</html>
